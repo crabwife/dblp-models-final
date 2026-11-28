@@ -3,14 +3,36 @@
   "eps": 0.49,
   "last_year": 20,
   "n_sim": 10000,
-  "fit_stages": [["0-4", 0, 4], ["5-7", 5, 7], ["8-13", 8, 13], ["14-19", 14, 19]],
+  "fit_stages": [
+    [
+      "0-4",
+      0,
+      4
+    ],
+    [
+      "5-7",
+      5,
+      7
+    ],
+    [
+      "8-13",
+      8,
+      13
+    ],
+    [
+      "14-19",
+      14,
+      19
+    ]
+  ],
   "models": [
     "arw4",
     "lognormal_grw",
     "ar1_s",
     "hurdle_ar1_s_p",
     "ar6_6",
-    "hd_hurdle_s"
+    "hd_hurdle_s",
+    "hd_0h_s"
   ],
   "primary_plot_models": [
     "lognormal_grw",

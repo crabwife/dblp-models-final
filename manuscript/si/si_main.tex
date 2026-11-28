@@ -1,6 +1,8 @@
 \documentclass[9pt,twoside,lineno]{pnas-new}
 % Use the lineno option to display guide line numbers if required.
 \usepackage{graphicx}
+\usepackage{xspace}
+\input{../../dblp_models/g_report/output/results.tex}
 \usepackage{amsmath, amsfonts, amssymb, bbm}
 \templatetype{pnassupportinginfo}
 
@@ -60,7 +62,7 @@ $\epsilon=0.49$ keeps the transformation finite at zero. For the
 stage-specific models, $k=k(t)$ indexes the stage of the transition
 from $t$ to $t+1$. The four stages comprise transition-start years
 0--4, 5--7, 8--13, and 14--19. The GRW, AR(1), and H-AR(1) draw
-on all available observed adjacent-year pairs. HD-H was fitted to
+on all available observed adjacent-year pairs. HD-H and its restricted counterpart HD-0H were fitted to
 the 510 researchers observed in every career year.
 
 \subsection*{Lognormal geometric random walk}
@@ -172,6 +174,89 @@ predictor to $[-35,35]$ before applying the inverse logit and clipped
 the simulated positive log output to $[-30,30]$ before
 exponentiation. Inactive draws had zero output.
 
+
+\subsection*{Null-history hurdle and predictive comparison}
+
+HD-0H uses the same activity and positive-output equations as HD-H,
+with $\delta_k=d_k=0$ in every stage. We refit all remaining
+coefficients and positive-output residual variances under these
+restrictions. Omitting the history columns from the design matrices
+fixes their coefficients at exactly zero. The cohort, stage boundaries,
+current-output and activity predictors, standardization, ridge penalty,
+and simulation initialization match HD-H. The decay parameter $\rho$
+is unidentified under this restriction; the stored zero value is a
+simulation convention. HD-0H differs from H-AR(1), which uses different
+activity and reentry equations, transformations, and fitting support.
+
+The predictive comparison uses five outer folds defined by researcher,
+with all years of each researcher assigned to one fold. Within each
+outer training set, five inner researcher folds select HD-H's decay
+parameter from the same 51-point grid. We then refit HD-H at the selected
+decay and refit HD-0H on that outer training set. Standardization and
+residual variances use training observations only. Both fitted models
+predict the same held-out researchers. The full-cohort decay estimate
+and its selection score are not used as held-out performance estimates.
+
+For each observed transition, the joint negative log score is the
+Bernoulli activity loss plus, for positive outcomes, the Gaussian
+negative log density of log output. We average both components over
+all held-out transitions, assigning zero positive-output loss to
+inactive outcomes. Their sum gives the joint score. We define the
+predictive gain from history as HD-0H's mean loss minus HD-H's mean
+loss, in nats per transition; positive values favor history. Outer-fold
+means are weighted by their numbers of held-out transitions. The
+activity and positive-output contributions sum to the joint gain.
+
+This is conditional one-step prediction using each held-out researcher's
+observed past, rather than a comparison of freely simulated careers.
+The positive-output score is a density on log output; including the
+Jacobian for output on its original scale would change both model
+scores equally and leave their difference unchanged. The comparison
+measures predictive value of history within this model family and
+complete-career cohort. It does not establish a causal effect or
+performance for researchers with incomplete follow-up. Fold-level
+scores and training-only decay profiles are exported for inspection;
+we do not treat overlapping training folds as independent replicates
+for a significance test. HD-0H's simulated distribution and temporal
+diagnostics are included in the supplemental model outputs.
+
+\begin{table}[ht]
+\centering
+\caption{Held-out predictive scores from nested researcher cross-validation.
+All values are nats per transition, including the positive-output component.
+Gain is HD-0H minus HD-H; positive values favor history.}
+\begin{tabular}{lrrr}
+\hline
+Component & HD-0H & HD-H & Gain \\
+\hline
+Activity & \HDHistoryActivityNullNLL & \HDHistoryActivityNLL & \HDHistoryActivityGainNats \\
+Positive output & \HDHistoryPositiveNullNLL & \HDHistoryPositiveNLL & \HDHistoryPositiveGainNats \\
+Joint & \HDHistoryJointNullNLL & \HDHistoryJointNLL & \HDHistoryJointGainNats \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Simulated diagnostics for the history ablation. Both models use
+full-cohort fits, 10,000 trajectories, and seed 63. Publication totals cover
+years 17--20. These descriptive diagnostics are distinct from held-out
+predictive scores. Dropout and reentry errors are percentage points.}
+\begin{tabular}{lrr}
+\hline
+Diagnostic & HD-0H & HD-H \\
+\hline
+Median total & \HDNullHistoryFourYearMedianTotal & \HDHurdleFourYearMedianTotal \\
+Mean total & \HDNullHistoryFourYearMeanTotal & \HDHurdleFourYearMeanTotal \\
+Gini & \HDNullHistoryFourYearGini & \HDHurdleFourYearGini \\
+QQ $R^2$ & \HDNullHistoryFourYearQQRtwo & \HDHurdleFourYearQQRtwo \\
+Mean annual Wasserstein-1 & \HDNullHistoryAnnualWassersteinMean & \HDHurdleAnnualWassersteinMean \\
+Year-zero rank correlation at year 20 & \HDNullHistoryRankInitialFinal & \HDHurdleRankInitialFinal \\
+Dropout RMSE & \HDNullHistoryDropoutRMSEPoints & \HDHurdleDropoutRMSEPoints \\
+Reentry RMSE & \HDNullHistoryRestartHazardRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection*{Diagnostic definitions}
 
