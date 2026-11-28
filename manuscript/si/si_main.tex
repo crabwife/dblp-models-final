@@ -65,15 +65,15 @@ the 510 researchers observed in every career year.
 
 \subsection*{Lognormal geometric random walk}
 
-We fitted a single normal distribution by maximum likelihood to the
-observed increments $Y_{t+1}-Y_t$, pooling across the 20
-transition-start years. We sampled $P_0$ with replacement from the
+Within each stage $k$, we fitted a normal distribution by maximum
+likelihood to the observed increments $Y_{t+1}-Y_t$ for transitions
+starting in that stage. We sampled $P_0$ with replacement from the
 observed year-zero outputs. The simulated update was
 \begin{equation}
 P_{t+1}=\max\{0,(P_t+\epsilon)e^{\eta_t}-\epsilon\},
 \qquad
-\eta_t\overset{\mathrm{iid}}{\sim}
-\mathcal{N}(\hat\mu,\hat\sigma^2).
+\eta_t\overset{\mathrm{ind.}}{\sim}
+\mathcal{N}(\hat\mu_k,\hat\sigma_k^2).
 \label{eq:grw}
 \end{equation}
 
@@ -141,14 +141,14 @@ The activity equation was
 \begin{equation}
 \operatorname{logit}\Pr(P_{t+1}>0\mid P_t,H_t)
 =\alpha_k+\beta_kX_t+\gamma_kw_t+\delta_kH_t.
-\label{eq:se_hurdle_s_ext}
+\label{eq:hd_hurdle_s_ext}
 \end{equation}
 Conditional on positive output, we modeled
 \begin{equation}
 \log P_{t+1}=a_k+b_kX_t+c_k(1-w_t)+d_kH_t+\eta_t,
 \qquad
 \eta_t\overset{\mathrm{ind.}}{\sim}\mathcal{N}(0,\hat\sigma_k^2).
-\label{eq:se_hurdle_s_pos_int}
+\label{eq:hd_hurdle_s_pos_int}
 \end{equation}
 We fitted the activity equation by ridge-penalized logistic regression
 and the positive-output equation by least squares, with

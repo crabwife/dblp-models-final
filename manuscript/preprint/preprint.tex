@@ -154,12 +154,12 @@ at least 20 observed cases at risk.
         & \HurdleAROneRankLagFiveFinal & \HurdleAROneRankLagFiveFourYearSlope
         & \HurdleAROneDropoutRMSEPoints & \HurdleAROneRestartHazardRMSEPoints \\
         HD-H
-        & \SEHurdleFourYearQQRtwo & \SEHurdleFourYearMedianTotal
-        & \SEHurdleFourYearMeanTotal & \SEHurdleFourYearSDTotal
-        & \SEHurdleFourYearGini & \SEHurdleAnnualWassersteinMean
-        & \SEHurdleRankInitialFinal & \SEHurdleRankInitialFourYearSlope
-        & \SEHurdleRankLagFiveFinal & \SEHurdleRankLagFiveFourYearSlope
-        & \SEHurdleDropoutRMSEPoints & \SEHurdleRestartHazardRMSEPoints \\
+        & \HDHurdleFourYearQQRtwo & \HDHurdleFourYearMedianTotal
+        & \HDHurdleFourYearMeanTotal & \HDHurdleFourYearSDTotal
+        & \HDHurdleFourYearGini & \HDHurdleAnnualWassersteinMean
+        & \HDHurdleRankInitialFinal & \HDHurdleRankInitialFourYearSlope
+        & \HDHurdleRankLagFiveFinal & \HDHurdleRankLagFiveFourYearSlope
+        & \HDHurdleDropoutRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
         \bottomrule
     \end{tabular}
 	}
@@ -192,16 +192,16 @@ productivity dynamics across the career with fewer parameters
 than a year-specific fit.
 
 \subsection*{Geometric Random Walk}\label{subsec:model_GRW}
-We began with a geometric random walk (GRW) with IID lognormal multipliers on offset productivity. Let $P_t$ denote annual publication output in career year $t$, and let $\epsilon=0.49$ keep the logarithm finite at zero. We estimated $\hat\mu$ and $\hat\sigma^2$ by maximum likelihood from the observed increments $\log(P_{t+1}+\epsilon)-\log(P_t+\epsilon)$, pooled across all 20 career-year transitions. We sampled $P_0$ from the empirical career-year~0 distribution.
+We began with a geometric random walk (GRW) with stage-specific lognormal multipliers on offset productivity. Let $P_t$ denote annual publication output in career year $t$, and let $\epsilon=0.49$ keep the logarithm finite at zero. Within each stage $k=s(t)$, we estimated $\hat\mu_k$ and $\hat\sigma_k^2$ by maximum likelihood from the observed increments $\log(P_{t+1}+\epsilon)-\log(P_t+\epsilon)$. We sampled $P_0$ from the empirical career-year~0 distribution.
 
 \begin{equation}
 P_{t+1}=\max\{0,(P_t+\epsilon)e^{\eta_t}-\epsilon\},\qquad
-\eta_t\overset{\mathrm{iid}}{\sim}
-\mathcal{N}(\hat\mu,\hat\sigma^2).
+\eta_t\overset{\mathrm{ind.}}{\sim}
+\mathcal{N}(\hat\mu_k,\hat\sigma_k^2).
 \label{eq:grw}
 \end{equation}
 
-The GRW generated approximately lognormal career totals, yet substantially misrepresented other empirical properties; four-year mean and standard deviation are catastrophically overestimated, while the four-year median is only overestimated by roughly double, indicative of an extremely overdispersed model; its simulated Gini was also roughly double the empirical value, and it overestimated fixed-distance rank correlation while underestimating fixed-point rank correlation.
+The GRW generated approximately lognormal career totals, yet substantially misrepresented other empirical properties; four-year mean and standard deviation are catastrophically overestimated, while the four-year median is about 60\% above the empirical median, indicative of an extremely overdispersed model; its simulated Gini was also roughly double the empirical value, and it overestimated fixed-distance rank correlation while underestimating fixed-point rank correlation.
 
 Thus, reproducing approximate lognormality did not yield an adequate model of productivity. The GRW, then, provides a twofold counterexample to the uniqueness of Shockley's explanation: successive stochastic shocks can generate an approximately lognormal cumulative distribution without assigning researchers fixed differences in ability, and reproducing an approximately lognormal cumulative distribution identifies neither a specific nor a consistent model. This does not exclude contributions from individual traits or establish the GRW as a sufficient explanation; it demonstrates that distributional form alone cannot identify Shockley's proposed mechanism.
 
@@ -356,19 +356,19 @@ with folds grouped by researcher.
     Entries are the coefficient on $H_t$ divided by the coefficient
     on $x_t$ in the extensive ($\hat d_j/\hat b_j$) and intensive
     ($\hat\delta_j/\hat\beta_j$) margins.}
-    \label{tab:seh-history-weight}
+    \label{tab:hdh-history-weight}
     \begin{tabular}{@{}lrr@{}}
         \toprule
         Transition-start years & Extensive & Intensive \\
         \midrule
-        0--4   & \SEHurdleHistoryRatioExtensiveStageOne
-               & \SEHurdleHistoryRatioIntensiveStageOne \\
-        5--7   & \SEHurdleHistoryRatioExtensiveStageTwo
-               & \SEHurdleHistoryRatioIntensiveStageTwo \\
-        8--13  & \SEHurdleHistoryRatioExtensiveStageThree
-               & \SEHurdleHistoryRatioIntensiveStageThree \\
-        14--19 & \SEHurdleHistoryRatioExtensiveStageFour
-               & \SEHurdleHistoryRatioIntensiveStageFour \\
+        0--4   & \HDHurdleHistoryRatioExtensiveStageOne
+               & \HDHurdleHistoryRatioIntensiveStageOne \\
+        5--7   & \HDHurdleHistoryRatioExtensiveStageTwo
+               & \HDHurdleHistoryRatioIntensiveStageTwo \\
+        8--13  & \HDHurdleHistoryRatioExtensiveStageThree
+               & \HDHurdleHistoryRatioIntensiveStageThree \\
+        14--19 & \HDHurdleHistoryRatioExtensiveStageFour
+               & \HDHurdleHistoryRatioIntensiveStageFour \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -376,30 +376,28 @@ with folds grouped by researcher.
 In the first career stage, earlier history $H_t$ received less than
 half the weight per unit of most recent output $x_t$ in both margins.
 After that stage, the two predictors received comparable weight per
-unit (Table~\ref{tab:seh-history-weight}).
+unit (Table~\ref{tab:hdh-history-weight}).
 
 HD-H's simulated results were highly empirically consistent. It returned a $\bar{W}_1$ of just over half a paper, and closely matched mean, median, standard deviation, and Gini. It also most closely reproduced the slopes of both fixed-distance and fixed-point rank persistence, and the Spearman $\rho$ of the former, but fell short of GRW in the latter. HD-H also reduced reentry error by approximately 85\%, but its dropout error worsened slightly relative to H-AR(1).
 
-In all 200 simulation runs, HD-H produced the lognormal QQ $R^2$ closest to the empirical value. Its QQ $R^2$ was below the empirical
-value in 185 runs. To see whether this agreement extended to the
+HD-H produced the lognormal QQ $R^2$ closest to the empirical value in \HDHurdleQQClosestSeedCount of \HDHurdleQQSeedCount seeds and fell below it in \HDHurdleQQBelowSeedCount runs. To see whether this agreement extended to the
 pattern of departures from lognormality, we compared QQ residuals
 across percentiles. HD-H had the smallest RMS gap from the empirical
 residual curve among the four models (Fig.~\ref{fig:qq-residuals}).
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=\columnwidth]{../../dblp_models/f_plot/output/pnas/pnas_dblp_qq_residuals.pdf}
+    \includegraphics[width=.62\columnwidth]{../../dblp_models/f_plot/output/pnas/pnas_dblp_qq_gap_inset.pdf}
     \caption{\textbf{Departures from lognormality in final-four-year publication totals.}
-    (A) QQ residuals for DBLP and HD-H among positive totals in career
-    years 17--20. Shading shows pointwise 95\% bootstrap intervals.
-    (B) RMS gap between each model's residual curve and DBLP's across
-    the 1st through 99th percentiles.}\label{fig:qq-residuals}
+    (B) RMS gap between each model's QQ residual curve and DBLP's across
+    the 1st through 99th percentiles. (C) QQ residuals for DBLP and HD-H
+    among positive totals in career years 17--20.}\label{fig:qq-residuals}
 \end{figure}
 
 
 \section{Discussion}\label{sec:discussion}
 
-William Shockley centered his explanation of scientific productivity around his observation of approximate cumulative lognormality, using a CLT-like argument to justify multiplicative accumulation, and his own eugenicist beliefs to infer traits of fixed ability. His work remains in currency due to his mathematical approach to explaining lognormality; with access to larger datasets and computing, we can confirm his observation of cumulative lognormality with greater rigor. However, as we have shown, simply reproducing cumulative lognormality, that is, returning a high QQ $R^2$, is insufficient to identify an otherwise-consistent model. There is only an 0.003 absolute difference in QQ $R^2$ between a model suggesting the mean output in the last four years is \GRWFourYearMeanTotal and one suggesting it is \AROneFourYearMeanTotal, against an empirical value of \DBLPFourYearMeanTotal; and in both cases, their $R^2$ is \emph{greater} than the empirical value. It seems instead that the specific way in which a model's CDF \emph{departs} from lognormality is identifying of broader consistency, with the RMS gap of HD-H being roughly a third of the next-closest model. All models and the empirical data are still highly lognormal ($\min \text{QQ} R^2 > 0.92$), and we are not suggesting that Shockley's observation of lognormality is inaccurate. However, his mathematical justification for his explanation centers about lognormality, and the fact that the best model is identified not by lognormality but by how it departs from lognormality weakens this point. 
+William Shockley centered his explanation of scientific productivity around his observation of approximate cumulative lognormality, using a CLT-like argument to justify multiplicative accumulation, and his own eugenicist beliefs to infer traits of fixed ability. His work remains in currency due to his mathematical approach to explaining lognormality; with access to larger datasets and computing, we can confirm his observation of cumulative lognormality with greater rigor. However, as we have shown, simply reproducing cumulative lognormality, that is, returning a high QQ $R^2$, is insufficient to identify an otherwise-consistent model. The GRW and AR(1) had similar QQ $R^2$ values (\GRWFourYearQQRtwo and \AROneFourYearQQRtwo), even though their mean outputs in the last four years were \GRWFourYearMeanTotal and \AROneFourYearMeanTotal, against an empirical value of \DBLPFourYearMeanTotal; and in both cases, their $R^2$ is \emph{greater} than the empirical value. It seems instead that the specific way in which a model's CDF \emph{departs} from lognormality is identifying of broader consistency, with the RMS gap of HD-H being roughly a third of the next-closest model. All models and the empirical data are still highly lognormal ($\min \text{QQ} R^2 > 0.92$), and we are not suggesting that Shockley's observation of lognormality is inaccurate. However, his mathematical justification for his explanation centers about lognormality, and the fact that the best model is identified not by lognormality but by how it departs from lognormality weakens this point.
 
 
 \bibliographystyle{unsrtnat}

@@ -200,12 +200,12 @@ approximately $0.96$ to $0.98$ in 12 fields and was $0.88$ in history
         & \HurdleAROneRankLagFiveFinal & \HurdleAROneRankLagFiveFourYearSlope
         & \HurdleAROneDropoutRMSEPoints & \HurdleAROneRestartHazardRMSEPoints \\
         HD-H
-        & \SEHurdleFourYearQQRtwo & \SEHurdleFourYearMedianTotal
-        & \SEHurdleFourYearMeanTotal & \SEHurdleFourYearSDTotal
-        & \SEHurdleFourYearGini & \SEHurdleAnnualWassersteinMean
-        & \SEHurdleRankInitialFinal & \SEHurdleRankInitialFourYearSlope
-        & \SEHurdleRankLagFiveFinal & \SEHurdleRankLagFiveFourYearSlope
-        & \SEHurdleDropoutRMSEPoints & \SEHurdleRestartHazardRMSEPoints \\
+        & \HDHurdleFourYearQQRtwo & \HDHurdleFourYearMedianTotal
+        & \HDHurdleFourYearMeanTotal & \HDHurdleFourYearSDTotal
+        & \HDHurdleFourYearGini & \HDHurdleAnnualWassersteinMean
+        & \HDHurdleRankInitialFinal & \HDHurdleRankInitialFourYearSlope
+        & \HDHurdleRankLagFiveFinal & \HDHurdleRankLagFiveFourYearSlope
+        & \HDHurdleDropoutRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
         \bottomrule
     \end{tabular}
 \end{table*}
@@ -216,9 +216,9 @@ We developed and tested several models of scientific productivity. Each model wa
 % Models discussed in the main body of this report are generally fitted four times using the career change points (`stages') identified by Zhang et al.\ in their temporal analysis of the same dataset~\cite{random_walk_reproduces_productivity_trajectories_zhang2026}. 
 
 \subsection*{Geometric Random Walk}\label{subsec:model_GRW}
-We began with a geometric random walk (GRW) with IID lognormal multipliers. We fitted a single normal distribution to observed adjacent-year changes in log-offset productivity, pooled over the 20 career-year transitions, and exponentiated independent draws from that distribution.
+We began with a geometric random walk (GRW) with stage-specific lognormal multipliers. Within each of the four career stages, we fitted a normal distribution to observed adjacent-year changes in log-offset productivity and exponentiated independent draws from the corresponding distribution.
 
-The GRW generated approximately lognormal career totals, yet substantially misrepresented other empirical properties; four-year mean and standard deviation are catastrophically overestimated, while the four-year median is only overestimated by roughly double, indicative of an extremely overdispersed model; its simulated Gini was also roughly double the empirical value, and it overestimated fixed-distance rank correlation while underestimating fixed-point rank correlation.
+The GRW generated approximately lognormal career totals, yet substantially misrepresented other empirical properties; four-year mean and standard deviation are catastrophically overestimated, while the four-year median is about 60\% above the empirical median, indicative of an extremely overdispersed model; its simulated Gini was also roughly double the empirical value, and it overestimated fixed-distance rank correlation while underestimating fixed-point rank correlation.
 
 Thus, reproducing approximate lognormality did not yield an adequate model of productivity. GRW provides a twofold counterexample to Shockley's explanation: successive stochastic shocks can generate approximate lognormality without assigning researchers fixed differences in ability, and reproducing an approximately lognormal cumulative distribution identifies neither a specific nor a consistent model. 
 
@@ -234,13 +234,13 @@ To that end, we next fitted a hurdle autoregressive model H-AR(1) that separates
 
 H-AR(1) saw marked improvement in most metrics. It again produced approximate cumulative lognormality, although less so than any other model. It also yielded a significant reduction in dropout and reentry error. However, it still failed on long-run dynamics; by year 20 it retained scarce association with initial ranks, motivating us to include earlier history in prediction. 
 
-\subsection*{History-dependent hurdle}\label{subsec:model_SE}
+\subsection*{History-dependent hurdle}\label{subsec:model_HD}
 
 We retained the hurdle structure and allowed both margins to depend on earlier publication history, yielding a history-dependent hurdle model (HD-H). We incorporate earlier history as an exponentially weighted average as a parsimonious regularization.
 
 HD-H's simulated results were highly empirically consistent. It returned a $\bar{W}_1$ of just over half a paper, and closely matched mean, median, standard deviation, and Gini. It also most closely reproduced the slopes of both fixed-distance and fixed-point rank persistence, and the Spearman $\rho$ of the former, but fell short of GRW in the latter. HD-H also reduced reentry error by approximately 85\%, but its dropout error worsened slightly relative to H-AR(1).
 
-Across 200 seeds, HD-H always produced the most empirically-consistent lognormal QQ $R^2$, and returned a value below it in 185 runs. We therefore examined where the simulated and empirical totals departed
+HD-H produced the lognormal QQ $R^2$ closest to the empirical value in \HDHurdleQQClosestSeedCount of \HDHurdleQQSeedCount seeds and fell below it in \HDHurdleQQBelowSeedCount runs. We therefore examined where the simulated and empirical totals departed
 from lognormality. HD-H had the smallest RMS gap from the empirical
 QQ residual curve (Fig.~\ref{fig:lognormal-fit}B).
 
