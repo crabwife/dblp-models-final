@@ -35,7 +35,9 @@ as missing. An observed transition required records in two consecutive
 career years. The complete-career cohort comprised the 510 researchers
 with observations in all 21 years. We used this cohort as the empirical
 reference for publication totals, annual output distributions, rank
-persistence, and the reentry error in Table~1.
+persistence, dropout, and reentry. All model fits on this branch use
+this same complete-career population. The available-follow-up panel is
+retained separately for audit and is not used for the primary comparisons.
 
 \paragraph{AARC.}
 We used department, program, and medical faculty rosters from 368
@@ -61,16 +63,16 @@ $t$, with $t=0,\ldots,20$. We use $Y_t=\log(P_t+\epsilon)$, where
 $\epsilon=0.49$ keeps the transformation finite at zero. For the
 stage-specific models, $k=k(t)$ indexes the stage of the transition
 from $t$ to $t+1$. The four stages comprise transition-start years
-0--4, 5--7, 8--13, and 14--19. The GRW, AR(1), and H-AR(1) draw
-on all available observed adjacent-year pairs. HD-H and its restricted counterpart HD-0H were fitted to
-the 510 researchers observed in every career year.
+0--4, 5--7, 8--13, and 14--19. All primary models use
+the same 10,200 transitions from the 510 complete careers. The same
+complete-career population is used for supplemental fits.
 
 \subsection*{Lognormal geometric random walk}
 
-Within each stage $k$, we fitted a normal distribution by maximum
-likelihood to the observed increments $Y_{t+1}-Y_t$ for transitions
-starting in that stage. We sampled $P_0$ with replacement from the
-observed year-zero outputs. The simulated update was
+Within each stage $k$, we fitted the Gaussian latent increment using
+the censored likelihood induced by the zero floor below. Observed zeros
+contribute the Gaussian probability below $\log\epsilon$; positive
+observations contribute their transformed Gaussian density. The simulated update was
 \begin{equation}
 P_{t+1}=\max\{0,(P_t+\epsilon)e^{\eta_t}-\epsilon\},
 \qquad
@@ -81,11 +83,10 @@ P_{t+1}=\max\{0,(P_t+\epsilon)e^{\eta_t}-\epsilon\},
 
 \subsection*{First-order autoregresion}
 
-We fitted $Y_{t+1}$ against $Y_t$ by least squares within each stage.
-The innovation variance $\hat\sigma_k^2$ is the mean squared residual
-in that stage. We drew $P_0$ from an exponential distribution with
-mean equal to the mean observed year-zero output. The simulated
-update was
+We estimated the intercept, slope, and innovation variance jointly by
+maximum likelihood within each stage, using the censored likelihood
+induced by the zero floor. Least-squares estimates supplied numerical
+starting values. The simulated update was
 \begin{equation}
 \begin{aligned}
 Y_{t+1}^{*} &= a_k+b_kY_t+Z_t,
@@ -122,11 +123,7 @@ We fitted these regressions by least squares to positive-to-positive
 transitions within each stage and estimated each innovation variance
 as the mean squared residual. Upon reentry, we drew positive output
 from an exponential distribution with mean equal to the pooled mean
-of observed reentry outputs. At initialization, the probability of
-being active equaled the observed year-zero active fraction. For
-active draws, initial output was exponential with mean equal to the
-mean of observed positive year-zero outputs. Inactive draws had zero
-output.
+of observed reentry outputs. Initialization follows the shared empirical rule below.
 
 \subsection*{History-dependent hurdle}
 
@@ -152,7 +149,7 @@ Conditional on positive output, we modeled
 \eta_t\overset{\mathrm{ind.}}{\sim}\mathcal{N}(0,\hat\sigma_k^2).
 \label{eq:hd_hurdle_s_pos_int}
 \end{equation}
-We fitted the activity equation by ridge-penalized logistic regression
+We fitted the activity equation by unpenalized logistic regression
 and the positive-output equation by least squares, with
 $\delta_k,d_k\geq0$. We standardized the continuous predictors within
 each stage for fitting and expressed the resulting coefficients on
@@ -165,15 +162,18 @@ $[0,0.98]$ using fivefold cross-validation with folds defined by
 researcher. The score combined the Bernoulli negative log likelihood
 for activity and the Gaussian negative log likelihood for positive
 log output, averaged per transition. The selected value was
-$\hat\rho=0.686$. We then refitted the model on the full
+$\hat\rho=\HDHurdleRho$. We then refitted the model on the full
 complete-career cohort.
 
-We sampled $P_0$ with replacement from observed year-zero outputs
-in that cohort. In simulation, we clipped the activity linear
-predictor to $[-35,35]$ before applying the inverse logit and clipped
-the simulated positive log output to $[-30,30]$ before
-exponentiation. Inactive draws had zero output.
-
+\paragraph{Shared initialization.}
+For each simulation seed, we sampled year-zero output with replacement
+from the complete-career cohort once and used the identical vector for
+GRW, AR(1), H-AR(1), HD-0H, HD-H, and the age-one supplemental simulators.
+All later outputs in these models are generated. Zero-output mass at
+initialization is therefore identical across models. We do not fit or
+score an initialization distribution. AR(6,6) remains a separate
+supplemental analysis initialized with observed six-year prefixes;
+comparisons involving it use the common generated years 6--20.
 
 \subsection*{Null-history hurdle and predictive comparison}
 
@@ -182,36 +182,43 @@ with $\delta_k=d_k=0$ in every stage. We refit all remaining
 coefficients and positive-output residual variances under these
 restrictions. Omitting the history columns from the design matrices
 fixes their coefficients at exactly zero. The cohort, stage boundaries,
-current-output and activity predictors, standardization, ridge penalty,
+current-output and activity predictors, standardization, fitting objectives,
 and simulation initialization match HD-H. The decay parameter $\rho$
 is unidentified under this restriction; the stored zero value is a
 simulation convention. HD-0H differs from H-AR(1), which uses different
-activity and reentry equations, transformations, and fitting support.
+activity and reentry equations and transformations.
 
 The predictive comparison uses five outer folds defined by researcher,
 with all years of each researcher assigned to one fold. Within each
 outer training set, five inner researcher folds select HD-H's decay
 parameter from the same 51-point grid. We then refit HD-H at the selected
 decay and refit HD-0H on that outer training set. Standardization and
-residual variances use training observations only. Both fitted models
-predict the same held-out researchers. The full-cohort decay estimate
+residual variances use training observations only. Every primary model is refitted on the same outer training researchers
+and predicts the same held-out transitions. Only HD-H selects a decay
+parameter; the other primary models have no tuned hyperparameters. The full-cohort decay estimate
 and its selection score are not used as held-out performance estimates.
 
-For each observed transition, the joint negative log score is the
-Bernoulli activity loss plus, for positive outcomes, the Gaussian
-negative log density of log output. We average both components over
-all held-out transitions, assigning zero positive-output loss to
-inactive outcomes. Their sum gives the joint score. We define the
-predictive gain from history as HD-0H's mean loss minus HD-H's mean
-loss, in nats per transition; positive values favor history. Outer-fold
-means are weighted by their numbers of held-out transitions. The
-activity and positive-output contributions sum to the joint gain.
+For each observed transition, the joint negative log score uses a
+probability mass at zero and a density on positive adjusted output.
+For GRW and AR(1), the zero mass is the latent Gaussian probability
+below the clipping threshold. For hurdle models, it comes from the
+activity equation. The positive-output density includes the appropriate
+Jacobian: $1/(P_{t+1}+\epsilon)$ for the offset-log Gaussian models and
+$1/P_{t+1}$ for lognormal hurdle components. The H-AR(1) reentry density
+is exponential on the original output scale.
+
+We decompose this common score into Bernoulli activity loss and,
+for positive observations, conditional positive-output negative log
+density. Both components are averaged over all held-out transitions;
+inactive outcomes contribute zero to the second component. Their sum
+is the joint score. Model contrasts are the earlier model's mean loss
+minus the later model's mean loss, in nats per transition. Positive gain
+favors the later model. Outer-fold means are weighted by their numbers
+of held-out transitions. No penalty term is included in test scores.
 
 This is conditional one-step prediction using each held-out researcher's
 observed past, rather than a comparison of freely simulated careers.
-The positive-output score is a density on log output; including the
-Jacobian for output on its original scale would change both model
-scores equally and leave their difference unchanged. The comparison
+All predictive scores are on the original output scale. The comparison
 measures predictive value of history within this model family and
 complete-career cohort. It does not establish a causal effect or
 performance for researchers with incomplete follow-up. Fold-level
@@ -222,8 +229,34 @@ diagnostics are included in the supplemental model outputs.
 
 \begin{table}[ht]
 \centering
+\caption{Primary models under the common fitting and predictive evaluation
+protocol. Scores are held-out joint negative log densities, in nats per
+transition on the original output scale; lower is better. Parameter
+counts exclude the shared empirical initialization.}
+\begin{tabular}{lrr}
+\hline
+Model & Fitted parameters & Joint score \\
+\hline
+GRW & 8 & \GRWCVJointNLL \\
+AR(1) & 12 & \AROneCVJointNLL \\
+H-AR(1) & 22 & \HurdleAROneCVJointNLL \\
+HD-0H & 28 & \HDNullHistoryCVJointNLL \\
+HD-H & 37 & \HDHurdleCVJointNLL \\
+\hline
+\end{tabular}
+\end{table}
+
+The joint gain from H-AR(1) to HD-0H is
+\HDArchitectureJointGainNats\ nats per transition; the additional gain
+from HD-0H to HD-H is \HDHistoryJointGainNats. Their sum is the
+H-AR(1) to HD-H gain, \HDTotalJointGainNats. The first contrast changes
+the hurdle specification; only the second isolates access to history.
+
+\begin{table}[ht]
+\centering
 \caption{Held-out predictive scores from nested researcher cross-validation.
-All values are nats per transition, including the positive-output component.
+All values are nats per transition on the original output scale,
+including the positive-output component.
 Gain is HD-0H minus HD-H; positive values favor history.}
 \begin{tabular}{lrrr}
 \hline
@@ -277,8 +310,10 @@ residuals and the DBLP residuals at those same percentiles.
 \paragraph{Annual output and rank persistence.}
 We calculated the Wasserstein-1 distance between the observed and
 simulated annual output distributions for each career year, including
-zeros. We averaged these distances with equal weight over years 0--20,
-including initialization. For rank persistence, we calculated Spearman
+zeros. We averaged these distances with equal weight over generated years,
+excluding initialization from this summary. The primary mean and slope
+use years 1--20; AR(6,6) uses years 6--20 and is reported separately.
+For rank persistence, we calculated Spearman
 correlations of annual output with year-zero output and with output
 five years earlier. We report the correlations at year 20 and fit
 ordinary least squares slopes over years 1--20 and 5--20, respectively.
@@ -292,8 +327,8 @@ of transitions in each bin as the weight.
 
 We defined reentry at duration $d$ as the probability of positive
 output in the year after $d$ consecutive observed zero-output years.
-A missing observation interrupted the spell. Fig.~1C pools all
-available observed pairs. For the reentry RMSE in Table~1, we used
+A missing observation interrupted the spell. On this branch, Fig.~1C pools observed pairs from the complete-career
+cohort. For the reentry RMSE in Table~1, we used
 the complete-career empirical hazards and retained durations with
 at least 20 empirical researcher-years at risk. We weighted each
 duration by its empirical risk count. Both RMSEs are reported in
@@ -301,7 +336,8 @@ percentage points.
 
 \subsection*{Simulation variability}
 
-We reran each model with seeds 0--199, generating 10,000 trajectories
+We reran the five primary comparison models, including HD-0H, with
+seeds 0--199, generating 10,000 trajectories
 per model and seed while holding the fitted parameters and initialization
 rules fixed. For each run, we calculated QQ $R^2$ for positive output
 totals over career years 17--20. At each seed, we identified the closest
