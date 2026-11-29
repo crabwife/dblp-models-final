@@ -1,9 +1,11 @@
 \documentclass[9pt,twoside,lineno]{pnas-new}
 % Use the lineno option to display guide line numbers if required.
 \usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{colortbl}
 \usepackage{xspace}
 \input{../../dblp_models/g_report/output/results.tex}
-\usepackage{amsmath, amsfonts, amssymb, bbm}
+\usepackage{amsmath, amsfonts, amssymb}
 \templatetype{pnassupportinginfo}
 
 \title{Unequal scientific productivity emerges from stochastic temporal processes}
@@ -52,6 +54,7 @@ to more than one of the 13 fields.
 We counted matched articles and conference proceedings through 2023,
 deduplicating works within each publication type for each researcher.
 A year with no matched publications through 2023 counted as zero.
+Patents were not included in this article-and-proceedings measure.
 For faculty with at least five observed career years, we summed output
 over their last four observed years and computed QQ $R^2$ separately
 by field using positive totals.
@@ -236,6 +239,7 @@ diagnostics are included in the supplemental model outputs.
 protocol. Scores are held-out joint negative log densities, in nats per
 transition on the original output scale; lower is better. Parameter
 counts exclude the shared empirical initialization.}
+\label{tab:si-predictive-models}
 \begin{tabular}{lrr}
 \hline
 Model & Fitted parameters & Joint score \\
@@ -261,6 +265,7 @@ the hurdle specification; only the second isolates access to history.
 All values are nats per transition on the original output scale,
 including the positive-output component.
 Gain is HD-0H minus HD-H; positive values favor history.}
+\label{tab:si-history-scores}
 \begin{tabular}{lrrr}
 \hline
 Component & HD-0H & HD-H & Gain \\
@@ -279,16 +284,23 @@ full-cohort fits and averages over \SimulationSeedCount\ seeds, with
 \SimulationTrajectoriesPerSeed\ trajectories per model and seed. Publication totals cover
 years 17--20. These descriptive diagnostics are distinct from held-out
 predictive scores. Dropout and reentry errors are percentage points.}
+\label{tab:si-history-diagnostics}
 \begin{tabular}{lrr}
 \hline
 Diagnostic & HD-0H & HD-H \\
 \hline
 Median total & \HDNullHistoryFourYearMedianTotal & \HDHurdleFourYearMedianTotal \\
 Mean total & \HDNullHistoryFourYearMeanTotal & \HDHurdleFourYearMeanTotal \\
+SD total & \HDNullHistoryFourYearSDTotal & \HDHurdleFourYearSDTotal \\
+Zero totals (\%) & \HDNullHistoryFourYearZeroPercent & \HDHurdleFourYearZeroPercent \\
 Gini & \HDNullHistoryFourYearGini & \HDHurdleFourYearGini \\
 QQ $R^2$ & \HDNullHistoryFourYearQQRtwo & \HDHurdleFourYearQQRtwo \\
+QQ residual RMS gap & \HDNullHistoryQQResidualRMSGap & \HDHurdleQQResidualRMSGap \\
 Mean annual Wasserstein-1 & \HDNullHistoryAnnualWassersteinMean & \HDHurdleAnnualWassersteinMean \\
 Year-zero rank correlation at year 20 & \HDNullHistoryRankInitialFinal & \HDHurdleRankInitialFinal \\
+Five-year-lag rank correlation at year 20 & \HDNullHistoryRankLagFiveFinal & \HDHurdleRankLagFiveFinal \\
+Fixed-point rank slope (years 1--20) & \HDNullHistoryRankInitialFourYearSlope & \HDHurdleRankInitialFourYearSlope \\
+Fixed-distance rank slope (years 5--20) & \HDNullHistoryRankLagFiveFourYearSlope & \HDHurdleRankLagFiveFourYearSlope \\
 Dropout RMSE & \HDNullHistoryDropoutRMSEPoints & \HDHurdleDropoutRMSEPoints \\
 Reentry RMSE & \HDNullHistoryRestartHazardRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
 \hline
@@ -328,9 +340,15 @@ positive truncated distribution and the shared empirical initialization.
 
 Because this continuous benchmark has no zero atom, it is excluded
 from the common mixed-distribution predictive log-score comparison.
-Its simulated reentry diagnostic is undefined because simulated
-zero-output spells do not occur. That error is reported as unavailable,
+After initialization its simulated annual outputs are strictly positive.
+A sampled year-zero zero can produce an initial one-year spell, but no
+new zero-output years are generated. Its reentry summary is undefined
+because the empirical duration support cannot be evaluated in full. That error is reported as unavailable,
 rather than zero or a score computed after dropping unsupported durations.
+This structural limitation motivates the Brief's focus on models that
+permit inactivity. The benchmark remains informative about the aggregate
+and positive-output features it can reproduce; the supplementary fit is
+our implementation, not a reproduction of the published numerical results.
 
 \paragraph{Six-lag hurdle benchmark (AR(6,6)).}
 Let $L_{t,j}=\log(1+P_{t+1-j})$ for $j=1,\ldots,6$. For
@@ -363,14 +381,29 @@ evidence from the matched one-step predictive comparison.
 \paragraph{Publication totals and lognormality.}
 For DBLP and each model, we summed annual output over career years
 17--20. The median, mean, standard deviation, and Gini coefficient
-included zero totals. We calculated QQ $R^2$ as the squared Pearson
+included zero totals. The reported zero percentage is 100 times the
+fraction of researchers whose entire four-year total is zero; it is
+not the fraction of individual years with zero output. The observed
+cohort contained \DBLPFourYearNZero\ zero totals among
+\DBLPFourYearNTotal\ researchers and \DBLPFourYearNPositive\ positive totals.
+We calculated QQ $R^2$ as the squared Pearson
 correlation between the ordered log-positive totals and their
-theoretical normal quantiles.
+theoretical normal quantiles, using the plotting positions from
+SciPy's \texttt{probplot}. Throughout the Brief, approximate lognormality
+is descriptive: it denotes resemblance to a straight line in a lognormal
+QQ plot, not acceptance under a formal goodness-of-fit test. A high
+QQ $R^2$ does not establish distributional compatibility or agreement
+in output scale, dispersion, inequality, or temporal dependence.
+Output standard deviations use the population normalization within
+each observed or simulated sample; standardizing log totals for the
+residual curves instead uses the sample standard deviation below.
 
 To compare departures from lognormality, we standardized the log-positive
 totals within each sample using its mean and sample standard deviation.
+Quantiles use NumPy's default linear interpolation.
 At each integer percentile from 1 to 99, we subtracted the standard
-normal quantile from the corresponding sample quantile. For each model,
+normal quantile from the corresponding sample quantile. Each sample is standardized separately,
+so this diagnostic compares shape rather than location or scale. For each model,
 we calculated the root mean square of the differences between its
 residuals and the DBLP residuals at those same percentiles.
 
@@ -382,7 +415,7 @@ excluding initialization from this summary. The primary mean and slope
 use years 1--20; AR(6,6) uses years 6--20 and is reported separately.
 For rank persistence, we calculated Spearman
 correlations of annual output with year-zero output and with output
-five years earlier. We report the correlations at year 20 and fit
+five years earlier, assigning average ranks to tied output values. We report the correlations at year 20 and fit
 ordinary least squares slopes over years 1--20 and 5--20, respectively.
 
 \paragraph{Dropout and reentry.}
@@ -429,7 +462,10 @@ exported widening indicator is the fraction of seeds using the fallback
 neighborhood.
 
 The empirical residual bands remain researcher-bootstrap intervals
-within the positive-total sample. Model residual bands are instead
+within the positive-total sample, based on 2000 resamples of the 500
+positive observed totals. Each resample is standardized separately.
+Zero-mass bootstrap intervals instead resample all 510 observed career
+totals, retaining zeros. Model residual bands are instead
 pointwise central 95\% simulation intervals across seeds. These model
 intervals describe variation among finite simulation runs conditional
 on fitted parameters. They are not confidence intervals for model
@@ -464,9 +500,21 @@ The mean RMS gaps were \HDHurdleQQResidualRMSGap\ for HD-H and
 to the observed value in \HDHurdleQQClosestSeedCount\ of
 \HDHurdleQQSeedCount\ seeds. These are distinct criteria: agreement
 in QQ linearity does not determine agreement in the pattern of
-standardized QQ residuals. Seed counts describe numerical robustness
+standardized QQ residuals. HD-H's QQ $R^2$ fell below the empirical
+value in \HDHurdleQQBelowSeedCount\ runs. The all-model comparison
+in \texttt{seed\_residual\_rankings.csv} also selected HD-H as having
+the smallest RMS gap in all \SimulationSeedCount\ seeds, including
+ARW4 and AR(6,6). Seed counts describe numerical robustness
 conditional on the fitted models, not independent replications of
 the empirical sample or tests of population significance.
+
+The Brief's description of overall agreement summarizes the separate
+diagnostics in Table~\ref{tab:model-comparison}; it does not mean that
+HD-H minimizes every error. In particular, AR(1) more closely matches
+the fixed-distance rank slope among the main-text models, while HD-0H
+has smaller dropout RMSE than HD-H. Neither descriptive agreement nor
+the predictive history gain identifies the causal source of temporal
+dependence or excludes persistent individual differences.
 
 The GRW's tail-sensitive diagnostics remained numerically imprecise.
 Across the 200 runs, its mean four-year mean output was approximately
@@ -494,6 +542,7 @@ panels are observed quantities and remain unchanged.
 curve, with central 95\% simulation intervals conditional on fitted
 parameters. Intervals describe individual simulation runs, not
 uncertainty intervals for fitted models.}
+\label{tab:si-residual-gaps}
 \begin{tabular}{lrrr}
 \hline
 Model & Mean gap & 2.5th percentile & 97.5th percentile \\
@@ -503,93 +552,68 @@ AR(1) & \AROneQQResidualRMSGap & \AROneQQResidualRMSGapSimulationLower & \AROneQ
 H-AR(1) & \HurdleAROneQQResidualRMSGap & \HurdleAROneQQResidualRMSGapSimulationLower & \HurdleAROneQQResidualRMSGapSimulationUpper \\
 HD-0H & \HDNullHistoryQQResidualRMSGap & \HDNullHistoryQQResidualRMSGapSimulationLower & \HDNullHistoryQQResidualRMSGapSimulationUpper \\
 HD-H & \HDHurdleQQResidualRMSGap & \HDHurdleQQResidualRMSGapSimulationLower & \HDHurdleQQResidualRMSGapSimulationUpper \\
+ARW4 & \ARWFourQQResidualRMSGap & \ARWFourQQResidualRMSGapSimulationLower & \ARWFourQQResidualRMSGapSimulationUpper \\
+AR(6,6) & \ARSixQQResidualRMSGap & \ARSixQQResidualRMSGapSimulationLower & \ARSixQQResidualRMSGapSimulationUpper \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{table}[ht]
-    \centering
-    \caption{\textbf{Comparison of observed and simulated productivity.}
-    Simulation statistics are averages over \SimulationSeedCount\ seeds.
-    Totals cover career years 17--20. Gap is the RMS discrepancy from
-    the empirical standardized QQ residual curve; lower is better.
-    Slopes are changes in Spearman $\rho$ per year, and dropout and
-    reentry RMSEs are in percentage points (pp).}
-    \label{tab:model-comparison}
-    \setlength{\tabcolsep}{3pt}
-    \begingroup
-    \let\xspace\relax
-    \begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
-        \toprule
-        & \multicolumn{5}{c}{Final four years (17--20)}
-        & & & \multicolumn{4}{c}{Rank persistence}
-        & \multicolumn{2}{c}{RMSE (pp)} \\
-        \cmidrule(lr){2-6}\cmidrule(lr){9-12}
-        \cmidrule(l){13-14}
-        Model & QQ $R^2$ & Med. & Mean & SD & Gini
-        & Gap & $\bar{W}_1$
-        & $\rho_S(R_0,R_{20})$ & Slope
-        & $\rho_S(R_{15},R_{20})$ & Slope
-        & Dropout & Reentry \\
-        \midrule
-        \rowcolor{gray!12}
-        \textit{dblp}
-        & \DBLPFourYearQQRtwo & \DBLPFourYearMedianTotal
-        & \DBLPFourYearMeanTotal & \DBLPFourYearSDTotal
-        & \DBLPFourYearGini & 0 & \textemdash
-        & \DBLPRankInitialFinal & \DBLPRankInitialFourYearSlope
-        & \DBLPRankLagFiveFinal & \DBLPRankLagFiveFourYearSlope
-        & \textemdash & \textemdash \\
-        GRW
-        & \GRWFourYearQQRtwo & \GRWFourYearMedianTotal
-        & $3.1\times10^6$ & $2.7\times10^8$
-        & \GRWFourYearGini & \GRWQQResidualRMSGap
-        & $1.8\times10^5$
-        & \GRWRankInitialFinal & \GRWRankInitialFourYearSlope
-        & \GRWRankLagFiveFinal & \GRWRankLagFiveFourYearSlope
-        & \GRWDropoutRMSEPoints & \GRWRestartHazardRMSEPoints \\
-        AR(1)
-        & \AROneFourYearQQRtwo & \AROneFourYearMedianTotal
-        & \AROneFourYearMeanTotal & \AROneFourYearSDTotal
-        & \AROneFourYearGini & \AROneQQResidualRMSGap
-        & \AROneAnnualWassersteinMean
-        & \AROneRankInitialFinal & \AROneRankInitialFourYearSlope
-        & \AROneRankLagFiveFinal & \AROneRankLagFiveFourYearSlope
-        & \AROneDropoutRMSEPoints & \AROneRestartHazardRMSEPoints \\
-        H-AR(1)
-        & \HurdleAROneFourYearQQRtwo & \HurdleAROneFourYearMedianTotal
-        & \HurdleAROneFourYearMeanTotal & \HurdleAROneFourYearSDTotal
-        & \HurdleAROneFourYearGini & \HurdleAROneQQResidualRMSGap
-        & \HurdleAROneAnnualWassersteinMean
-        & \HurdleAROneRankInitialFinal & \HurdleAROneRankInitialFourYearSlope
-        & \HurdleAROneRankLagFiveFinal & \HurdleAROneRankLagFiveFourYearSlope
-        & \HurdleAROneDropoutRMSEPoints & \HurdleAROneRestartHazardRMSEPoints \\
-        HD-0H
-        & \HDNullHistoryFourYearQQRtwo & \HDNullHistoryFourYearMedianTotal
-        & \HDNullHistoryFourYearMeanTotal & \HDNullHistoryFourYearSDTotal
-        & \HDNullHistoryFourYearGini & \HDNullHistoryQQResidualRMSGap
-        & \HDNullHistoryAnnualWassersteinMean
-        & \HDNullHistoryRankInitialFinal & \HDNullHistoryRankInitialFourYearSlope
-        & \HDNullHistoryRankLagFiveFinal & \HDNullHistoryRankLagFiveFourYearSlope
-        & \HDNullHistoryDropoutRMSEPoints & \HDNullHistoryRestartHazardRMSEPoints \\
-        HD-H
-        & \HDHurdleFourYearQQRtwo & \HDHurdleFourYearMedianTotal
-        & \HDHurdleFourYearMeanTotal & \HDHurdleFourYearSDTotal
-        & \HDHurdleFourYearGini & \HDHurdleQQResidualRMSGap
-        & \HDHurdleAnnualWassersteinMean
-        & \HDHurdleRankInitialFinal & \HDHurdleRankInitialFourYearSlope
-        & \HDHurdleRankLagFiveFinal & \HDHurdleRankLagFiveFourYearSlope
-        & \HDHurdleDropoutRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
-        ARW4
-        & \ARWFourFourYearQQRtwo & \ARWFourFourYearMedianTotal
-        & \ARWFourFourYearMeanTotal & \ARWFourFourYearSDTotal
-        & \ARWFourFourYearGini & \ARWFourQQResidualRMSGap
-        & \ARWFourAnnualWassersteinMean
-        & \ARWFourRankInitialFinal & \ARWFourRankInitialFourYearSlope
-        & \ARWFourRankLagFiveFinal & \ARWFourRankLagFiveFourYearSlope
-        & \ARWFourDropoutRMSEPoints & \ARWFourRestartHazardRMSEPoints \\
-        \bottomrule
-    \end{tabular}
-    \endgroup
+\centering
+\caption{\textbf{Comparison of observed and simulated productivity.}
+Simulation statistics are means over \SimulationSeedCount\ seeds.
+(A) Totals cover years 17--20; Zero (\%) denotes zero four-year totals.
+Gap is the standardized QQ residual RMS discrepancy from DBLP.
+Annual Wasserstein-1 distances average generated years 1--20, except
+AR(6,6), which uses years 6--20 and an observed six-year prefix.
+(B) Rank correlations use annual output; slopes cover endpoint years
+1--20 for fixed-point persistence and 5--20 for fixed-distance persistence.
+Dropout and reentry RMSEs are percentage points. Dashes denote undefined
+or inapplicable quantities. Rounded scientific notation is used for
+GRW's numerically imprecise tail-sensitive diagnostics.}
+\label{tab:model-comparison}
+\setlength{\tabcolsep}{3pt}
+\begingroup
+\let\xspace\relax
+\small
+\textbf{A. Distributional diagnostics}\par\smallskip
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & QQ $R^2$ & Med. & Mean & SD & Gini & Zero (\%) & Gap & $\bar W_1$ \\
+\midrule
+\rowcolor{gray!12}
+\textit{dblp} & \DBLPFourYearQQRtwo & \DBLPFourYearMedianTotal & \DBLPFourYearMeanTotal & \DBLPFourYearSDTotal & \DBLPFourYearGini & \DBLPFourYearZeroPercent & 0 & \textemdash \\
+GRW & \GRWFourYearQQRtwo & \GRWFourYearMedianTotal & $3.1\times10^6$ & $2.7\times10^8$ & \GRWFourYearGini & \GRWFourYearZeroPercent & \GRWQQResidualRMSGap & $1.8\times10^5$ \\
+AR(1) & \AROneFourYearQQRtwo & \AROneFourYearMedianTotal & \AROneFourYearMeanTotal & \AROneFourYearSDTotal & \AROneFourYearGini & \AROneFourYearZeroPercent & \AROneQQResidualRMSGap & \AROneAnnualWassersteinMean \\
+H-AR(1) & \HurdleAROneFourYearQQRtwo & \HurdleAROneFourYearMedianTotal & \HurdleAROneFourYearMeanTotal & \HurdleAROneFourYearSDTotal & \HurdleAROneFourYearGini & \HurdleAROneFourYearZeroPercent & \HurdleAROneQQResidualRMSGap & \HurdleAROneAnnualWassersteinMean \\
+HD-0H & \HDNullHistoryFourYearQQRtwo & \HDNullHistoryFourYearMedianTotal & \HDNullHistoryFourYearMeanTotal & \HDNullHistoryFourYearSDTotal & \HDNullHistoryFourYearGini & \HDNullHistoryFourYearZeroPercent & \HDNullHistoryQQResidualRMSGap & \HDNullHistoryAnnualWassersteinMean \\
+HD-H & \HDHurdleFourYearQQRtwo & \HDHurdleFourYearMedianTotal & \HDHurdleFourYearMeanTotal & \HDHurdleFourYearSDTotal & \HDHurdleFourYearGini & \HDHurdleFourYearZeroPercent & \HDHurdleQQResidualRMSGap & \HDHurdleAnnualWassersteinMean \\
+ARW4 & \ARWFourFourYearQQRtwo & \ARWFourFourYearMedianTotal & \ARWFourFourYearMeanTotal & \ARWFourFourYearSDTotal & \ARWFourFourYearGini & \ARWFourFourYearZeroPercent & \ARWFourQQResidualRMSGap & \ARWFourAnnualWassersteinMean \\
+AR(6,6) & \ARSixFourYearQQRtwo & \ARSixFourYearMedianTotal & \ARSixFourYearMeanTotal & \ARSixFourYearSDTotal & \ARSixFourYearGini & \ARSixFourYearZeroPercent & \ARSixQQResidualRMSGap & \ARSixAnnualWassersteinMean \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{B. Temporal diagnostics}\par\smallskip
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Fixed-point persistence}
+& \multicolumn{2}{c}{Fixed-distance persistence}
+& \multicolumn{2}{c}{RMSE (pp)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Model & $\rho_S(R_0,R_{20})$ & Slope
+& $\rho_S(R_{15},R_{20})$ & Slope & Dropout & Reentry \\
+\midrule
+\rowcolor{gray!12}
+\textit{dblp} & \DBLPRankInitialFinal & \DBLPRankInitialFourYearSlope & \DBLPRankLagFiveFinal & \DBLPRankLagFiveFourYearSlope & \textemdash & \textemdash \\
+GRW & \GRWRankInitialFinal & \GRWRankInitialFourYearSlope & \GRWRankLagFiveFinal & \GRWRankLagFiveFourYearSlope & \GRWDropoutRMSEPoints & \GRWRestartHazardRMSEPoints \\
+AR(1) & \AROneRankInitialFinal & \AROneRankInitialFourYearSlope & \AROneRankLagFiveFinal & \AROneRankLagFiveFourYearSlope & \AROneDropoutRMSEPoints & \AROneRestartHazardRMSEPoints \\
+H-AR(1) & \HurdleAROneRankInitialFinal & \HurdleAROneRankInitialFourYearSlope & \HurdleAROneRankLagFiveFinal & \HurdleAROneRankLagFiveFourYearSlope & \HurdleAROneDropoutRMSEPoints & \HurdleAROneRestartHazardRMSEPoints \\
+HD-0H & \HDNullHistoryRankInitialFinal & \HDNullHistoryRankInitialFourYearSlope & \HDNullHistoryRankLagFiveFinal & \HDNullHistoryRankLagFiveFourYearSlope & \HDNullHistoryDropoutRMSEPoints & \HDNullHistoryRestartHazardRMSEPoints \\
+HD-H & \HDHurdleRankInitialFinal & \HDHurdleRankInitialFourYearSlope & \HDHurdleRankLagFiveFinal & \HDHurdleRankLagFiveFourYearSlope & \HDHurdleDropoutRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
+ARW4 & \ARWFourRankInitialFinal & \ARWFourRankInitialFourYearSlope & \ARWFourRankLagFiveFinal & \ARWFourRankLagFiveFourYearSlope & \ARWFourDropoutRMSEPoints & \ARWFourRestartHazardRMSEPoints \\
+AR(6,6) & \ARSixRankInitialFinal & \ARSixRankInitialFourYearSlope & \ARSixRankLagFiveFinal & \ARSixRankLagFiveFourYearSlope & \ARSixDropoutRMSEPoints & \ARSixRestartHazardRMSEPoints \\
+\bottomrule
+\end{tabular}
+\endgroup
 \end{table}
 
 
@@ -615,3 +639,4 @@ scalar diagnostic and its Monte Carlo standard error.}
 %%% Add this line AFTER all your figures and tables
 \FloatBarrier
 \end{document}
+
