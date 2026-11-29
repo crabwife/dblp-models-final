@@ -503,9 +503,95 @@ AR(1) & \AROneQQResidualRMSGap & \AROneQQResidualRMSGapSimulationLower & \AROneQ
 H-AR(1) & \HurdleAROneQQResidualRMSGap & \HurdleAROneQQResidualRMSGapSimulationLower & \HurdleAROneQQResidualRMSGapSimulationUpper \\
 HD-0H & \HDNullHistoryQQResidualRMSGap & \HDNullHistoryQQResidualRMSGapSimulationLower & \HDNullHistoryQQResidualRMSGapSimulationUpper \\
 HD-H & \HDHurdleQQResidualRMSGap & \HDHurdleQQResidualRMSGapSimulationLower & \HDHurdleQQResidualRMSGapSimulationUpper \\
-\hline
+\bottomrule
 \end{tabular}
 \end{table}
+\begin{table}[ht]
+    \centering
+    \caption{\textbf{Comparison of observed and simulated productivity.}
+    Simulation statistics are averages over \SimulationSeedCount\ seeds.
+    Totals cover career years 17--20. Gap is the RMS discrepancy from
+    the empirical standardized QQ residual curve; lower is better.
+    Slopes are changes in Spearman $\rho$ per year, and dropout and
+    reentry RMSEs are in percentage points (pp).}
+    \label{tab:model-comparison}
+    \setlength{\tabcolsep}{3pt}
+    \begingroup
+    \let\xspace\relax
+    \begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+        \toprule
+        & \multicolumn{5}{c}{Final four years (17--20)}
+        & & & \multicolumn{4}{c}{Rank persistence}
+        & \multicolumn{2}{c}{RMSE (pp)} \\
+        \cmidrule(lr){2-6}\cmidrule(lr){9-12}
+        \cmidrule(l){13-14}
+        Model & QQ $R^2$ & Med. & Mean & SD & Gini
+        & Gap & $\bar{W}_1$
+        & $\rho_S(R_0,R_{20})$ & Slope
+        & $\rho_S(R_{15},R_{20})$ & Slope
+        & Dropout & Reentry \\
+        \midrule
+        \rowcolor{gray!12}
+        \textit{dblp}
+        & \DBLPFourYearQQRtwo & \DBLPFourYearMedianTotal
+        & \DBLPFourYearMeanTotal & \DBLPFourYearSDTotal
+        & \DBLPFourYearGini & 0 & \textemdash
+        & \DBLPRankInitialFinal & \DBLPRankInitialFourYearSlope
+        & \DBLPRankLagFiveFinal & \DBLPRankLagFiveFourYearSlope
+        & \textemdash & \textemdash \\
+        GRW
+        & \GRWFourYearQQRtwo & \GRWFourYearMedianTotal
+        & $3.1\times10^6$ & $2.7\times10^8$
+        & \GRWFourYearGini & \GRWQQResidualRMSGap
+        & $1.8\times10^5$
+        & \GRWRankInitialFinal & \GRWRankInitialFourYearSlope
+        & \GRWRankLagFiveFinal & \GRWRankLagFiveFourYearSlope
+        & \GRWDropoutRMSEPoints & \GRWRestartHazardRMSEPoints \\
+        AR(1)
+        & \AROneFourYearQQRtwo & \AROneFourYearMedianTotal
+        & \AROneFourYearMeanTotal & \AROneFourYearSDTotal
+        & \AROneFourYearGini & \AROneQQResidualRMSGap
+        & \AROneAnnualWassersteinMean
+        & \AROneRankInitialFinal & \AROneRankInitialFourYearSlope
+        & \AROneRankLagFiveFinal & \AROneRankLagFiveFourYearSlope
+        & \AROneDropoutRMSEPoints & \AROneRestartHazardRMSEPoints \\
+        H-AR(1)
+        & \HurdleAROneFourYearQQRtwo & \HurdleAROneFourYearMedianTotal
+        & \HurdleAROneFourYearMeanTotal & \HurdleAROneFourYearSDTotal
+        & \HurdleAROneFourYearGini & \HurdleAROneQQResidualRMSGap
+        & \HurdleAROneAnnualWassersteinMean
+        & \HurdleAROneRankInitialFinal & \HurdleAROneRankInitialFourYearSlope
+        & \HurdleAROneRankLagFiveFinal & \HurdleAROneRankLagFiveFourYearSlope
+        & \HurdleAROneDropoutRMSEPoints & \HurdleAROneRestartHazardRMSEPoints \\
+        HD-0H
+        & \HDNullHistoryFourYearQQRtwo & \HDNullHistoryFourYearMedianTotal
+        & \HDNullHistoryFourYearMeanTotal & \HDNullHistoryFourYearSDTotal
+        & \HDNullHistoryFourYearGini & \HDNullHistoryQQResidualRMSGap
+        & \HDNullHistoryAnnualWassersteinMean
+        & \HDNullHistoryRankInitialFinal & \HDNullHistoryRankInitialFourYearSlope
+        & \HDNullHistoryRankLagFiveFinal & \HDNullHistoryRankLagFiveFourYearSlope
+        & \HDNullHistoryDropoutRMSEPoints & \HDNullHistoryRestartHazardRMSEPoints \\
+        HD-H
+        & \HDHurdleFourYearQQRtwo & \HDHurdleFourYearMedianTotal
+        & \HDHurdleFourYearMeanTotal & \HDHurdleFourYearSDTotal
+        & \HDHurdleFourYearGini & \HDHurdleQQResidualRMSGap
+        & \HDHurdleAnnualWassersteinMean
+        & \HDHurdleRankInitialFinal & \HDHurdleRankInitialFourYearSlope
+        & \HDHurdleRankLagFiveFinal & \HDHurdleRankLagFiveFourYearSlope
+        & \HDHurdleDropoutRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
+        ARW4
+        & \ARWFourFourYearQQRtwo & \ARWFourFourYearMedianTotal
+        & \ARWFourFourYearMeanTotal & \ARWFourFourYearSDTotal
+        & \ARWFourFourYearGini & \ARWFourQQResidualRMSGap
+        & \ARWFourAnnualWassersteinMean
+        & \ARWFourRankInitialFinal & \ARWFourRankInitialFourYearSlope
+        & \ARWFourRankLagFiveFinal & \ARWFourRankLagFiveFourYearSlope
+        & \ARWFourDropoutRMSEPoints & \ARWFourRestartHazardRMSEPoints \\
+        \bottomrule
+    \end{tabular}
+    \endgroup
+\end{table}
+
 
 \begin{figure}[ht]
 \centering
