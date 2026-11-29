@@ -55,3 +55,6 @@ manuscript/si/pnas-new.original.bst
 /aarc_fields/*/output
 /aarc_models/*/input
 /aarc_models/*/output
+
+# local aggregation recovery checkpoint
+/dblp_models/e_diagnose/output/ensemble_checkpoint.pkl
