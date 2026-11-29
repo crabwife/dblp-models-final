@@ -1,8 +1,8 @@
 model,seed,n_sim,n_years,generated_from_age,orientation,minimum,maximum,finite
-arw4,63,10000,21,1,age x scholar,6.462149679631324e-05,59.812368467672144,True
-lognormal_grw,63,10000,21,1,age x scholar,0.0,31457419.67132029,True
-ar1_s,63,10000,21,1,age x scholar,0.0,715.0721134467951,True
-hurdle_ar1_s_p,63,10000,21,1,age x scholar,0.0,221.28253220821455,True
-ar6_6,63,10000,21,6,age x scholar,0.0,136.1193904717432,True
-hd_hurdle_s,63,10000,21,1,age x scholar,0.0,223.2519131113378,True
-hd_0h_s,63,10000,21,1,age x scholar,0.0,479.1051468724231,True
+arw4,63,10000,21,1,age x scholar,0.0,71.2947454011381,True
+lognormal_grw,63,10000,21,1,age x scholar,0.0,426342081.23749155,True
+ar1_s,63,10000,21,1,age x scholar,0.0,3164.7203519707,True
+hurdle_ar1_s_p,63,10000,21,1,age x scholar,0.0,232.22004315824324,True
+ar6_6,63,10000,21,6,age x scholar,0.0,159.1268292916597,True
+hd_hurdle_s,63,10000,21,1,age x scholar,0.0,176.77946982193566,True
+hd_0h_s,63,10000,21,1,age x scholar,0.0,263.72653566130896,True

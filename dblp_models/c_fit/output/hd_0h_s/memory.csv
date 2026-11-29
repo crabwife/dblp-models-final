@@ -1,2 +1,2 @@
-rho,seed,n_splits,rho_identified
-0.0,63,5,False
+rho,half_life,seed,n_splits,rho_identified
+0.0,0.0,63,5,False

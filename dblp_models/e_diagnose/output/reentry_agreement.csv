@@ -1,8 +1,8 @@
 source,min_empirical_risk,n_durations,n_matched,risk_weighted_rmse,simulated_duration_coverage,contains_prefix_transitions,pooling
-arw4,20,5,0,,0.0,False,all generated transitions
-lognormal_grw,20,5,5,0.1510442589041542,1.0,False,all generated transitions
-ar1_s,20,5,5,0.21593751020153346,1.0,False,all generated transitions
-hurdle_ar1_s_p,20,5,5,0.08120591031801343,1.0,False,all generated transitions
-ar6_6,20,5,5,0.07584418611936714,1.0,False,all generated transitions
-hd_hurdle_s,20,5,5,0.012587437220583506,1.0,False,all generated transitions
-hd_0h_s,20,5,5,0.07863884597416702,1.0,False,all generated transitions
+arw4,20,5,1,,0.6640058055152395,False,all generated transitions
+lognormal_grw,20,5,5,0.17350695163172222,1.0,False,all generated transitions
+ar1_s,20,5,5,0.16613424301666607,1.0,False,all generated transitions
+hurdle_ar1_s_p,20,5,5,0.07704060123002568,1.0,False,all generated transitions
+ar6_6,20,5,5,0.05919730865265634,1.0,False,all generated transitions
+hd_hurdle_s,20,5,5,0.007677567124007365,1.0,False,all generated transitions
+hd_0h_s,20,5,5,0.08014700477747881,1.0,False,all generated transitions
