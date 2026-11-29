@@ -1,0 +1,2 @@
+model,protocol,fit_cohort,scholars,transitions,initialization
+lognormal_grw,comparable-fitting-v1,complete careers,510,10200,shared empirical complete-cohort q0

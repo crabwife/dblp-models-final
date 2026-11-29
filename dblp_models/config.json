@@ -39,5 +39,17 @@
     "ar1_s",
     "hurdle_ar1_s_p",
     "hd_hurdle_s"
-  ]
+  ],
+  "protocol": "comparable-fitting-v1",
+  "fit_cohort": "complete careers",
+  "prediction_models": [
+    "lognormal_grw",
+    "ar1_s",
+    "hurdle_ar1_s_p",
+    "hd_0h_s",
+    "hd_hurdle_s"
+  ],
+  "cv_folds": 5,
+  "rho_candidates": 51,
+  "baseline_commit": "f520ac3016dcfb44508a5f3bf111da97c4b9bcdb"
 }

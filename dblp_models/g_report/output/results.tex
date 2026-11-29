@@ -3,7 +3,7 @@
 % QQ and FitKSD use positive totals; raw moments and Gini include zeros
 % Legacy FourYearSlope tags use fixed-point years 1--20 and lag-five years 5--20
 % Rank RMSE uses annual rank curves over endpoint years 11--20
-% W1 means and slopes use raw annual distances
+% W1 means and slopes use generated years only; common primary window = 1--20
 % Dropout and restart RMSE use empirical risk weights
 % Percent values omit the percent sign
 \expandafter\newcommand\csname si_DBLPNComplete\endcsname{510\xspace}
@@ -61,13 +61,13 @@
 \newcommand{\DBLPRankLagFiveFinal}{0.583\xspace}
 \expandafter\newcommand\csname si_DBLPFinalYearZeroPercent\endcsname{14.1\xspace}
 \newcommand{\DBLPFinalYearZeroPercent}{\csname si_DBLPFinalYearZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourFourYearQQRtwo\endcsname{0.991\xspace}
+\expandafter\newcommand\csname si_ARWFourFourYearQQRtwo\endcsname{0.990\xspace}
 \newcommand{\ARWFourFourYearQQRtwo}{\csname si_ARWFourFourYearQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourFourYearMeanTotal\endcsname{27\xspace}
+\expandafter\newcommand\csname si_ARWFourFourYearMeanTotal\endcsname{30\xspace}
 \newcommand{\ARWFourFourYearMeanTotal}{\csname si_ARWFourFourYearMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourFourYearGini\endcsname{0.318\xspace}
+\expandafter\newcommand\csname si_ARWFourFourYearGini\endcsname{0.319\xspace}
 \newcommand{\ARWFourFourYearGini}{\csname si_ARWFourFourYearGini\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourFourYearFitKSD\endcsname{0.026\xspace}
+\expandafter\newcommand\csname si_ARWFourFourYearFitKSD\endcsname{0.028\xspace}
 \newcommand{\ARWFourFourYearFitKSD}{\csname si_ARWFourFourYearFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_ARWFourFourYearNTotal\endcsname{10,000\xspace}
 \newcommand{\ARWFourFourYearNTotal}{\csname si_ARWFourFourYearNTotal\endcsname\xspace}
@@ -77,19 +77,19 @@
 \newcommand{\ARWFourFourYearNZero}{\csname si_ARWFourFourYearNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_ARWFourFourYearZeroPercent\endcsname{0.0\xspace}
 \newcommand{\ARWFourFourYearZeroPercent}{\csname si_ARWFourFourYearZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourFourYearMedianTotal\endcsname{23\xspace}
+\expandafter\newcommand\csname si_ARWFourFourYearMedianTotal\endcsname{26\xspace}
 \newcommand{\ARWFourFourYearMedianTotal}{\csname si_ARWFourFourYearMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourFourYearSDTotal\endcsname{16.1\xspace}
+\expandafter\newcommand\csname si_ARWFourFourYearSDTotal\endcsname{18.0\xspace}
 \newcommand{\ARWFourFourYearSDTotal}{\csname si_ARWFourFourYearSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourFourYearVarianceTotal\endcsname{258.467\xspace}
+\expandafter\newcommand\csname si_ARWFourFourYearVarianceTotal\endcsname{324.794\xspace}
 \newcommand{\ARWFourFourYearVarianceTotal}{\csname si_ARWFourFourYearVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourCareerQQRtwo\endcsname{1.000\xspace}
+\expandafter\newcommand\csname si_ARWFourCareerQQRtwo\endcsname{0.999\xspace}
 \newcommand{\ARWFourCareerQQRtwo}{\csname si_ARWFourCareerQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourCareerMeanTotal\endcsname{147\xspace}
+\expandafter\newcommand\csname si_ARWFourCareerMeanTotal\endcsname{163\xspace}
 \newcommand{\ARWFourCareerMeanTotal}{\csname si_ARWFourCareerMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourCareerGini\endcsname{0.183\xspace}
+\expandafter\newcommand\csname si_ARWFourCareerGini\endcsname{0.177\xspace}
 \newcommand{\ARWFourCareerGini}{\csname si_ARWFourCareerGini\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourCareerFitKSD\endcsname{0.006\xspace}
+\expandafter\newcommand\csname si_ARWFourCareerFitKSD\endcsname{0.010\xspace}
 \newcommand{\ARWFourCareerFitKSD}{\csname si_ARWFourCareerFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_ARWFourCareerNTotal\endcsname{10,000\xspace}
 \newcommand{\ARWFourCareerNTotal}{\csname si_ARWFourCareerNTotal\endcsname\xspace}
@@ -99,54 +99,54 @@
 \newcommand{\ARWFourCareerNZero}{\csname si_ARWFourCareerNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_ARWFourCareerZeroPercent\endcsname{0.0\xspace}
 \newcommand{\ARWFourCareerZeroPercent}{\csname si_ARWFourCareerZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourCareerMedianTotal\endcsname{140\xspace}
+\expandafter\newcommand\csname si_ARWFourCareerMedianTotal\endcsname{156\xspace}
 \newcommand{\ARWFourCareerMedianTotal}{\csname si_ARWFourCareerMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourCareerSDTotal\endcsname{49.3\xspace}
+\expandafter\newcommand\csname si_ARWFourCareerSDTotal\endcsname{52.4\xspace}
 \newcommand{\ARWFourCareerSDTotal}{\csname si_ARWFourCareerSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourCareerVarianceTotal\endcsname{2427.361\xspace}
+\expandafter\newcommand\csname si_ARWFourCareerVarianceTotal\endcsname{2746.529\xspace}
 \newcommand{\ARWFourCareerVarianceTotal}{\csname si_ARWFourCareerVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankInitialFourYearSlope\endcsname{-0.0100\xspace}
+\expandafter\newcommand\csname si_ARWFourRankInitialFourYearSlope\endcsname{-0.0083\xspace}
 \newcommand{\ARWFourRankInitialFourYearSlope}{\csname si_ARWFourRankInitialFourYearSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankLagFiveFourYearSlope\endcsname{0.0009\xspace}
+\expandafter\newcommand\csname si_ARWFourRankLagFiveFourYearSlope\endcsname{0.0048\xspace}
 \newcommand{\ARWFourRankLagFiveFourYearSlope}{\csname si_ARWFourRankLagFiveFourYearSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankInitialRMSE\endcsname{0.2261\xspace}
+\expandafter\newcommand\csname si_ARWFourRankInitialRMSE\endcsname{0.2301\xspace}
 \newcommand{\ARWFourRankInitialRMSE}{\csname si_ARWFourRankInitialRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankLagThreeRMSE\endcsname{0.4146\xspace}
+\expandafter\newcommand\csname si_ARWFourRankLagThreeRMSE\endcsname{0.4056\xspace}
 \newcommand{\ARWFourRankLagThreeRMSE}{\csname si_ARWFourRankLagThreeRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankLagFiveRMSE\endcsname{0.4536\xspace}
+\expandafter\newcommand\csname si_ARWFourRankLagFiveRMSE\endcsname{0.4528\xspace}
 \newcommand{\ARWFourRankLagFiveRMSE}{\csname si_ARWFourRankLagFiveRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankInitialFinal\endcsname{0.002\xspace}
+\expandafter\newcommand\csname si_ARWFourRankInitialFinal\endcsname{0.005\xspace}
 \newcommand{\ARWFourRankInitialFinal}{\csname si_ARWFourRankInitialFinal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankLagThreeFinal\endcsname{0.203\xspace}
+\expandafter\newcommand\csname si_ARWFourRankLagThreeFinal\endcsname{0.211\xspace}
 \newcommand{\ARWFourRankLagThreeFinal}{\csname si_ARWFourRankLagThreeFinal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourRankLagFiveFinal\endcsname{0.077\xspace}
+\expandafter\newcommand\csname si_ARWFourRankLagFiveFinal\endcsname{0.082\xspace}
 \newcommand{\ARWFourRankLagFiveFinal}{\csname si_ARWFourRankLagFiveFinal\endcsname\xspace}
 \expandafter\newcommand\csname si_ARWFourFinalYearZeroPercent\endcsname{0.0\xspace}
 \newcommand{\ARWFourFinalYearZeroPercent}{\csname si_ARWFourFinalYearZeroPercent\endcsname\xspace}
-\newcommand{\GRWFourYearQQRtwo}{0.983\xspace}
-\newcommand{\GRWFourYearMeanTotal}{39,431\xspace}
-\newcommand{\GRWFourYearGini}{0.991\xspace}
-\expandafter\newcommand\csname si_GRWFourYearFitKSD\endcsname{0.047\xspace}
+\newcommand{\GRWFourYearQQRtwo}{0.972\xspace}
+\newcommand{\GRWFourYearMeanTotal}{264,694\xspace}
+\newcommand{\GRWFourYearGini}{0.997\xspace}
+\expandafter\newcommand\csname si_GRWFourYearFitKSD\endcsname{0.061\xspace}
 \newcommand{\GRWFourYearFitKSD}{\csname si_GRWFourYearFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_GRWFourYearNTotal\endcsname{10,000\xspace}
 \newcommand{\GRWFourYearNTotal}{\csname si_GRWFourYearNTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWFourYearNPositive\endcsname{9,826\xspace}
+\expandafter\newcommand\csname si_GRWFourYearNPositive\endcsname{9,775\xspace}
 \newcommand{\GRWFourYearNPositive}{\csname si_GRWFourYearNPositive\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWFourYearNZero\endcsname{174\xspace}
+\expandafter\newcommand\csname si_GRWFourYearNZero\endcsname{225\xspace}
 \newcommand{\GRWFourYearNZero}{\csname si_GRWFourYearNZero\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWFourYearZeroPercent\endcsname{1.7\xspace}
+\expandafter\newcommand\csname si_GRWFourYearZeroPercent\endcsname{2.2\xspace}
 \newcommand{\GRWFourYearZeroPercent}{\csname si_GRWFourYearZeroPercent\endcsname\xspace}
-\newcommand{\GRWFourYearMedianTotal}{33\xspace}
-\newcommand{\GRWFourYearSDTotal}{971,634.5\xspace}
-\expandafter\newcommand\csname si_GRWFourYearVarianceTotal\endcsname{944073560301.659\xspace}
+\newcommand{\GRWFourYearMedianTotal}{24\xspace}
+\newcommand{\GRWFourYearSDTotal}{11,382,492.2\xspace}
+\expandafter\newcommand\csname si_GRWFourYearVarianceTotal\endcsname{129561129755572.219\xspace}
 \newcommand{\GRWFourYearVarianceTotal}{\csname si_GRWFourYearVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWCareerQQRtwo\endcsname{0.956\xspace}
+\expandafter\newcommand\csname si_GRWCareerQQRtwo\endcsname{0.941\xspace}
 \newcommand{\GRWCareerQQRtwo}{\csname si_GRWCareerQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWCareerMeanTotal\endcsname{54,455\xspace}
+\expandafter\newcommand\csname si_GRWCareerMeanTotal\endcsname{364,067\xspace}
 \newcommand{\GRWCareerMeanTotal}{\csname si_GRWCareerMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWCareerGini\endcsname{0.984\xspace}
+\expandafter\newcommand\csname si_GRWCareerGini\endcsname{0.994\xspace}
 \newcommand{\GRWCareerGini}{\csname si_GRWCareerGini\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWCareerFitKSD\endcsname{0.069\xspace}
+\expandafter\newcommand\csname si_GRWCareerFitKSD\endcsname{0.083\xspace}
 \newcommand{\GRWCareerFitKSD}{\csname si_GRWCareerFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_GRWCareerNTotal\endcsname{10,000\xspace}
 \newcommand{\GRWCareerNTotal}{\csname si_GRWCareerNTotal\endcsname\xspace}
@@ -156,48 +156,48 @@
 \newcommand{\GRWCareerNZero}{\csname si_GRWCareerNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_GRWCareerZeroPercent\endcsname{0.0\xspace}
 \newcommand{\GRWCareerZeroPercent}{\csname si_GRWCareerZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWCareerMedianTotal\endcsname{251\xspace}
+\expandafter\newcommand\csname si_GRWCareerMedianTotal\endcsname{249\xspace}
 \newcommand{\GRWCareerMedianTotal}{\csname si_GRWCareerMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWCareerSDTotal\endcsname{1,200,590.1\xspace}
+\expandafter\newcommand\csname si_GRWCareerSDTotal\endcsname{12,574,042.1\xspace}
 \newcommand{\GRWCareerSDTotal}{\csname si_GRWCareerSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWCareerVarianceTotal\endcsname{1441416598471.042\xspace}
+\expandafter\newcommand\csname si_GRWCareerVarianceTotal\endcsname{158106534950811.156\xspace}
 \newcommand{\GRWCareerVarianceTotal}{\csname si_GRWCareerVarianceTotal\endcsname\xspace}
-\newcommand{\GRWRankInitialFourYearSlope}{-0.0221\xspace}
-\newcommand{\GRWRankLagFiveFourYearSlope}{0.0212\xspace}
-\expandafter\newcommand\csname si_GRWRankInitialRMSE\endcsname{0.0604\xspace}
+\newcommand{\GRWRankInitialFourYearSlope}{-0.0196\xspace}
+\newcommand{\GRWRankLagFiveFourYearSlope}{0.0262\xspace}
+\expandafter\newcommand\csname si_GRWRankInitialRMSE\endcsname{0.1136\xspace}
 \newcommand{\GRWRankInitialRMSE}{\csname si_GRWRankInitialRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWRankLagThreeRMSE\endcsname{0.2033\xspace}
+\expandafter\newcommand\csname si_GRWRankLagThreeRMSE\endcsname{0.1706\xspace}
 \newcommand{\GRWRankLagThreeRMSE}{\csname si_GRWRankLagThreeRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWRankLagFiveRMSE\endcsname{0.1840\xspace}
+\expandafter\newcommand\csname si_GRWRankLagFiveRMSE\endcsname{0.1424\xspace}
 \newcommand{\GRWRankLagFiveRMSE}{\csname si_GRWRankLagFiveRMSE\endcsname\xspace}
-\newcommand{\GRWRankInitialFinal}{0.136\xspace}
-\expandafter\newcommand\csname si_GRWRankLagThreeFinal\endcsname{0.825\xspace}
+\newcommand{\GRWRankInitialFinal}{0.093\xspace}
+\expandafter\newcommand\csname si_GRWRankLagThreeFinal\endcsname{0.796\xspace}
 \newcommand{\GRWRankLagThreeFinal}{\csname si_GRWRankLagThreeFinal\endcsname\xspace}
-\newcommand{\GRWRankLagFiveFinal}{0.734\xspace}
-\expandafter\newcommand\csname si_GRWFinalYearZeroPercent\endcsname{11.2\xspace}
+\newcommand{\GRWRankLagFiveFinal}{0.694\xspace}
+\expandafter\newcommand\csname si_GRWFinalYearZeroPercent\endcsname{15.3\xspace}
 \newcommand{\GRWFinalYearZeroPercent}{\csname si_GRWFinalYearZeroPercent\endcsname\xspace}
-\newcommand{\AROneFourYearQQRtwo}{0.989\xspace}
-\newcommand{\AROneFourYearMeanTotal}{28\xspace}
-\newcommand{\AROneFourYearGini}{0.530\xspace}
-\expandafter\newcommand\csname si_AROneFourYearFitKSD\endcsname{0.025\xspace}
+\newcommand{\AROneFourYearQQRtwo}{0.994\xspace}
+\newcommand{\AROneFourYearMeanTotal}{37\xspace}
+\newcommand{\AROneFourYearGini}{0.619\xspace}
+\expandafter\newcommand\csname si_AROneFourYearFitKSD\endcsname{0.021\xspace}
 \newcommand{\AROneFourYearFitKSD}{\csname si_AROneFourYearFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_AROneFourYearNTotal\endcsname{10,000\xspace}
 \newcommand{\AROneFourYearNTotal}{\csname si_AROneFourYearNTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneFourYearNPositive\endcsname{9,999\xspace}
+\expandafter\newcommand\csname si_AROneFourYearNPositive\endcsname{9,989\xspace}
 \newcommand{\AROneFourYearNPositive}{\csname si_AROneFourYearNPositive\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneFourYearNZero\endcsname{1\xspace}
+\expandafter\newcommand\csname si_AROneFourYearNZero\endcsname{11\xspace}
 \newcommand{\AROneFourYearNZero}{\csname si_AROneFourYearNZero\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneFourYearZeroPercent\endcsname{0.0\xspace}
+\expandafter\newcommand\csname si_AROneFourYearZeroPercent\endcsname{0.1\xspace}
 \newcommand{\AROneFourYearZeroPercent}{\csname si_AROneFourYearZeroPercent\endcsname\xspace}
-\newcommand{\AROneFourYearMedianTotal}{17\xspace}
-\newcommand{\AROneFourYearSDTotal}{35.7\xspace}
-\expandafter\newcommand\csname si_AROneFourYearVarianceTotal\endcsname{1276.700\xspace}
+\newcommand{\AROneFourYearMedianTotal}{18\xspace}
+\newcommand{\AROneFourYearSDTotal}{64.7\xspace}
+\expandafter\newcommand\csname si_AROneFourYearVarianceTotal\endcsname{4186.151\xspace}
 \newcommand{\AROneFourYearVarianceTotal}{\csname si_AROneFourYearVarianceTotal\endcsname\xspace}
 \expandafter\newcommand\csname si_AROneCareerQQRtwo\endcsname{0.999\xspace}
 \newcommand{\AROneCareerQQRtwo}{\csname si_AROneCareerQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneCareerMeanTotal\endcsname{156\xspace}
+\expandafter\newcommand\csname si_AROneCareerMeanTotal\endcsname{202\xspace}
 \newcommand{\AROneCareerMeanTotal}{\csname si_AROneCareerMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneCareerGini\endcsname{0.288\xspace}
+\expandafter\newcommand\csname si_AROneCareerGini\endcsname{0.367\xspace}
 \newcommand{\AROneCareerGini}{\csname si_AROneCareerGini\endcsname\xspace}
 \expandafter\newcommand\csname si_AROneCareerFitKSD\endcsname{0.008\xspace}
 \newcommand{\AROneCareerFitKSD}{\csname si_AROneCareerFitKSD\endcsname\xspace}
@@ -209,48 +209,48 @@
 \newcommand{\AROneCareerNZero}{\csname si_AROneCareerNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_AROneCareerZeroPercent\endcsname{0.0\xspace}
 \newcommand{\AROneCareerZeroPercent}{\csname si_AROneCareerZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneCareerMedianTotal\endcsname{135\xspace}
+\expandafter\newcommand\csname si_AROneCareerMedianTotal\endcsname{160\xspace}
 \newcommand{\AROneCareerMedianTotal}{\csname si_AROneCareerMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneCareerSDTotal\endcsname{89.0\xspace}
+\expandafter\newcommand\csname si_AROneCareerSDTotal\endcsname{168.8\xspace}
 \newcommand{\AROneCareerSDTotal}{\csname si_AROneCareerSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneCareerVarianceTotal\endcsname{7923.085\xspace}
+\expandafter\newcommand\csname si_AROneCareerVarianceTotal\endcsname{28482.265\xspace}
 \newcommand{\AROneCareerVarianceTotal}{\csname si_AROneCareerVarianceTotal\endcsname\xspace}
-\newcommand{\AROneRankInitialFourYearSlope}{-0.0123\xspace}
-\newcommand{\AROneRankLagFiveFourYearSlope}{0.0072\xspace}
-\expandafter\newcommand\csname si_AROneRankInitialRMSE\endcsname{0.2371\xspace}
+\newcommand{\AROneRankInitialFourYearSlope}{-0.0107\xspace}
+\newcommand{\AROneRankLagFiveFourYearSlope}{0.0112\xspace}
+\expandafter\newcommand\csname si_AROneRankInitialRMSE\endcsname{0.2363\xspace}
 \newcommand{\AROneRankInitialRMSE}{\csname si_AROneRankInitialRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneRankLagThreeRMSE\endcsname{0.3553\xspace}
+\expandafter\newcommand\csname si_AROneRankLagThreeRMSE\endcsname{0.3296\xspace}
 \newcommand{\AROneRankLagThreeRMSE}{\csname si_AROneRankLagThreeRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneRankLagFiveRMSE\endcsname{0.4191\xspace}
+\expandafter\newcommand\csname si_AROneRankLagFiveRMSE\endcsname{0.4054\xspace}
 \newcommand{\AROneRankLagFiveRMSE}{\csname si_AROneRankLagFiveRMSE\endcsname\xspace}
-\newcommand{\AROneRankInitialFinal}{0.001\xspace}
-\expandafter\newcommand\csname si_AROneRankLagThreeFinal\endcsname{0.277\xspace}
+\newcommand{\AROneRankInitialFinal}{0.000\xspace}
+\expandafter\newcommand\csname si_AROneRankLagThreeFinal\endcsname{0.352\xspace}
 \newcommand{\AROneRankLagThreeFinal}{\csname si_AROneRankLagThreeFinal\endcsname\xspace}
-\newcommand{\AROneRankLagFiveFinal}{0.121\xspace}
-\expandafter\newcommand\csname si_AROneFinalYearZeroPercent\endcsname{3.0\xspace}
+\newcommand{\AROneRankLagFiveFinal}{0.172\xspace}
+\expandafter\newcommand\csname si_AROneFinalYearZeroPercent\endcsname{5.7\xspace}
 \newcommand{\AROneFinalYearZeroPercent}{\csname si_AROneFinalYearZeroPercent\endcsname\xspace}
-\newcommand{\HurdleAROneFourYearQQRtwo}{0.929\xspace}
-\newcommand{\HurdleAROneFourYearMeanTotal}{25\xspace}
-\newcommand{\HurdleAROneFourYearGini}{0.467\xspace}
-\expandafter\newcommand\csname si_HurdleAROneFourYearFitKSD\endcsname{0.079\xspace}
+\newcommand{\HurdleAROneFourYearQQRtwo}{0.928\xspace}
+\newcommand{\HurdleAROneFourYearMeanTotal}{29\xspace}
+\newcommand{\HurdleAROneFourYearGini}{0.439\xspace}
+\expandafter\newcommand\csname si_HurdleAROneFourYearFitKSD\endcsname{0.076\xspace}
 \newcommand{\HurdleAROneFourYearFitKSD}{\csname si_HurdleAROneFourYearFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_HurdleAROneFourYearNTotal\endcsname{10,000\xspace}
 \newcommand{\HurdleAROneFourYearNTotal}{\csname si_HurdleAROneFourYearNTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneFourYearNPositive\endcsname{9,805\xspace}
+\expandafter\newcommand\csname si_HurdleAROneFourYearNPositive\endcsname{9,905\xspace}
 \newcommand{\HurdleAROneFourYearNPositive}{\csname si_HurdleAROneFourYearNPositive\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneFourYearNZero\endcsname{195\xspace}
+\expandafter\newcommand\csname si_HurdleAROneFourYearNZero\endcsname{95\xspace}
 \newcommand{\HurdleAROneFourYearNZero}{\csname si_HurdleAROneFourYearNZero\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneFourYearZeroPercent\endcsname{1.9\xspace}
+\expandafter\newcommand\csname si_HurdleAROneFourYearZeroPercent\endcsname{0.9\xspace}
 \newcommand{\HurdleAROneFourYearZeroPercent}{\csname si_HurdleAROneFourYearZeroPercent\endcsname\xspace}
-\newcommand{\HurdleAROneFourYearMedianTotal}{19\xspace}
-\newcommand{\HurdleAROneFourYearSDTotal}{24.3\xspace}
-\expandafter\newcommand\csname si_HurdleAROneFourYearVarianceTotal\endcsname{591.268\xspace}
+\newcommand{\HurdleAROneFourYearMedianTotal}{23\xspace}
+\newcommand{\HurdleAROneFourYearSDTotal}{26.2\xspace}
+\expandafter\newcommand\csname si_HurdleAROneFourYearVarianceTotal\endcsname{686.524\xspace}
 \newcommand{\HurdleAROneFourYearVarianceTotal}{\csname si_HurdleAROneFourYearVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneCareerQQRtwo\endcsname{0.991\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCareerQQRtwo\endcsname{0.987\xspace}
 \newcommand{\HurdleAROneCareerQQRtwo}{\csname si_HurdleAROneCareerQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneCareerMeanTotal\endcsname{136\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCareerMeanTotal\endcsname{152\xspace}
 \newcommand{\HurdleAROneCareerMeanTotal}{\csname si_HurdleAROneCareerMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneCareerGini\endcsname{0.255\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCareerGini\endcsname{0.238\xspace}
 \newcommand{\HurdleAROneCareerGini}{\csname si_HurdleAROneCareerGini\endcsname\xspace}
 \expandafter\newcommand\csname si_HurdleAROneCareerFitKSD\endcsname{0.031\xspace}
 \newcommand{\HurdleAROneCareerFitKSD}{\csname si_HurdleAROneCareerFitKSD\endcsname\xspace}
@@ -262,55 +262,55 @@
 \newcommand{\HurdleAROneCareerNZero}{\csname si_HurdleAROneCareerNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_HurdleAROneCareerZeroPercent\endcsname{0.0\xspace}
 \newcommand{\HurdleAROneCareerZeroPercent}{\csname si_HurdleAROneCareerZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneCareerMedianTotal\endcsname{126\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCareerMedianTotal\endcsname{143\xspace}
 \newcommand{\HurdleAROneCareerMedianTotal}{\csname si_HurdleAROneCareerMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneCareerSDTotal\endcsname{64.0\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCareerSDTotal\endcsname{66.5\xspace}
 \newcommand{\HurdleAROneCareerSDTotal}{\csname si_HurdleAROneCareerSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneCareerVarianceTotal\endcsname{4092.915\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCareerVarianceTotal\endcsname{4416.408\xspace}
 \newcommand{\HurdleAROneCareerVarianceTotal}{\csname si_HurdleAROneCareerVarianceTotal\endcsname\xspace}
-\newcommand{\HurdleAROneRankInitialFourYearSlope}{-0.0198\xspace}
-\newcommand{\HurdleAROneRankLagFiveFourYearSlope}{0.0041\xspace}
-\expandafter\newcommand\csname si_HurdleAROneRankInitialRMSE\endcsname{0.2292\xspace}
+\newcommand{\HurdleAROneRankInitialFourYearSlope}{-0.0143\xspace}
+\newcommand{\HurdleAROneRankLagFiveFourYearSlope}{0.0048\xspace}
+\expandafter\newcommand\csname si_HurdleAROneRankInitialRMSE\endcsname{0.2213\xspace}
 \newcommand{\HurdleAROneRankInitialRMSE}{\csname si_HurdleAROneRankInitialRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneRankLagThreeRMSE\endcsname{0.3062\xspace}
+\expandafter\newcommand\csname si_HurdleAROneRankLagThreeRMSE\endcsname{0.3412\xspace}
 \newcommand{\HurdleAROneRankLagThreeRMSE}{\csname si_HurdleAROneRankLagThreeRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneRankLagFiveRMSE\endcsname{0.3885\xspace}
+\expandafter\newcommand\csname si_HurdleAROneRankLagFiveRMSE\endcsname{0.4174\xspace}
 \newcommand{\HurdleAROneRankLagFiveRMSE}{\csname si_HurdleAROneRankLagFiveRMSE\endcsname\xspace}
-\newcommand{\HurdleAROneRankInitialFinal}{0.008\xspace}
-\expandafter\newcommand\csname si_HurdleAROneRankLagThreeFinal\endcsname{0.332\xspace}
+\newcommand{\HurdleAROneRankInitialFinal}{0.000\xspace}
+\expandafter\newcommand\csname si_HurdleAROneRankLagThreeFinal\endcsname{0.301\xspace}
 \newcommand{\HurdleAROneRankLagThreeFinal}{\csname si_HurdleAROneRankLagThreeFinal\endcsname\xspace}
-\newcommand{\HurdleAROneRankLagFiveFinal}{0.162\xspace}
-\expandafter\newcommand\csname si_HurdleAROneFinalYearZeroPercent\endcsname{17.3\xspace}
+\newcommand{\HurdleAROneRankLagFiveFinal}{0.139\xspace}
+\expandafter\newcommand\csname si_HurdleAROneFinalYearZeroPercent\endcsname{13.7\xspace}
 \newcommand{\HurdleAROneFinalYearZeroPercent}{\csname si_HurdleAROneFinalYearZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearQQRtwo\endcsname{0.936\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearQQRtwo\endcsname{0.931\xspace}
 \newcommand{\ARSixFourYearQQRtwo}{\csname si_ARSixFourYearQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearMeanTotal\endcsname{23\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearMeanTotal\endcsname{28\xspace}
 \newcommand{\ARSixFourYearMeanTotal}{\csname si_ARSixFourYearMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearGini\endcsname{0.442\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearGini\endcsname{0.419\xspace}
 \newcommand{\ARSixFourYearGini}{\csname si_ARSixFourYearGini\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearFitKSD\endcsname{0.102\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearFitKSD\endcsname{0.100\xspace}
 \newcommand{\ARSixFourYearFitKSD}{\csname si_ARSixFourYearFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_ARSixFourYearNTotal\endcsname{10,000\xspace}
 \newcommand{\ARSixFourYearNTotal}{\csname si_ARSixFourYearNTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearNPositive\endcsname{9,648\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearNPositive\endcsname{9,743\xspace}
 \newcommand{\ARSixFourYearNPositive}{\csname si_ARSixFourYearNPositive\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearNZero\endcsname{352\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearNZero\endcsname{257\xspace}
 \newcommand{\ARSixFourYearNZero}{\csname si_ARSixFourYearNZero\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearZeroPercent\endcsname{3.5\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearZeroPercent\endcsname{2.6\xspace}
 \newcommand{\ARSixFourYearZeroPercent}{\csname si_ARSixFourYearZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearMedianTotal\endcsname{20\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearMedianTotal\endcsname{24\xspace}
 \newcommand{\ARSixFourYearMedianTotal}{\csname si_ARSixFourYearMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearSDTotal\endcsname{20.1\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearSDTotal\endcsname{22.7\xspace}
 \newcommand{\ARSixFourYearSDTotal}{\csname si_ARSixFourYearSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFourYearVarianceTotal\endcsname{402.400\xspace}
+\expandafter\newcommand\csname si_ARSixFourYearVarianceTotal\endcsname{516.356\xspace}
 \newcommand{\ARSixFourYearVarianceTotal}{\csname si_ARSixFourYearVarianceTotal\endcsname\xspace}
 \expandafter\newcommand\csname si_ARSixCareerQQRtwo\endcsname{0.934\xspace}
 \newcommand{\ARSixCareerQQRtwo}{\csname si_ARSixCareerQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixCareerMeanTotal\endcsname{137\xspace}
+\expandafter\newcommand\csname si_ARSixCareerMeanTotal\endcsname{151\xspace}
 \newcommand{\ARSixCareerMeanTotal}{\csname si_ARSixCareerMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixCareerGini\endcsname{0.330\xspace}
+\expandafter\newcommand\csname si_ARSixCareerGini\endcsname{0.325\xspace}
 \newcommand{\ARSixCareerGini}{\csname si_ARSixCareerGini\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixCareerFitKSD\endcsname{0.089\xspace}
+\expandafter\newcommand\csname si_ARSixCareerFitKSD\endcsname{0.092\xspace}
 \newcommand{\ARSixCareerFitKSD}{\csname si_ARSixCareerFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_ARSixCareerNTotal\endcsname{10,000\xspace}
 \newcommand{\ARSixCareerNTotal}{\csname si_ARSixCareerNTotal\endcsname\xspace}
@@ -320,54 +320,54 @@
 \newcommand{\ARSixCareerNZero}{\csname si_ARSixCareerNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_ARSixCareerZeroPercent\endcsname{0.0\xspace}
 \newcommand{\ARSixCareerZeroPercent}{\csname si_ARSixCareerZeroPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixCareerMedianTotal\endcsname{125\xspace}
+\expandafter\newcommand\csname si_ARSixCareerMedianTotal\endcsname{139\xspace}
 \newcommand{\ARSixCareerMedianTotal}{\csname si_ARSixCareerMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixCareerSDTotal\endcsname{83.1\xspace}
+\expandafter\newcommand\csname si_ARSixCareerSDTotal\endcsname{89.4\xspace}
 \newcommand{\ARSixCareerSDTotal}{\csname si_ARSixCareerSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixCareerVarianceTotal\endcsname{6905.640\xspace}
+\expandafter\newcommand\csname si_ARSixCareerVarianceTotal\endcsname{7999.201\xspace}
 \newcommand{\ARSixCareerVarianceTotal}{\csname si_ARSixCareerVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankInitialFourYearSlope\endcsname{-0.0180\xspace}
+\expandafter\newcommand\csname si_ARSixRankInitialFourYearSlope\endcsname{-0.0135\xspace}
 \newcommand{\ARSixRankInitialFourYearSlope}{\csname si_ARSixRankInitialFourYearSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankLagFiveFourYearSlope\endcsname{0.0092\xspace}
+\expandafter\newcommand\csname si_ARSixRankLagFiveFourYearSlope\endcsname{0.0094\xspace}
 \newcommand{\ARSixRankLagFiveFourYearSlope}{\csname si_ARSixRankLagFiveFourYearSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankInitialRMSE\endcsname{0.0601\xspace}
+\expandafter\newcommand\csname si_ARSixRankInitialRMSE\endcsname{0.0868\xspace}
 \newcommand{\ARSixRankInitialRMSE}{\csname si_ARSixRankInitialRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankLagThreeRMSE\endcsname{0.0493\xspace}
+\expandafter\newcommand\csname si_ARSixRankLagThreeRMSE\endcsname{0.0696\xspace}
 \newcommand{\ARSixRankLagThreeRMSE}{\csname si_ARSixRankLagThreeRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankLagFiveRMSE\endcsname{0.0341\xspace}
+\expandafter\newcommand\csname si_ARSixRankLagFiveRMSE\endcsname{0.0538\xspace}
 \newcommand{\ARSixRankLagFiveRMSE}{\csname si_ARSixRankLagFiveRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankInitialFinal\endcsname{0.129\xspace}
+\expandafter\newcommand\csname si_ARSixRankInitialFinal\endcsname{0.101\xspace}
 \newcommand{\ARSixRankInitialFinal}{\csname si_ARSixRankInitialFinal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankLagThreeFinal\endcsname{0.592\xspace}
+\expandafter\newcommand\csname si_ARSixRankLagThreeFinal\endcsname{0.561\xspace}
 \newcommand{\ARSixRankLagThreeFinal}{\csname si_ARSixRankLagThreeFinal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRankLagFiveFinal\endcsname{0.531\xspace}
+\expandafter\newcommand\csname si_ARSixRankLagFiveFinal\endcsname{0.509\xspace}
 \newcommand{\ARSixRankLagFiveFinal}{\csname si_ARSixRankLagFiveFinal\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixFinalYearZeroPercent\endcsname{16.5\xspace}
+\expandafter\newcommand\csname si_ARSixFinalYearZeroPercent\endcsname{14.2\xspace}
 \newcommand{\ARSixFinalYearZeroPercent}{\csname si_ARSixFinalYearZeroPercent\endcsname\xspace}
 \newcommand{\HDHurdleFourYearQQRtwo}{0.972\xspace}
-\newcommand{\HDHurdleFourYearMeanTotal}{28\xspace}
+\newcommand{\HDHurdleFourYearMeanTotal}{29\xspace}
 \newcommand{\HDHurdleFourYearGini}{0.456\xspace}
-\expandafter\newcommand\csname si_HDHurdleFourYearFitKSD\endcsname{0.062\xspace}
+\expandafter\newcommand\csname si_HDHurdleFourYearFitKSD\endcsname{0.063\xspace}
 \newcommand{\HDHurdleFourYearFitKSD}{\csname si_HDHurdleFourYearFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHurdleFourYearNTotal\endcsname{10,000\xspace}
 \newcommand{\HDHurdleFourYearNTotal}{\csname si_HDHurdleFourYearNTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleFourYearNPositive\endcsname{9,780\xspace}
+\expandafter\newcommand\csname si_HDHurdleFourYearNPositive\endcsname{9,784\xspace}
 \newcommand{\HDHurdleFourYearNPositive}{\csname si_HDHurdleFourYearNPositive\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleFourYearNZero\endcsname{220\xspace}
+\expandafter\newcommand\csname si_HDHurdleFourYearNZero\endcsname{216\xspace}
 \newcommand{\HDHurdleFourYearNZero}{\csname si_HDHurdleFourYearNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHurdleFourYearZeroPercent\endcsname{2.2\xspace}
 \newcommand{\HDHurdleFourYearZeroPercent}{\csname si_HDHurdleFourYearZeroPercent\endcsname\xspace}
 \newcommand{\HDHurdleFourYearMedianTotal}{22\xspace}
-\newcommand{\HDHurdleFourYearSDTotal}{26.4\xspace}
-\expandafter\newcommand\csname si_HDHurdleFourYearVarianceTotal\endcsname{698.940\xspace}
+\newcommand{\HDHurdleFourYearSDTotal}{27.5\xspace}
+\expandafter\newcommand\csname si_HDHurdleFourYearVarianceTotal\endcsname{754.373\xspace}
 \newcommand{\HDHurdleFourYearVarianceTotal}{\csname si_HDHurdleFourYearVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleCareerQQRtwo\endcsname{0.966\xspace}
+\expandafter\newcommand\csname si_HDHurdleCareerQQRtwo\endcsname{0.964\xspace}
 \newcommand{\HDHurdleCareerQQRtwo}{\csname si_HDHurdleCareerQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleCareerMeanTotal\endcsname{151\xspace}
+\expandafter\newcommand\csname si_HDHurdleCareerMeanTotal\endcsname{152\xspace}
 \newcommand{\HDHurdleCareerMeanTotal}{\csname si_HDHurdleCareerMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleCareerGini\endcsname{0.326\xspace}
+\expandafter\newcommand\csname si_HDHurdleCareerGini\endcsname{0.327\xspace}
 \newcommand{\HDHurdleCareerGini}{\csname si_HDHurdleCareerGini\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleCareerFitKSD\endcsname{0.066\xspace}
+\expandafter\newcommand\csname si_HDHurdleCareerFitKSD\endcsname{0.063\xspace}
 \newcommand{\HDHurdleCareerFitKSD}{\csname si_HDHurdleCareerFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHurdleCareerNTotal\endcsname{10,000\xspace}
 \newcommand{\HDHurdleCareerNTotal}{\csname si_HDHurdleCareerNTotal\endcsname\xspace}
@@ -379,53 +379,53 @@
 \newcommand{\HDHurdleCareerZeroPercent}{\csname si_HDHurdleCareerZeroPercent\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHurdleCareerMedianTotal\endcsname{136\xspace}
 \newcommand{\HDHurdleCareerMedianTotal}{\csname si_HDHurdleCareerMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleCareerSDTotal\endcsname{92.1\xspace}
+\expandafter\newcommand\csname si_HDHurdleCareerSDTotal\endcsname{93.7\xspace}
 \newcommand{\HDHurdleCareerSDTotal}{\csname si_HDHurdleCareerSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleCareerVarianceTotal\endcsname{8478.215\xspace}
+\expandafter\newcommand\csname si_HDHurdleCareerVarianceTotal\endcsname{8775.419\xspace}
 \newcommand{\HDHurdleCareerVarianceTotal}{\csname si_HDHurdleCareerVarianceTotal\endcsname\xspace}
-\newcommand{\HDHurdleRankInitialFourYearSlope}{-0.0098\xspace}
-\newcommand{\HDHurdleRankLagFiveFourYearSlope}{0.0210\xspace}
-\expandafter\newcommand\csname si_HDHurdleRankInitialRMSE\endcsname{0.0757\xspace}
+\newcommand{\HDHurdleRankInitialFourYearSlope}{-0.0094\xspace}
+\newcommand{\HDHurdleRankLagFiveFourYearSlope}{0.0218\xspace}
+\expandafter\newcommand\csname si_HDHurdleRankInitialRMSE\endcsname{0.0715\xspace}
 \newcommand{\HDHurdleRankInitialRMSE}{\csname si_HDHurdleRankInitialRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleRankLagThreeRMSE\endcsname{0.0549\xspace}
+\expandafter\newcommand\csname si_HDHurdleRankLagThreeRMSE\endcsname{0.0588\xspace}
 \newcommand{\HDHurdleRankLagThreeRMSE}{\csname si_HDHurdleRankLagThreeRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleRankLagFiveRMSE\endcsname{0.0384\xspace}
+\expandafter\newcommand\csname si_HDHurdleRankLagFiveRMSE\endcsname{0.0369\xspace}
 \newcommand{\HDHurdleRankLagFiveRMSE}{\csname si_HDHurdleRankLagFiveRMSE\endcsname\xspace}
-\newcommand{\HDHurdleRankInitialFinal}{0.123\xspace}
-\expandafter\newcommand\csname si_HDHurdleRankLagThreeFinal\endcsname{0.610\xspace}
+\newcommand{\HDHurdleRankInitialFinal}{0.140\xspace}
+\expandafter\newcommand\csname si_HDHurdleRankLagThreeFinal\endcsname{0.603\xspace}
 \newcommand{\HDHurdleRankLagThreeFinal}{\csname si_HDHurdleRankLagThreeFinal\endcsname\xspace}
-\newcommand{\HDHurdleRankLagFiveFinal}{0.553\xspace}
+\newcommand{\HDHurdleRankLagFiveFinal}{0.555\xspace}
 \expandafter\newcommand\csname si_HDHurdleFinalYearZeroPercent\endcsname{13.8\xspace}
 \newcommand{\HDHurdleFinalYearZeroPercent}{\csname si_HDHurdleFinalYearZeroPercent\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryFourYearQQRtwo\endcsname{0.989\xspace}
 \newcommand{\HDNullHistoryFourYearQQRtwo}{\csname si_HDNullHistoryFourYearQQRtwo\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryFourYearMeanTotal\endcsname{29\xspace}
 \newcommand{\HDNullHistoryFourYearMeanTotal}{\csname si_HDNullHistoryFourYearMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryFourYearGini\endcsname{0.468\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryFourYearGini\endcsname{0.462\xspace}
 \newcommand{\HDNullHistoryFourYearGini}{\csname si_HDNullHistoryFourYearGini\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryFourYearFitKSD\endcsname{0.041\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryFourYearFitKSD\endcsname{0.037\xspace}
 \newcommand{\HDNullHistoryFourYearFitKSD}{\csname si_HDNullHistoryFourYearFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryFourYearNTotal\endcsname{10,000\xspace}
 \newcommand{\HDNullHistoryFourYearNTotal}{\csname si_HDNullHistoryFourYearNTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryFourYearNPositive\endcsname{9,901\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryFourYearNPositive\endcsname{9,903\xspace}
 \newcommand{\HDNullHistoryFourYearNPositive}{\csname si_HDNullHistoryFourYearNPositive\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryFourYearNZero\endcsname{99\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryFourYearNZero\endcsname{97\xspace}
 \newcommand{\HDNullHistoryFourYearNZero}{\csname si_HDNullHistoryFourYearNZero\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryFourYearZeroPercent\endcsname{1.0\xspace}
 \newcommand{\HDNullHistoryFourYearZeroPercent}{\csname si_HDNullHistoryFourYearZeroPercent\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryFourYearMedianTotal\endcsname{21\xspace}
 \newcommand{\HDNullHistoryFourYearMedianTotal}{\csname si_HDNullHistoryFourYearMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryFourYearSDTotal\endcsname{32.3\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryFourYearSDTotal\endcsname{28.9\xspace}
 \newcommand{\HDNullHistoryFourYearSDTotal}{\csname si_HDNullHistoryFourYearSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryFourYearVarianceTotal\endcsname{1042.403\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryFourYearVarianceTotal\endcsname{833.848\xspace}
 \newcommand{\HDNullHistoryFourYearVarianceTotal}{\csname si_HDNullHistoryFourYearVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryCareerQQRtwo\endcsname{0.998\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCareerQQRtwo\endcsname{0.999\xspace}
 \newcommand{\HDNullHistoryCareerQQRtwo}{\csname si_HDNullHistoryCareerQQRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryCareerMeanTotal\endcsname{154\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCareerMeanTotal\endcsname{155\xspace}
 \newcommand{\HDNullHistoryCareerMeanTotal}{\csname si_HDNullHistoryCareerMeanTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryCareerGini\endcsname{0.243\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCareerGini\endcsname{0.242\xspace}
 \newcommand{\HDNullHistoryCareerGini}{\csname si_HDNullHistoryCareerGini\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryCareerFitKSD\endcsname{0.013\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCareerFitKSD\endcsname{0.012\xspace}
 \newcommand{\HDNullHistoryCareerFitKSD}{\csname si_HDNullHistoryCareerFitKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryCareerNTotal\endcsname{10,000\xspace}
 \newcommand{\HDNullHistoryCareerNTotal}{\csname si_HDNullHistoryCareerNTotal\endcsname\xspace}
@@ -437,33 +437,33 @@
 \newcommand{\HDNullHistoryCareerZeroPercent}{\csname si_HDNullHistoryCareerZeroPercent\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryCareerMedianTotal\endcsname{141\xspace}
 \newcommand{\HDNullHistoryCareerMedianTotal}{\csname si_HDNullHistoryCareerMedianTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryCareerSDTotal\endcsname{73.1\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCareerSDTotal\endcsname{71.3\xspace}
 \newcommand{\HDNullHistoryCareerSDTotal}{\csname si_HDNullHistoryCareerSDTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryCareerVarianceTotal\endcsname{5337.141\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCareerVarianceTotal\endcsname{5081.633\xspace}
 \newcommand{\HDNullHistoryCareerVarianceTotal}{\csname si_HDNullHistoryCareerVarianceTotal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankInitialFourYearSlope\endcsname{-0.0115\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankInitialFourYearSlope\endcsname{-0.0121\xspace}
 \newcommand{\HDNullHistoryRankInitialFourYearSlope}{\csname si_HDNullHistoryRankInitialFourYearSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankLagFiveFourYearSlope\endcsname{0.0111\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankLagFiveFourYearSlope\endcsname{0.0108\xspace}
 \newcommand{\HDNullHistoryRankLagFiveFourYearSlope}{\csname si_HDNullHistoryRankLagFiveFourYearSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankInitialRMSE\endcsname{0.2263\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankInitialRMSE\endcsname{0.2394\xspace}
 \newcommand{\HDNullHistoryRankInitialRMSE}{\csname si_HDNullHistoryRankInitialRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankLagThreeRMSE\endcsname{0.3014\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankLagThreeRMSE\endcsname{0.3092\xspace}
 \newcommand{\HDNullHistoryRankLagThreeRMSE}{\csname si_HDNullHistoryRankLagThreeRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankLagFiveRMSE\endcsname{0.3886\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankLagFiveRMSE\endcsname{0.3937\xspace}
 \newcommand{\HDNullHistoryRankLagFiveRMSE}{\csname si_HDNullHistoryRankLagFiveRMSE\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankInitialFinal\endcsname{0.007\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankInitialFinal\endcsname{-0.014\xspace}
 \newcommand{\HDNullHistoryRankInitialFinal}{\csname si_HDNullHistoryRankInitialFinal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankLagThreeFinal\endcsname{0.357\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankLagThreeFinal\endcsname{0.349\xspace}
 \newcommand{\HDNullHistoryRankLagThreeFinal}{\csname si_HDNullHistoryRankLagThreeFinal\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRankLagFiveFinal\endcsname{0.182\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRankLagFiveFinal\endcsname{0.183\xspace}
 \newcommand{\HDNullHistoryRankLagFiveFinal}{\csname si_HDNullHistoryRankLagFiveFinal\endcsname\xspace}
 \expandafter\newcommand\csname si_HDNullHistoryFinalYearZeroPercent\endcsname{14.1\xspace}
 \newcommand{\HDNullHistoryFinalYearZeroPercent}{\csname si_HDNullHistoryFinalYearZeroPercent\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHurdleQQSeedCount\endcsname{200\xspace}
 \newcommand{\HDHurdleQQSeedCount}{\csname si_HDHurdleQQSeedCount\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleQQClosestSeedCount\endcsname{200\xspace}
+\expandafter\newcommand\csname si_HDHurdleQQClosestSeedCount\endcsname{171\xspace}
 \newcommand{\HDHurdleQQClosestSeedCount}{\csname si_HDHurdleQQClosestSeedCount\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleQQBelowSeedCount\endcsname{185\xspace}
+\expandafter\newcommand\csname si_HDHurdleQQBelowSeedCount\endcsname{186\xspace}
 \newcommand{\HDHurdleQQBelowSeedCount}{\csname si_HDHurdleQQBelowSeedCount\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHistoryActivityNullNLL\endcsname{0.324273\xspace}
 \newcommand{\HDHistoryActivityNullNLL}{\csname si_HDHistoryActivityNullNLL\endcsname\xspace}
@@ -471,15 +471,15 @@
 \newcommand{\HDHistoryActivityNLL}{\csname si_HDHistoryActivityNLL\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHistoryActivityGainNats\endcsname{0.018643\xspace}
 \newcommand{\HDHistoryActivityGainNats}{\csname si_HDHistoryActivityGainNats\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHistoryPositiveNullNLL\endcsname{0.834383\xspace}
+\expandafter\newcommand\csname si_HDHistoryPositiveNullNLL\endcsname{2.441408\xspace}
 \newcommand{\HDHistoryPositiveNullNLL}{\csname si_HDHistoryPositiveNullNLL\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHistoryPositiveNLL\endcsname{0.783538\xspace}
+\expandafter\newcommand\csname si_HDHistoryPositiveNLL\endcsname{2.390564\xspace}
 \newcommand{\HDHistoryPositiveNLL}{\csname si_HDHistoryPositiveNLL\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHistoryPositiveGainNats\endcsname{0.050844\xspace}
 \newcommand{\HDHistoryPositiveGainNats}{\csname si_HDHistoryPositiveGainNats\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHistoryJointNullNLL\endcsname{1.158656\xspace}
+\expandafter\newcommand\csname si_HDHistoryJointNullNLL\endcsname{2.765681\xspace}
 \newcommand{\HDHistoryJointNullNLL}{\csname si_HDHistoryJointNullNLL\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHistoryJointNLL\endcsname{1.089169\xspace}
+\expandafter\newcommand\csname si_HDHistoryJointNLL\endcsname{2.696194\xspace}
 \newcommand{\HDHistoryJointNLL}{\csname si_HDHistoryJointNLL\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHistoryJointGainNats\endcsname{0.069487\xspace}
 \newcommand{\HDHistoryJointGainNats}{\csname si_HDHistoryJointGainNats\endcsname\xspace}
@@ -491,6 +491,50 @@
 \newcommand{\HDHistoryOuterFolds}{\csname si_HDHistoryOuterFolds\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHistoryInnerFolds\endcsname{5\xspace}
 \newcommand{\HDHistoryInnerFolds}{\csname si_HDHistoryInnerFolds\endcsname\xspace}
+\expandafter\newcommand\csname si_GRWCVActivityNLL\endcsname{0.373944\xspace}
+\newcommand{\GRWCVActivityNLL}{\csname si_GRWCVActivityNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_GRWCVPositiveNLL\endcsname{2.822956\xspace}
+\newcommand{\GRWCVPositiveNLL}{\csname si_GRWCVPositiveNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_GRWCVJointNLL\endcsname{3.196900\xspace}
+\newcommand{\GRWCVJointNLL}{\csname si_GRWCVJointNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_AROneCVActivityNLL\endcsname{0.416858\xspace}
+\newcommand{\AROneCVActivityNLL}{\csname si_AROneCVActivityNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_AROneCVPositiveNLL\endcsname{2.709695\xspace}
+\newcommand{\AROneCVPositiveNLL}{\csname si_AROneCVPositiveNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_AROneCVJointNLL\endcsname{3.126553\xspace}
+\newcommand{\AROneCVJointNLL}{\csname si_AROneCVJointNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCVActivityNLL\endcsname{0.325296\xspace}
+\newcommand{\HurdleAROneCVActivityNLL}{\csname si_HurdleAROneCVActivityNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCVPositiveNLL\endcsname{2.473588\xspace}
+\newcommand{\HurdleAROneCVPositiveNLL}{\csname si_HurdleAROneCVPositiveNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HurdleAROneCVJointNLL\endcsname{2.798884\xspace}
+\newcommand{\HurdleAROneCVJointNLL}{\csname si_HurdleAROneCVJointNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCVActivityNLL\endcsname{0.324273\xspace}
+\newcommand{\HDNullHistoryCVActivityNLL}{\csname si_HDNullHistoryCVActivityNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCVPositiveNLL\endcsname{2.441408\xspace}
+\newcommand{\HDNullHistoryCVPositiveNLL}{\csname si_HDNullHistoryCVPositiveNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryCVJointNLL\endcsname{2.765681\xspace}
+\newcommand{\HDNullHistoryCVJointNLL}{\csname si_HDNullHistoryCVJointNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HDHurdleCVActivityNLL\endcsname{0.305630\xspace}
+\newcommand{\HDHurdleCVActivityNLL}{\csname si_HDHurdleCVActivityNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HDHurdleCVPositiveNLL\endcsname{2.390564\xspace}
+\newcommand{\HDHurdleCVPositiveNLL}{\csname si_HDHurdleCVPositiveNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HDHurdleCVJointNLL\endcsname{2.696194\xspace}
+\newcommand{\HDHurdleCVJointNLL}{\csname si_HDHurdleCVJointNLL\endcsname\xspace}
+\expandafter\newcommand\csname si_HDArchitectureActivityGainNats\endcsname{0.001023\xspace}
+\newcommand{\HDArchitectureActivityGainNats}{\csname si_HDArchitectureActivityGainNats\endcsname\xspace}
+\expandafter\newcommand\csname si_HDArchitecturePositiveGainNats\endcsname{0.032180\xspace}
+\newcommand{\HDArchitecturePositiveGainNats}{\csname si_HDArchitecturePositiveGainNats\endcsname\xspace}
+\expandafter\newcommand\csname si_HDArchitectureJointGainNats\endcsname{0.033203\xspace}
+\newcommand{\HDArchitectureJointGainNats}{\csname si_HDArchitectureJointGainNats\endcsname\xspace}
+\expandafter\newcommand\csname si_HDTotalActivityGainNats\endcsname{0.019666\xspace}
+\newcommand{\HDTotalActivityGainNats}{\csname si_HDTotalActivityGainNats\endcsname\xspace}
+\expandafter\newcommand\csname si_HDTotalPositiveGainNats\endcsname{0.083025\xspace}
+\newcommand{\HDTotalPositiveGainNats}{\csname si_HDTotalPositiveGainNats\endcsname\xspace}
+\expandafter\newcommand\csname si_HDTotalJointGainNats\endcsname{0.102691\xspace}
+\newcommand{\HDTotalJointGainNats}{\csname si_HDTotalJointGainNats\endcsname\xspace}
+\expandafter\newcommand\csname si_HDHurdleRho\endcsname{0.686\xspace}
+\newcommand{\HDHurdleRho}{\csname si_HDHurdleRho\endcsname\xspace}
 \expandafter\newcommand\csname si_DBLPQQRtwo\endcsname{\DBLPFourYearQQRtwo\xspace}
 \newcommand{\DBLPQQRtwo}{\csname si_DBLPQQRtwo\endcsname\xspace}
 \expandafter\newcommand\csname si_ARWFourQQRtwo\endcsname{\ARWFourFourYearQQRtwo\xspace}
@@ -509,159 +553,157 @@
 \newcommand{\HDNullHistoryQQRtwo}{\csname si_HDNullHistoryQQRtwo\endcsname\xspace}
 \expandafter\newcommand\csname si_GRWLognormalRtwo\endcsname{\GRWFourYearQQRtwo\xspace}
 \newcommand{\GRWLognormalRtwo}{\csname si_GRWLognormalRtwo\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualWassersteinMean\endcsname{0.95\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualWassersteinMean\endcsname{0.97\xspace}
 \newcommand{\ARWFourAnnualWassersteinMean}{\csname si_ARWFourAnnualWassersteinMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualWassersteinSlope\endcsname{0.05\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualWassersteinSlope\endcsname{0.04\xspace}
 \newcommand{\ARWFourAnnualWassersteinSlope}{\csname si_ARWFourAnnualWassersteinSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageOneMean\endcsname{0.60\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageOneMean\endcsname{0.74\xspace}
 \newcommand{\ARWFourAnnualWassersteinStageOneMean}{\csname si_ARWFourAnnualWassersteinStageOneMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageTwoMean\endcsname{0.63\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageTwoMean\endcsname{0.60\xspace}
 \newcommand{\ARWFourAnnualWassersteinStageTwoMean}{\csname si_ARWFourAnnualWassersteinStageTwoMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageThreeMean\endcsname{0.99\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageThreeMean\endcsname{0.96\xspace}
 \newcommand{\ARWFourAnnualWassersteinStageThreeMean}{\csname si_ARWFourAnnualWassersteinStageThreeMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageFourMean\endcsname{1.29\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualWassersteinStageFourMean\endcsname{1.26\xspace}
 \newcommand{\ARWFourAnnualWassersteinStageFourMean}{\csname si_ARWFourAnnualWassersteinStageFourMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualMeanNRMSEPercent\endcsname{7.51\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualMeanNRMSEPercent\endcsname{6.98\xspace}
 \newcommand{\ARWFourAnnualMeanNRMSEPercent}{\csname si_ARWFourAnnualMeanNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualMedianNRMSEPercent\endcsname{8.39\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualMedianNRMSEPercent\endcsname{19.07\xspace}
 \newcommand{\ARWFourAnnualMedianNRMSEPercent}{\csname si_ARWFourAnnualMedianNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourAnnualVarianceNRMSEPercent\endcsname{47.74\xspace}
+\expandafter\newcommand\csname si_ARWFourAnnualVarianceNRMSEPercent\endcsname{31.99\xspace}
 \newcommand{\ARWFourAnnualVarianceNRMSEPercent}{\csname si_ARWFourAnnualVarianceNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARWFourDropoutRMSEPoints\endcsname{10.50\xspace}
+\expandafter\newcommand\csname si_ARWFourDropoutRMSEPoints\endcsname{11.92\xspace}
 \newcommand{\ARWFourDropoutRMSEPoints}{\csname si_ARWFourDropoutRMSEPoints\endcsname\xspace}
 \expandafter\newcommand\csname si_ARWFourLongestInactiveSpellKSD\endcsname{0.5451\xspace}
 \newcommand{\ARWFourLongestInactiveSpellKSD}{\csname si_ARWFourLongestInactiveSpellKSD\endcsname\xspace}
-\newcommand{\GRWAnnualWassersteinMean}{2587.01\xspace}
-\expandafter\newcommand\csname si_GRWAnnualWassersteinSlope\endcsname{514.73\xspace}
+\newcommand{\GRWAnnualWassersteinMean}{18197.48\xspace}
+\expandafter\newcommand\csname si_GRWAnnualWassersteinSlope\endcsname{3681.30\xspace}
 \newcommand{\GRWAnnualWassersteinSlope}{\csname si_GRWAnnualWassersteinSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWAnnualWassersteinStageOneMean\endcsname{18.45\xspace}
+\expandafter\newcommand\csname si_GRWAnnualWassersteinStageOneMean\endcsname{107.36\xspace}
 \newcommand{\GRWAnnualWassersteinStageOneMean}{\csname si_GRWAnnualWassersteinStageOneMean\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWAnnualWassersteinStageTwoMean\endcsname{140.84\xspace}
+\expandafter\newcommand\csname si_GRWAnnualWassersteinStageTwoMean\endcsname{721.22\xspace}
 \newcommand{\GRWAnnualWassersteinStageTwoMean}{\csname si_GRWAnnualWassersteinStageTwoMean\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWAnnualWassersteinStageThreeMean\endcsname{826.21\xspace}
+\expandafter\newcommand\csname si_GRWAnnualWassersteinStageThreeMean\endcsname{5669.21\xspace}
 \newcommand{\GRWAnnualWassersteinStageThreeMean}{\csname si_GRWAnnualWassersteinStageThreeMean\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWAnnualWassersteinStageFourMean\endcsname{6979.33\xspace}
+\expandafter\newcommand\csname si_GRWAnnualWassersteinStageFourMean\endcsname{46763.05\xspace}
 \newcommand{\GRWAnnualWassersteinStageFourMean}{\csname si_GRWAnnualWassersteinStageFourMean\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWAnnualMeanNRMSEPercent\endcsname{73780.68\xspace}
+\expandafter\newcommand\csname si_GRWAnnualMeanNRMSEPercent\endcsname{492329.18\xspace}
 \newcommand{\GRWAnnualMeanNRMSEPercent}{\csname si_GRWAnnualMeanNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWAnnualMedianNRMSEPercent\endcsname{19.16\xspace}
+\expandafter\newcommand\csname si_GRWAnnualMedianNRMSEPercent\endcsname{25.27\xspace}
 \newcommand{\GRWAnnualMedianNRMSEPercent}{\csname si_GRWAnnualMedianNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_GRWAnnualVarianceNRMSEPercent\endcsname{104461792848.14\xspace}
+\expandafter\newcommand\csname si_GRWAnnualVarianceNRMSEPercent\endcsname{11319561327077.65\xspace}
 \newcommand{\GRWAnnualVarianceNRMSEPercent}{\csname si_GRWAnnualVarianceNRMSEPercent\endcsname\xspace}
-\newcommand{\GRWDropoutRMSEPoints}{7.00\xspace}
-\newcommand{\GRWRestartHazardRMSEPoints}{15.10\xspace}
-\expandafter\newcommand\csname si_GRWLongestInactiveSpellKSD\endcsname{0.0791\xspace}
+\newcommand{\GRWDropoutRMSEPoints}{6.64\xspace}
+\newcommand{\GRWRestartHazardRMSEPoints}{17.35\xspace}
+\expandafter\newcommand\csname si_GRWLongestInactiveSpellKSD\endcsname{0.1802\xspace}
 \newcommand{\GRWLongestInactiveSpellKSD}{\csname si_GRWLongestInactiveSpellKSD\endcsname\xspace}
-\newcommand{\AROneAnnualWassersteinMean}{1.89\xspace}
-\expandafter\newcommand\csname si_AROneAnnualWassersteinSlope\endcsname{0.03\xspace}
+\newcommand{\AROneAnnualWassersteinMean}{4.20\xspace}
+\expandafter\newcommand\csname si_AROneAnnualWassersteinSlope\endcsname{-0.06\xspace}
 \newcommand{\AROneAnnualWassersteinSlope}{\csname si_AROneAnnualWassersteinSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneAnnualWassersteinStageOneMean\endcsname{1.50\xspace}
+\expandafter\newcommand\csname si_AROneAnnualWassersteinStageOneMean\endcsname{4.97\xspace}
 \newcommand{\AROneAnnualWassersteinStageOneMean}{\csname si_AROneAnnualWassersteinStageOneMean\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneAnnualWassersteinStageTwoMean\endcsname{2.04\xspace}
+\expandafter\newcommand\csname si_AROneAnnualWassersteinStageTwoMean\endcsname{4.47\xspace}
 \newcommand{\AROneAnnualWassersteinStageTwoMean}{\csname si_AROneAnnualWassersteinStageTwoMean\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneAnnualWassersteinStageThreeMean\endcsname{1.97\xspace}
+\expandafter\newcommand\csname si_AROneAnnualWassersteinStageThreeMean\endcsname{3.88\xspace}
 \newcommand{\AROneAnnualWassersteinStageThreeMean}{\csname si_AROneAnnualWassersteinStageThreeMean\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneAnnualWassersteinStageFourMean\endcsname{2.02\xspace}
+\expandafter\newcommand\csname si_AROneAnnualWassersteinStageFourMean\endcsname{3.91\xspace}
 \newcommand{\AROneAnnualWassersteinStageFourMean}{\csname si_AROneAnnualWassersteinStageFourMean\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneAnnualMeanNRMSEPercent\endcsname{5.22\xspace}
+\expandafter\newcommand\csname si_AROneAnnualMeanNRMSEPercent\endcsname{30.33\xspace}
 \newcommand{\AROneAnnualMeanNRMSEPercent}{\csname si_AROneAnnualMeanNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneAnnualMedianNRMSEPercent\endcsname{30.97\xspace}
+\expandafter\newcommand\csname si_AROneAnnualMedianNRMSEPercent\endcsname{31.18\xspace}
 \newcommand{\AROneAnnualMedianNRMSEPercent}{\csname si_AROneAnnualMedianNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_AROneAnnualVarianceNRMSEPercent\endcsname{168.76\xspace}
+\expandafter\newcommand\csname si_AROneAnnualVarianceNRMSEPercent\endcsname{823.17\xspace}
 \newcommand{\AROneAnnualVarianceNRMSEPercent}{\csname si_AROneAnnualVarianceNRMSEPercent\endcsname\xspace}
-\newcommand{\AROneDropoutRMSEPoints}{9.15\xspace}
-\newcommand{\AROneRestartHazardRMSEPoints}{21.59\xspace}
-\expandafter\newcommand\csname si_AROneLongestInactiveSpellKSD\endcsname{0.3171\xspace}
+\newcommand{\AROneDropoutRMSEPoints}{9.16\xspace}
+\newcommand{\AROneRestartHazardRMSEPoints}{16.61\xspace}
+\expandafter\newcommand\csname si_AROneLongestInactiveSpellKSD\endcsname{0.1733\xspace}
 \newcommand{\AROneLongestInactiveSpellKSD}{\csname si_AROneLongestInactiveSpellKSD\endcsname\xspace}
-\newcommand{\HurdleAROneAnnualWassersteinMean}{1.06\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinSlope\endcsname{0.01\xspace}
+\newcommand{\HurdleAROneAnnualWassersteinMean}{0.59\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinSlope\endcsname{-0.02\xspace}
 \newcommand{\HurdleAROneAnnualWassersteinSlope}{\csname si_HurdleAROneAnnualWassersteinSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageOneMean\endcsname{0.96\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageOneMean\endcsname{0.82\xspace}
 \newcommand{\HurdleAROneAnnualWassersteinStageOneMean}{\csname si_HurdleAROneAnnualWassersteinStageOneMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageTwoMean\endcsname{0.81\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageTwoMean\endcsname{0.67\xspace}
 \newcommand{\HurdleAROneAnnualWassersteinStageTwoMean}{\csname si_HurdleAROneAnnualWassersteinStageTwoMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageThreeMean\endcsname{1.18\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageThreeMean\endcsname{0.51\xspace}
 \newcommand{\HurdleAROneAnnualWassersteinStageThreeMean}{\csname si_HurdleAROneAnnualWassersteinStageThreeMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageFourMean\endcsname{1.13\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualWassersteinStageFourMean\endcsname{0.50\xspace}
 \newcommand{\HurdleAROneAnnualWassersteinStageFourMean}{\csname si_HurdleAROneAnnualWassersteinStageFourMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualMeanNRMSEPercent\endcsname{12.95\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualMeanNRMSEPercent\endcsname{3.42\xspace}
 \newcommand{\HurdleAROneAnnualMeanNRMSEPercent}{\csname si_HurdleAROneAnnualMeanNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualMedianNRMSEPercent\endcsname{19.58\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualMedianNRMSEPercent\endcsname{6.11\xspace}
 \newcommand{\HurdleAROneAnnualMedianNRMSEPercent}{\csname si_HurdleAROneAnnualMedianNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HurdleAROneAnnualVarianceNRMSEPercent\endcsname{15.06\xspace}
+\expandafter\newcommand\csname si_HurdleAROneAnnualVarianceNRMSEPercent\endcsname{29.52\xspace}
 \newcommand{\HurdleAROneAnnualVarianceNRMSEPercent}{\csname si_HurdleAROneAnnualVarianceNRMSEPercent\endcsname\xspace}
-\newcommand{\HurdleAROneDropoutRMSEPoints}{4.17\xspace}
-\newcommand{\HurdleAROneRestartHazardRMSEPoints}{8.12\xspace}
-\expandafter\newcommand\csname si_HurdleAROneLongestInactiveSpellKSD\endcsname{0.1826\xspace}
+\newcommand{\HurdleAROneDropoutRMSEPoints}{4.70\xspace}
+\newcommand{\HurdleAROneRestartHazardRMSEPoints}{7.70\xspace}
+\expandafter\newcommand\csname si_HurdleAROneLongestInactiveSpellKSD\endcsname{0.1707\xspace}
 \newcommand{\HurdleAROneLongestInactiveSpellKSD}{\csname si_HurdleAROneLongestInactiveSpellKSD\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualWassersteinMean\endcsname{0.94\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualWassersteinMean\endcsname{0.50\xspace}
 \newcommand{\ARSixAnnualWassersteinMean}{\csname si_ARSixAnnualWassersteinMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualWassersteinSlope\endcsname{0.05\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualWassersteinSlope\endcsname{-0.00\xspace}
 \newcommand{\ARSixAnnualWassersteinSlope}{\csname si_ARSixAnnualWassersteinSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualWassersteinStageOneMean\endcsname{0.46\xspace}
-\newcommand{\ARSixAnnualWassersteinStageOneMean}{\csname si_ARSixAnnualWassersteinStageOneMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualWassersteinStageTwoMean\endcsname{0.74\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualWassersteinStageTwoMean\endcsname{0.55\xspace}
 \newcommand{\ARSixAnnualWassersteinStageTwoMean}{\csname si_ARSixAnnualWassersteinStageTwoMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualWassersteinStageThreeMean\endcsname{1.00\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualWassersteinStageThreeMean\endcsname{0.47\xspace}
 \newcommand{\ARSixAnnualWassersteinStageThreeMean}{\csname si_ARSixAnnualWassersteinStageThreeMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualWassersteinStageFourMean\endcsname{1.30\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualWassersteinStageFourMean\endcsname{0.50\xspace}
 \newcommand{\ARSixAnnualWassersteinStageFourMean}{\csname si_ARSixAnnualWassersteinStageFourMean\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualMeanNRMSEPercent\endcsname{14.53\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualMeanNRMSEPercent\endcsname{3.51\xspace}
 \newcommand{\ARSixAnnualMeanNRMSEPercent}{\csname si_ARSixAnnualMeanNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualMedianNRMSEPercent\endcsname{15.71\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualMedianNRMSEPercent\endcsname{6.46\xspace}
 \newcommand{\ARSixAnnualMedianNRMSEPercent}{\csname si_ARSixAnnualMedianNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixAnnualVarianceNRMSEPercent\endcsname{23.37\xspace}
+\expandafter\newcommand\csname si_ARSixAnnualVarianceNRMSEPercent\endcsname{13.66\xspace}
 \newcommand{\ARSixAnnualVarianceNRMSEPercent}{\csname si_ARSixAnnualVarianceNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixDropoutRMSEPoints\endcsname{2.15\xspace}
+\expandafter\newcommand\csname si_ARSixDropoutRMSEPoints\endcsname{2.56\xspace}
 \newcommand{\ARSixDropoutRMSEPoints}{\csname si_ARSixDropoutRMSEPoints\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixRestartHazardRMSEPoints\endcsname{7.58\xspace}
+\expandafter\newcommand\csname si_ARSixRestartHazardRMSEPoints\endcsname{5.92\xspace}
 \newcommand{\ARSixRestartHazardRMSEPoints}{\csname si_ARSixRestartHazardRMSEPoints\endcsname\xspace}
-\expandafter\newcommand\csname si_ARSixLongestInactiveSpellKSD\endcsname{0.0407\xspace}
+\expandafter\newcommand\csname si_ARSixLongestInactiveSpellKSD\endcsname{0.0317\xspace}
 \newcommand{\ARSixLongestInactiveSpellKSD}{\csname si_ARSixLongestInactiveSpellKSD\endcsname\xspace}
-\newcommand{\HDHurdleAnnualWassersteinMean}{0.52\xspace}
-\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinSlope\endcsname{-0.00\xspace}
+\newcommand{\HDHurdleAnnualWassersteinMean}{0.55\xspace}
+\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinSlope\endcsname{-0.01\xspace}
 \newcommand{\HDHurdleAnnualWassersteinSlope}{\csname si_HDHurdleAnnualWassersteinSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinStageOneMean\endcsname{0.59\xspace}
+\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinStageOneMean\endcsname{0.73\xspace}
 \newcommand{\HDHurdleAnnualWassersteinStageOneMean}{\csname si_HDHurdleAnnualWassersteinStageOneMean\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHurdleAnnualWassersteinStageTwoMean\endcsname{0.56\xspace}
 \newcommand{\HDHurdleAnnualWassersteinStageTwoMean}{\csname si_HDHurdleAnnualWassersteinStageTwoMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinStageThreeMean\endcsname{0.47\xspace}
+\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinStageThreeMean\endcsname{0.46\xspace}
 \newcommand{\HDHurdleAnnualWassersteinStageThreeMean}{\csname si_HDHurdleAnnualWassersteinStageThreeMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinStageFourMean\endcsname{0.51\xspace}
+\expandafter\newcommand\csname si_HDHurdleAnnualWassersteinStageFourMean\endcsname{0.52\xspace}
 \newcommand{\HDHurdleAnnualWassersteinStageFourMean}{\csname si_HDHurdleAnnualWassersteinStageFourMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleAnnualMeanNRMSEPercent\endcsname{2.39\xspace}
+\expandafter\newcommand\csname si_HDHurdleAnnualMeanNRMSEPercent\endcsname{2.19\xspace}
 \newcommand{\HDHurdleAnnualMeanNRMSEPercent}{\csname si_HDHurdleAnnualMeanNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleAnnualMedianNRMSEPercent\endcsname{6.25\xspace}
+\expandafter\newcommand\csname si_HDHurdleAnnualMedianNRMSEPercent\endcsname{5.47\xspace}
 \newcommand{\HDHurdleAnnualMedianNRMSEPercent}{\csname si_HDHurdleAnnualMedianNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HDHurdleAnnualVarianceNRMSEPercent\endcsname{14.39\xspace}
+\expandafter\newcommand\csname si_HDHurdleAnnualVarianceNRMSEPercent\endcsname{18.08\xspace}
 \newcommand{\HDHurdleAnnualVarianceNRMSEPercent}{\csname si_HDHurdleAnnualVarianceNRMSEPercent\endcsname\xspace}
-\newcommand{\HDHurdleDropoutRMSEPoints}{4.73\xspace}
-\newcommand{\HDHurdleRestartHazardRMSEPoints}{1.26\xspace}
-\expandafter\newcommand\csname si_HDHurdleLongestInactiveSpellKSD\endcsname{0.0295\xspace}
+\newcommand{\HDHurdleDropoutRMSEPoints}{2.97\xspace}
+\newcommand{\HDHurdleRestartHazardRMSEPoints}{0.77\xspace}
+\expandafter\newcommand\csname si_HDHurdleLongestInactiveSpellKSD\endcsname{0.0305\xspace}
 \newcommand{\HDHurdleLongestInactiveSpellKSD}{\csname si_HDHurdleLongestInactiveSpellKSD\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinMean\endcsname{0.59\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinMean\endcsname{0.60\xspace}
 \newcommand{\HDNullHistoryAnnualWassersteinMean}{\csname si_HDNullHistoryAnnualWassersteinMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinSlope\endcsname{0.02\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinSlope\endcsname{0.01\xspace}
 \newcommand{\HDNullHistoryAnnualWassersteinSlope}{\csname si_HDNullHistoryAnnualWassersteinSlope\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageOneMean\endcsname{0.47\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageOneMean\endcsname{0.59\xspace}
 \newcommand{\HDNullHistoryAnnualWassersteinStageOneMean}{\csname si_HDNullHistoryAnnualWassersteinStageOneMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageTwoMean\endcsname{0.49\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageTwoMean\endcsname{0.46\xspace}
 \newcommand{\HDNullHistoryAnnualWassersteinStageTwoMean}{\csname si_HDNullHistoryAnnualWassersteinStageTwoMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageThreeMean\endcsname{0.54\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageThreeMean\endcsname{0.55\xspace}
 \newcommand{\HDNullHistoryAnnualWassersteinStageThreeMean}{\csname si_HDNullHistoryAnnualWassersteinStageThreeMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageFourMean\endcsname{0.75\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualWassersteinStageFourMean\endcsname{0.71\xspace}
 \newcommand{\HDNullHistoryAnnualWassersteinStageFourMean}{\csname si_HDNullHistoryAnnualWassersteinStageFourMean\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualMeanNRMSEPercent\endcsname{2.04\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualMeanNRMSEPercent\endcsname{2.29\xspace}
 \newcommand{\HDNullHistoryAnnualMeanNRMSEPercent}{\csname si_HDNullHistoryAnnualMeanNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualMedianNRMSEPercent\endcsname{8.06\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualMedianNRMSEPercent\endcsname{7.46\xspace}
 \newcommand{\HDNullHistoryAnnualMedianNRMSEPercent}{\csname si_HDNullHistoryAnnualMedianNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryAnnualVarianceNRMSEPercent\endcsname{57.52\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryAnnualVarianceNRMSEPercent\endcsname{43.85\xspace}
 \newcommand{\HDNullHistoryAnnualVarianceNRMSEPercent}{\csname si_HDNullHistoryAnnualVarianceNRMSEPercent\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryDropoutRMSEPoints\endcsname{4.21\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryDropoutRMSEPoints\endcsname{2.58\xspace}
 \newcommand{\HDNullHistoryDropoutRMSEPoints}{\csname si_HDNullHistoryDropoutRMSEPoints\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryRestartHazardRMSEPoints\endcsname{7.86\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryRestartHazardRMSEPoints\endcsname{8.01\xspace}
 \newcommand{\HDNullHistoryRestartHazardRMSEPoints}{\csname si_HDNullHistoryRestartHazardRMSEPoints\endcsname\xspace}
-\expandafter\newcommand\csname si_HDNullHistoryLongestInactiveSpellKSD\endcsname{0.1556\xspace}
+\expandafter\newcommand\csname si_HDNullHistoryLongestInactiveSpellKSD\endcsname{0.1522\xspace}
 \newcommand{\HDNullHistoryLongestInactiveSpellKSD}{\csname si_HDNullHistoryLongestInactiveSpellKSD\endcsname\xspace}
 \expandafter\newcommand\csname si_HDHurdleHistoryRatioExtensiveStageOne\endcsname{0.45\xspace}
 \newcommand{\HDHurdleHistoryRatioExtensiveStageOne}{\csname si_HDHurdleHistoryRatioExtensiveStageOne\endcsname\xspace}

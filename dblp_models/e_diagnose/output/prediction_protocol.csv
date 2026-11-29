@@ -1,0 +1,6 @@
+source,fitted_parameters,cohort,first_generated_year,protocol
+lognormal_grw,8,complete careers,1,comparable-fitting-v1
+ar1_s,12,complete careers,1,comparable-fitting-v1
+hurdle_ar1_s_p,22,complete careers,1,comparable-fitting-v1
+hd_0h_s,28,complete careers,1,comparable-fitting-v1
+hd_hurdle_s,37,complete careers,1,comparable-fitting-v1

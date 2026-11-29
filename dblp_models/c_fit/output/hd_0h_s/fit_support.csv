@@ -1,2 +1,2 @@
-model,fit_cohort,scholars,transitions,initialization,history_activity,history_positive
-hd_0h_s,complete careers,510,10200,empirical complete-cohort q0,0.0,0.0
+model,protocol,fit_cohort,scholars,transitions,initialization
+hd_0h_s,comparable-fitting-v1,complete careers,510,10200,shared empirical complete-cohort q0
