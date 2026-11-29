@@ -51,5 +51,7 @@
   ],
   "cv_folds": 5,
   "rho_candidates": 51,
-  "baseline_commit": "f520ac3016dcfb44508a5f3bf111da97c4b9bcdb"
+  "baseline_commit": "f520ac3016dcfb44508a5f3bf111da97c4b9bcdb",
+  "aggregation_baseline_commit": "9abc404994247b0464839d36d81e6c564afbfc7d",
+  "simulation_seed_count": 200
 }

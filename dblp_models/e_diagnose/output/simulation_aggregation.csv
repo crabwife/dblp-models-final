@@ -1,0 +1,2 @@
+n_seeds,first_seed,last_seed,n_sim_per_seed,reference_seed,parameters_refitted,interval,scalar_summary,curve_summary,grid_reference
+200,0,199,10000,63,False,central 95% simulation interval conditional on fitted parameters,mean of per-seed diagnostics; undefined if any seed is undefined,pointwise mean on fixed evaluation grids; empirical quantities unchanged,reference-seed compact evaluation knots; ECDF evaluated exactly at each knot
