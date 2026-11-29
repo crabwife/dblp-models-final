@@ -6,7 +6,7 @@
 \usepackage{amsmath, amsfonts, amssymb, bbm}
 \templatetype{pnassupportinginfo}
 
-\title{Unequal scientific productivity emerges from stochastic temporal processe}
+\title{Unequal scientific productivity emerges from stochastic temporal processes}
 \author{Samantha Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, and Sam Zhang}
 \correspondingauthor{Sam Zhang.\\E-mail: sam.zhang@uvm.edu}
 
@@ -35,7 +35,7 @@ as missing. An observed transition required records in two consecutive
 career years. The complete-career cohort comprised the 510 researchers
 with observations in all 21 years. We used this cohort as the empirical
 reference for publication totals, annual output distributions, rank
-persistence, dropout, and reentry. All model fits on this branch use
+persistence, dropout, and reentry. All model fits use
 this same complete-career population. The available-follow-up panel is
 retained separately for audit and is not used for the primary comparisons.
 
@@ -81,7 +81,7 @@ P_{t+1}=\max\{0,(P_t+\epsilon)e^{\eta_t}-\epsilon\},
 \label{eq:grw}
 \end{equation}
 
-\subsection*{First-order autoregresion}
+\subsection*{First-order autoregression}
 
 We estimated the intercept, slope, and innovation variance jointly by
 maximum likelihood within each stage, using the censored likelihood
@@ -173,7 +173,10 @@ All later outputs in these models are generated. Zero-output mass at
 initialization is therefore identical across models. We do not fit or
 score an initialization distribution. AR(6,6) remains a separate
 supplemental analysis initialized with observed six-year prefixes;
-comparisons involving it use the common generated years 6--20.
+its annual Wasserstein summary uses generated years 6--20. Other
+shared-window diagnostics identify their evaluation windows explicitly.
+Its year-zero rank comparisons remain conditioned on an observed prefix
+and do not share the one-year initialization of the primary models.
 
 \subsection*{Null-history hurdle and predictive comparison}
 
@@ -292,6 +295,69 @@ Reentry RMSE & \HDNullHistoryRestartHazardRMSEPoints & \HDHurdleRestartHazardRMS
 \end{tabular}
 \end{table}
 
+\subsection*{Supplemental stochastic models}
+
+\paragraph{Four-stage truncated-Laplace benchmark (ARW4).}
+For transition-start stage $k$, the conditional density is
+\begin{equation}
+f_k(p\mid P_t)=
+\frac{\exp\{-|p-\beta_kP_t|/\alpha_k\}}
+ {2\alpha_k[1-F_{\mathrm{Lap}}(0;\beta_kP_t,\alpha_k)]},
+\qquad p>0,
+\end{equation}
+where $F_{\mathrm{Lap}}$ is the Laplace cumulative distribution function,
+$\alpha_k>0$ is a scale, and $\beta_kP_t$ is the untruncated location.
+We used all adjacent-year pairs from the complete-career cohort,
+including observed zeros in the fitting objective. The implementation
+evaluates the continuous density at zero for those observations; it
+does not assign a probability mass to zero.
+
+Estimation used a single sequence of conditional scale and location
+optimizations, rather than joint optimization to convergence. A pooled
+fit supplied the initial location multiplier for each stage. The
+pooled starting multiplier was the ratio of the median next-year output
+to the larger of the median current output and $\epsilon$, clipped to
+$[10^{-6},5]$. For each fit, we optimized the scale at the starting
+multiplier, optimized the multiplier with that scale fixed, and then
+optimized the scale once more. Multiplier searches used $[10^{-6},5]$;
+scale searches used $[10^{-8},U]$, where
+$U=\max\{10,5\,\mathrm{SD}(P_{t+1}),5\,\overline{P}_{t+1},500\}$
+for the fitting block. Truncation survival probabilities had a numerical
+floor of $10^{-12}$. Simulation used inverse-CDF draws from the
+positive truncated distribution and the shared empirical initialization.
+
+Because this continuous benchmark has no zero atom, it is excluded
+from the common mixed-distribution predictive log-score comparison.
+Its simulated reentry diagnostic is undefined because simulated
+zero-output spells do not occur. That error is reported as unavailable,
+rather than zero or a score computed after dropping unsupported durations.
+
+\paragraph{Six-lag hurdle benchmark (AR(6,6)).}
+Let $L_{t,j}=\log(1+P_{t+1-j})$ for $j=1,\ldots,6$. For
+$t=5,\ldots,19$, we fitted
+\begin{align}
+\operatorname{logit}\Pr(P_{t+1}>0\mid L_t)
+ &= A+\sum_{j=1}^{6} B_jL_{t,j},\\
+\log P_{t+1}\mid P_{t+1}>0,L_t
+ &= a+\sum_{j=1}^{6} b_jL_{t,j}+\eta_t,
+\qquad \eta_t\sim\mathcal{N}(0,\sigma^2).
+\end{align}
+Both equations pooled the available six-lag windows within the
+complete-career cohort; they were not fitted separately by career
+stage. The activity fit used scikit-learn logistic regression with
+L2 regularization, inverse regularization strength $C=1000$, and a
+maximum of 1500 iterations. The positive-output regression used
+ordinary least squares, with residual mean square estimating
+$\sigma^2$. Lag coefficients were unconstrained.
+
+For each simulated career, we jointly resampled one observed six-year
+prefix $P_0,\ldots,P_5$ from the complete-career cohort, preserving
+dependence within the prefix. Output from year 6 onward was generated
+recursively by the fitted hurdle equations. This benchmark receives
+more observed starting information than the primary models and is
+therefore reported separately. Its descriptive agreement is not
+evidence from the matched one-step predictive comparison.
+
 \subsection*{Diagnostic definitions}
 
 \paragraph{Publication totals and lognormality.}
@@ -328,8 +394,8 @@ of transitions in each bin as the weight.
 
 We defined reentry at duration $d$ as the probability of positive
 output in the year after $d$ consecutive observed zero-output years.
-A missing observation interrupted the spell. On this branch, Fig.~1C pools observed pairs from the complete-career
-cohort. For the reentry RMSE in Table~1, we used
+A missing observation interrupted the spell. The main-text reentry curve pools observed pairs from the complete-career
+cohort. For the reentry RMSE in the main-text model comparison, we used
 the complete-career empirical hazards and retained durations with
 at least 20 empirical researcher-years at risk. We weighted each
 duration by its empirical risk count. Both RMSEs are reported in
@@ -387,6 +453,35 @@ record which model has the smallest per-seed RMS gap among the primary
 plotted models, among those models plus HD-0H, and among all models.
 The fitted-model comparison does not establish that any residual
 advantage generalizes beyond this cohort or persists after refitting.
+
+\paragraph{Observed simulation variability and residual agreement.}
+HD-H had the smallest RMS gap from the empirical QQ residual curve
+in \HDHurdleRMSClosestSeedCount\ of \SimulationSeedCount\ seeds among
+the four primary plotted models, and in
+\HDHurdleRMSAblationClosestSeedCount\ seeds when HD-0H was included.
+The mean RMS gaps were \HDHurdleQQResidualRMSGap\ for HD-H and
+\HDNullHistoryQQResidualRMSGap\ for HD-0H. HD-H's QQ $R^2$ was closest
+to the observed value in \HDHurdleQQClosestSeedCount\ of
+\HDHurdleQQSeedCount\ seeds. These are distinct criteria: agreement
+in QQ linearity does not determine agreement in the pattern of
+standardized QQ residuals. Seed counts describe numerical robustness
+conditional on the fitted models, not independent replications of
+the empirical sample or tests of population significance.
+
+The GRW's tail-sensitive diagnostics remained numerically imprecise.
+Across the 200 runs, its mean four-year mean output was approximately
+$3.1\times10^6$, with Monte Carlo standard error $1.2\times10^6$;
+the median of the per-run means was $5.3\times10^5$. Its mean annual
+Wasserstein distance was approximately $1.8\times10^5$, with Monte
+Carlo standard error $6.5\times10^4$; the median per-run distance was
+$4.1\times10^4$. These rounded values summarize the current
+200-run experiment, not precisely converged expectations of the
+fitted model. Medians across runs describe typical finite simulations
+and do not replace means as estimates of expected diagnostics.
+In contrast, the GRW's mean RMS residual gap was approximately
+0.30284 after both 100 and 200 seeds. Numerical stability is therefore
+diagnostic-specific. We do not interpret extreme means or distances
+to their exported decimal precision.
 
 Illustrative individual trajectories retain reference seed \ModelSeed;
 they are explicitly labeled as examples. Bold population-mean curves
