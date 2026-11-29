@@ -1,10 +1,10 @@
-# Comparable fitting experiment
+# Simulation averages under comparable fitting
 
-Branch `comparable-fitting` starts at main commit
-`f520ac3016dcfb44508a5f3bf111da97c4b9bcdb`. Main and its pushed results
-remain the baseline. No manuscript paper source is edited on this branch;
-its fitting/initialization prose must be reconciled before publication.
-SI methods and tables describe this experimental protocol.
+`seed-averaging` adds simulation averaging to the matched fitting protocol.
+Its starting commit, `9abc404994247b0464839d36d81e6c564afbfc7d`, is
+preserved on `single-seed`. The older fitting protocol remains on
+`legacy-fitting`. Main manuscript source is unchanged; edit its methods
+and captions locally. The SI is updated on this branch.
 
 | Rule | Experimental protocol |
 | --- | --- |
@@ -28,26 +28,28 @@ retained as `b_prepare/output/panel_available.csv` and
 Legacy `empirical_available` labels in diagnostic CSVs now refer to the
 complete `panel.csv` on this branch, so their risk sets also match.
 
-## Run side by side
+## Simulation averaging experiment
 
-From the existing repo root, after fetching the branch:
+Branch `seed-averaging` starts from promoted main commit
+`9abc404994247b0464839d36d81e6c564afbfc7d`. The same commit is preserved
+on `single-seed`. The fitting protocol above is unchanged.
+
+The normal pipeline now computes simulation diagnostics separately for
+seeds 0–199, then feeds their averages into the same report tags and
+figure filenames. It streams one seed at a time through the existing
+diagnostic notebooks and discards temporary trajectories. This takes
+substantially longer than the reference run because all simulation
+diagnostics are evaluated for every model and seed. It does not refit
+the models for each simulation seed. Cross-validation is unchanged.
+
+Run all cells of `run.ipynb` from `dblp_models/`, using the existing source
+CSV and environment. The runner orders `09_seed_comparison.ipynb` after
+`11_seed_averages.ipynb`; the former consumes the same seed diagnostics
+rather than replaying another set of simulations. `seed_helpers.ipynb`
+is loaded by the averaging task and is not an independent pipeline task.
 
 ```bash
-SOURCE_DATA="$(pwd)/dblp_models/a_import/input/adjusted_productivity.csv"
-git fetch origin
-git worktree add -b comparable-fitting ../shockley_paper_comparable origin/comparable-fitting
-cd ../shockley_paper_comparable/dblp_models
-ln -s "$SOURCE_DATA" a_import/input/adjusted_productivity.csv
-```
-
-The source-data path is captured before changing directories.
-The data file may be shared; generated outputs belong to each worktree.
-
-Install `requirements.txt` in your existing environment, then run all cells
-of `run.ipynb` from `dblp_models/`, or execute:
-
-```bash
-python - <<'PYTHON'
+python -u - <<'PYTHON'
 import json
 from pathlib import Path
 scope = {'__name__':'__main__'}
@@ -56,9 +58,48 @@ for cell in json.loads(Path('run.ipynb').read_text())['cells']:
 PYTHON
 ```
 
-After the run, `make si` from the repository root builds the experimental SI.
-The checked-in generated outputs inherited from main are historical until
-this full run completes; do not interpret them as reformed results.
+From a second terminal in `dblp_models`, inspect
+`e_diagnose/output/simulation_ensemble_progress.csv` to see completed
+seeds. Report generation follows only after averaging finishes.
+Generated results inherited from `single-seed` remain historical until
+the new full pipeline run completes. No empirical averages are claimed
+by the source-only branch update.
+
+| Ensemble output in `e_diagnose/output/` | Purpose |
+| --- | --- |
+| `simulation_metric_runs.csv` | Full-sample diagnostics for each model and seed |
+| `simulation_metric_summary.csv` | Means, medians, SDs, MCSEs and central simulation intervals |
+| `simulation_curve_intervals.csv` | Mean annual/rank/residual curves and pointwise seed intervals |
+| `simulation_convergence.csv` | Running means and MCSEs at increasing seed counts |
+| `seed_residual_rankings.csv` | Per-seed QQ/RMS ordering, including HD-0H |
+| `seed_coverage.csv` | Undefined or missing per-seed diagnostics |
+| `single_seed_vs_ensemble.csv` | Seed-63 values alongside ensemble summaries |
+| `reference_seed/` | Archived seed-63 diagnostic CSVs |
+| `simulation_aggregation.csv` | Averaging and interval definitions |
+
+Existing scalar tags and figure paths are retained. New tags include
+`\SimulationSeedCount`, `\SimulationTrajectoriesPerSeed`, and the
+`QQResidualRMSGap` suffix for every model prefix. Scalar suffixes
+`MCSE`, `SimulationLower`, and `SimulationUpper` give numerical standard
+errors and central seed intervals, e.g.
+`\HDHurdleAnnualWassersteinMeanMCSE` and
+`\HDNullHistoryQQResidualRMSGapSimulationUpper`.
+Undefined ensemble statistics produce an em dash rather than silently
+averaging only the seeds where the metric exists.
+
+The main manuscript source is untouched; update its captions and methods
+locally to identify ensemble summaries. The SI describes averaging and
+includes generated simulation-variability and convergence figures.
+Empirical plots and cross-validation scores are not averaged. Only
+illustrative individual paths remain explicitly labeled seed-63 examples.
+The historical `early_cumulative_violin` filename now contains mean ECDFs
+so that its content can be averaged without pooling researchers across seeds.
+
+Reference-seed knots fix plotting grids; ECDFs and histogram densities
+are evaluated at those coordinates within each seed before averaging.
+Mean residual curves and mean per-seed RMS gaps remain separate quantities.
+Simulation intervals condition on fitted parameters and are not confidence
+intervals from resampling/refitting the empirical researchers.
 
 ## Inspect results
 

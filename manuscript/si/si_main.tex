@@ -272,7 +272,8 @@ Joint & \HDHistoryJointNullNLL & \HDHistoryJointNLL & \HDHistoryJointGainNats \\
 \begin{table}[ht]
 \centering
 \caption{Simulated diagnostics for the history ablation. Both models use
-full-cohort fits, 10,000 trajectories, and seed 63. Publication totals cover
+full-cohort fits and averages over \SimulationSeedCount\ seeds, with
+\SimulationTrajectoriesPerSeed\ trajectories per model and seed. Publication totals cover
 years 17--20. These descriptive diagnostics are distinct from held-out
 predictive scores. Dropout and reentry errors are percentage points.}
 \begin{tabular}{lrr}
@@ -334,16 +335,100 @@ at least 20 empirical researcher-years at risk. We weighted each
 duration by its empirical risk count. Both RMSEs are reported in
 percentage points.
 
-\subsection*{Simulation variability}
+\subsection*{Simulation averaging and numerical variability}
 
-We reran the five primary comparison models, including HD-0H, with
-seeds 0--199, generating 10,000 trajectories
-per model and seed while holding the fitted parameters and initialization
-rules fixed. For each run, we calculated QQ $R^2$ for positive output
-totals over career years 17--20. At each seed, we identified the closest
-model by the smallest absolute difference from the empirical
-QQ $R^2$. This analysis measures variation across simulation runs
-conditional on the fitted models.
+All reported simulation diagnostics are means over \SimulationSeedCount\
+seeds (\SimulationFirstSeed--\SimulationLastSeed), with
+\SimulationTrajectoriesPerSeed\ trajectories per model and seed.
+Fitted parameters, decay estimates, stages, and initialization rules are
+held fixed across these simulations. Within each seed, all age-one
+simulators receive the same sampled year-zero vector. Empirical
+statistics and curves are calculated from the observed cohort and are
+not averaged over simulation seeds. Cross-validation scores likewise
+retain their original matched-fold evaluation.
+
+We calculate each scalar diagnostic separately within each seed before
+averaging, including Gini coefficients, QQ $R^2$, RMS residual gaps,
+Wasserstein distances, and RMSEs. Thus, a reported mean RMS gap need not
+equal the RMS gap of the displayed mean residual curve. We retain both
+quantities separately in the diagnostic outputs. Model curves are
+averaged at common evaluation coordinates: career years, residual
+percentiles, fixed productivity bins, or fixed ECDF/histogram grids.
+Compact ECDF grids are anchored to the reference-seed evaluation knots;
+each seed's ECDF is evaluated exactly at those fixed knots before
+averaging. Lines connect the saved knots. Scalar statistics always use
+the full simulated samples rather than the plotted knots. Conditional
+memory profiles average corresponding per-seed quantile bins; the
+exported widening indicator is the fraction of seeds using the fallback
+neighborhood.
+
+The empirical residual bands remain researcher-bootstrap intervals
+within the positive-total sample. Model residual bands are instead
+pointwise central 95\% simulation intervals across seeds. These model
+intervals describe variation among finite simulation runs conditional
+on fitted parameters. They are not confidence intervals for model
+parameters, population effects, or differences between models.
+Monte Carlo standard errors are the between-seed sample standard
+deviations divided by the square root of the number of seeds; they
+measure numerical precision of estimated mean diagnostics, subject
+to adequate sampling of the simulated tails.
+
+We report per-seed diagnostics, simulation quantiles, Monte Carlo
+standard errors, and running means in the supplementary outputs.
+Running means use the first 10, 20, 50, 100, and 200 seeds to expose
+sensitivity to rare extreme realizations. Heavy-tailed output can make
+mean totals and Wasserstein distances particularly unstable; averaging
+alone does not establish convergence. If a diagnostic is undefined in
+any seed, its ensemble mean and interval are reported as unavailable,
+with coverage recorded separately. We do not silently omit those seeds.
+
+HD-0H is included in the residual comparison. The outputs separately
+record which model has the smallest per-seed RMS gap among the primary
+plotted models, among those models plus HD-0H, and among all models.
+The fitted-model comparison does not establish that any residual
+advantage generalizes beyond this cohort or persists after refitting.
+
+Illustrative individual trajectories retain reference seed \ModelSeed;
+they are explicitly labeled as examples. Bold population-mean curves
+in those panels use the ensemble averages. The main empirical temporal
+panels are observed quantities and remain unchanged.
+
+\begin{table}[ht]
+\centering
+\caption{Mean RMS discrepancy from the empirical standardized QQ residual
+curve, with central 95\% simulation intervals conditional on fitted
+parameters. Intervals describe individual simulation runs, not
+uncertainty intervals for fitted models.}
+\begin{tabular}{lrrr}
+\hline
+Model & Mean gap & 2.5th percentile & 97.5th percentile \\
+\hline
+GRW & \GRWQQResidualRMSGap & \GRWQQResidualRMSGapSimulationLower & \GRWQQResidualRMSGapSimulationUpper \\
+AR(1) & \AROneQQResidualRMSGap & \AROneQQResidualRMSGapSimulationLower & \AROneQQResidualRMSGapSimulationUpper \\
+H-AR(1) & \HurdleAROneQQResidualRMSGap & \HurdleAROneQQResidualRMSGapSimulationLower & \HurdleAROneQQResidualRMSGapSimulationUpper \\
+HD-0H & \HDNullHistoryQQResidualRMSGap & \HDNullHistoryQQResidualRMSGapSimulationLower & \HDNullHistoryQQResidualRMSGapSimulationUpper \\
+HD-H & \HDHurdleQQResidualRMSGap & \HDHurdleQQResidualRMSGapSimulationLower & \HDHurdleQQResidualRMSGapSimulationUpper \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../../dblp_models/f_plot/output/pnas/si_simulation_variability.pdf}
+\caption{Variation in per-seed simulation diagnostics, conditional on
+fixed fitted parameters. Model labels give the number of finite diagnostics out of
+\SimulationSeedCount\ simulation runs; empirical researchers are not
+replicated by adding seeds.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../../dblp_models/f_plot/output/pnas/si_simulation_convergence.pdf}
+\caption{Running means as simulation seeds accumulate in their fixed
+order. These plots assess numerical stability rather than uncertainty
+in fitted parameters. The corresponding CSV includes every reported
+scalar diagnostic and its Monte Carlo standard error.}
+\end{figure}
 
 
 %%% Add this line AFTER all your figures and tables
