@@ -1,11 +1,22 @@
-left,right,fraction_left_higher_qq_r2,fraction_left_closer_to_dblp
-empirical_complete,lognormal_grw,0.6545,
-empirical_complete,ar1_s,0.0345,
-empirical_complete,hurdle_ar1_s_p,0.9835,
-empirical_complete,hd_hurdle_s,0.6465,
-lognormal_grw,ar1_s,0.0195,0.0
-lognormal_grw,hurdle_ar1_s_p,0.9625,0.0005
-lognormal_grw,hd_hurdle_s,0.491,0.0
-ar1_s,hurdle_ar1_s_p,0.9995,0.542
-ar1_s,hd_hurdle_s,0.984,0.109
-hurdle_ar1_s_p,hd_hurdle_s,0.031,0.062
+left,right,fraction_left_higher_qq_r2,fraction_left_closer_to_dblp,n_seeds,comparison
+arw4,lognormal_grw,1.0,1.0,200,"paired simulation seeds, fixed fits"
+arw4,ar1_s,0.33,0.99,200,"paired simulation seeds, fixed fits"
+arw4,hurdle_ar1_s_p,1.0,0.995,200,"paired simulation seeds, fixed fits"
+arw4,ar6_6,1.0,0.995,200,"paired simulation seeds, fixed fits"
+arw4,hd_hurdle_s,1.0,0.0,200,"paired simulation seeds, fixed fits"
+arw4,hd_0h_s,0.475,0.06,200,"paired simulation seeds, fixed fits"
+lognormal_grw,ar1_s,0.0,0.0,200,"paired simulation seeds, fixed fits"
+lognormal_grw,hurdle_ar1_s_p,1.0,0.0,200,"paired simulation seeds, fixed fits"
+lognormal_grw,ar6_6,1.0,0.0,200,"paired simulation seeds, fixed fits"
+lognormal_grw,hd_hurdle_s,0.145,0.0,200,"paired simulation seeds, fixed fits"
+lognormal_grw,hd_0h_s,0.0,0.0,200,"paired simulation seeds, fixed fits"
+ar1_s,hurdle_ar1_s_p,1.0,0.55,200,"paired simulation seeds, fixed fits"
+ar1_s,ar6_6,1.0,0.75,200,"paired simulation seeds, fixed fits"
+ar1_s,hd_hurdle_s,1.0,0.0,200,"paired simulation seeds, fixed fits"
+ar1_s,hd_0h_s,0.665,0.0,200,"paired simulation seeds, fixed fits"
+hurdle_ar1_s_p,ar6_6,0.295,0.63,200,"paired simulation seeds, fixed fits"
+hurdle_ar1_s_p,hd_hurdle_s,0.0,0.0,200,"paired simulation seeds, fixed fits"
+hurdle_ar1_s_p,hd_0h_s,0.0,0.0,200,"paired simulation seeds, fixed fits"
+ar6_6,hd_hurdle_s,0.0,0.0,200,"paired simulation seeds, fixed fits"
+ar6_6,hd_0h_s,0.0,0.0,200,"paired simulation seeds, fixed fits"
+hd_hurdle_s,hd_0h_s,0.0,1.0,200,"paired simulation seeds, fixed fits"

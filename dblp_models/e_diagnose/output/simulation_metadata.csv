@@ -1,8 +1,8 @@
-model,seed,n_sim,n_years,generated_from_age,orientation,minimum,maximum,finite
-arw4,63,10000,21,1,age x scholar,0.0,71.2947454011381,True
-lognormal_grw,63,10000,21,1,age x scholar,0.0,426342081.23749155,True
-ar1_s,63,10000,21,1,age x scholar,0.0,3164.7203519707,True
-hurdle_ar1_s_p,63,10000,21,1,age x scholar,0.0,232.22004315824324,True
-ar6_6,63,10000,21,6,age x scholar,0.0,159.1268292916597,True
-hd_hurdle_s,63,10000,21,1,age x scholar,0.0,176.77946982193566,True
-hd_0h_s,63,10000,21,1,age x scholar,0.0,263.72653566130896,True
+model,seed,n_sim,n_years,generated_from_age,orientation,minimum,maximum,finite,n_seeds,n_contributing_seeds
+arw4,,10000.0,21.0,1.0,age x scholar,0.0,69.08669449612881,True,200,200
+lognormal_grw,,10000.0,21.0,1.0,age x scholar,0.0,20645726238.451656,True,200,200
+ar1_s,,10000.0,21.0,1.0,age x scholar,0.0,2014.208732156539,True,200,200
+hurdle_ar1_s_p,,10000.0,21.0,1.0,age x scholar,0.0,228.69571205300764,True,200,200
+ar6_6,,10000.0,21.0,6.0,age x scholar,0.0,169.08024240120082,True,200,200
+hd_hurdle_s,,10000.0,21.0,1.0,age x scholar,0.0,216.06901357571314,True,200,200
+hd_0h_s,,10000.0,21.0,1.0,age x scholar,0.0,289.3204708566067,True,200,200
