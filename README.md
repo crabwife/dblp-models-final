@@ -1,4 +1,8 @@
-# Simulation averages under comparable fitting
+# Stochastic dynamics of scientific productivity
+
+Why do some researchers publish so much more than others? We investigate whether differences in cumulative scientific productivity can arise from stochastic temporal dynamics without imposing persistent differences in individual ability. This repository contains the DBLP analyses for our manuscript in preparation. We compare models of annual publication output against the observed distribution of career totals, temporal rank persistence, and the dynamics of inactivity and reentry.
+
+## Fitting and simulation protocol
 
 `seed-averaging` adds simulation averaging to the matched fitting protocol.
 Its starting commit, `9abc404994247b0464839d36d81e6c564afbfc7d`, is
