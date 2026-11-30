@@ -1,0 +1,16 @@
+{
+  "identity": "d6f0bb879f6006103375cfe13fb3561f0298214e1e23b01db4607d4f86776385",
+  "common_start": 4.648321669008808,
+  "n_seeds": 200,
+  "n_sim": 10000,
+  "first_seed": 0,
+  "last_seed": 199,
+  "n_empirical": 510,
+  "initialization": "empirical, activity-preserving equal-positive, and common mean",
+  "positive_start": 6.530699865549565,
+  "empirical_initial_zero_fraction": 0.28823529411764703,
+  "parameters_refitted": false,
+  "dropout_reference_cohort": "complete",
+  "lag5_start_year": 6,
+  "fixed_point_rank": "undefined for constant initial output"
+}

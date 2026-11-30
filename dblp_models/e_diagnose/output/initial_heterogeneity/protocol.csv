@@ -1,0 +1,2 @@
+identity,common_start,n_seeds,n_sim,first_seed,last_seed,n_empirical,initialization,positive_start,empirical_initial_zero_fraction,parameters_refitted,dropout_reference_cohort,lag5_start_year,fixed_point_rank
+d6f0bb879f6006103375cfe13fb3561f0298214e1e23b01db4607d4f86776385,4.648321669008808,200,10000,0,199,510,"empirical, activity-preserving equal-positive, and common mean",6.530699865549565,0.28823529411764703,False,complete,6,undefined for constant initial output
