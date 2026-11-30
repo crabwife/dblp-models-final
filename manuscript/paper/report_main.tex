@@ -23,8 +23,8 @@
 % Use letters for affiliations, numbers to show equal authorship (if applicable) and to indicate the corresponding author
 \author[a,1]{Samantha Magid}
 \author[c]{Aanjaneya Kumar}
-\author[d,c]{Daniel B. Larremore}
-\author[d,c]{Aaron Clauset}
+\author[c,d]{Daniel B. Larremore}
+\author[c,d]{Aaron Clauset}
 % Aanj
 % Dan
 % Aaron
@@ -47,8 +47,7 @@
 \keywords{Scientific productivity $|$ science of science $|$ stochastic processes $|$ temporal dynamics $|$ inequality}
 
 \begin{abstract}
-In 1957, William Shockley attributed highly unequal, approximately lognormal scientific productivity to multiplicative differences in intrinsic individual abilities. We challenge the mathematical and conceptual grounds for this inference. Building on Zhang et al.'s demonstration that a temporal model can generate approximately lognormal productivity without ability differences, we ask if this distribution adequately constrains an explanation. We compare stochastic temporal models against observed productivity distributions and career dynamics. Models that generated approximately lognormal totals nevertheless differed substantially in their agreement with these empirical features. A history-dependent hurdle model provided the strongest overall agreement and most closely reproduced the empirical departures from lognormality. These results show that approximate lognormality cannot identify ability differences as the source of productivity inequality, while temporal patterns provide additional constraints on competing explanations.
-\end{abstract}
+In 1957, William Shockley attributed highly unequal, approximately lognormal scientific productivity to multiplicative differences in intrinsic individual abilities. We challenge the mathematical and conceptual grounds for this inference. Although stochastic temporal models can generate approximately lognormal productivity without ability differences, it remains unclear how strongly this distribution constrains the underlying generative mechanism. We compare stochastic temporal models against observed productivity distributions and career dynamics. Models that generated approximately lognormal totals nevertheless differed substantially in their agreement with these empirical features. A history-dependent hurdle model provided the strongest overall agreement and most closely reproduced the empirical departures from lognormality. These results show that approximate lognormality cannot identify ability differences as the source of productivity inequality, while temporal patterns provide additional constraints on competing explanations.\end{abstract}
 
 \dates{This manuscript was compiled on \today}
 \doi{\url{www.pnas.org/cgi/doi/10.1073/pnas.XXXXXXXXXX}}
@@ -82,7 +81,7 @@ Shockley, who would go on to advocate for eugenics, believed in the central impo
 \Endparasplit
 
 \subsection*{From publication totals to career trajectories}\label{subsec:intro_tots-to-trajs}
-Zhang et al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026} showed that a stage-dependent random walk can reproduce the average career trajectory and approximately lognormal cumulative output without assigning fixed differences in ability. Its strictly positive transition distribution, however, cannot represent observed zero-publication years. We therefore examine models that accommodate inactivity through censoring or an activity process. We compare productivity distributions, rank persistence, dropout, and duration-dependent reentry, and test whether earlier publication history improves held-out prediction within a matched hurdle specification. We further assess how closely these models reproduce the empirical departures from lognormality.
+Zhang et~al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026} showed that a stage-dependent random walk can reproduce the average career trajectory and approximately lognormal cumulative output without assigning fixed differences in ability. Its strictly positive transition distribution, however, cannot represent observed zero-publication years. We therefore examine models that accommodate inactivity through censoring or an activity process. We compare productivity distributions, rank persistence, dropout, and duration-dependent reentry, and test whether earlier publication history improves held-out prediction within a matched hurdle specification. We further assess how closely these models reproduce the empirical departures from lognormality.
 
 \section*{Empirical targets and model diagnostics}\label{sec:empirical_constraints}
 To design our models, we first undertook exploratory data analysis of publication records for 2,086 computer science researchers in the dblp computer science bibliography. 
@@ -139,7 +138,7 @@ approximately $0.96$ to $0.98$ in 12 fields and was $0.88$ in history
     \centering
     \caption{\textbf{Comparison of observed and simulated productivity.} Zero (\%) denotes zero total output in career years 17--20. Slopes are changes in Spearman $\rho$
     per year, and RMSE is in percentage points (pp).
-    Zhang et al.'s model is evaluated in SI Appendix, Table~S5.}
+    Zhang et~al.'s model is evaluated in SI Appendix, Table~S5.}
     \label{tab:model-comparison}
     \setlength{\tabcolsep}{4pt}
     \begingroup
@@ -208,7 +207,7 @@ We developed and tested several models of scientific productivity,
 each addressing shortcomings in preceding models. All models were fitted to the same cohort of 510 complete careers.
 Results are summarized in Table~\ref{tab:model-comparison}.
 
-% Models discussed in the main body of this report are generally fitted four times using the career change points (`stages') identified by Zhang et al.\ in their temporal analysis of the same dataset~\cite{random_walk_reproduces_productivity_trajectories_zhang2026}. 
+% Models discussed in the main body of this report are generally fitted four times using the career change points (`stages') identified by Zhang et~al.\ in their temporal analysis of the same dataset~\cite{random_walk_reproduces_productivity_trajectories_zhang2026}. 
 
 \subsection*{Geometric Random Walk}\label{subsec:model_GRW}
 We began with a geometric random walk (GRW) with stage-specific lognormal multipliers. Within each of the four career stages, we fitted a normal distribution to observed adjacent-year changes in log-offset productivity and exponentiated independent draws from the corresponding distribution.
@@ -238,7 +237,7 @@ HD-H produced the lognormal QQ $R^2$ closest to the empirical value in \HDHurdle
 
 \section*{Discussion}
 
-Approximate lognormality was widespread across AARC fields and emerged in all four models fitted to DBLP, despite substantial differences in their agreement with observed productivity distributions and career dynamics. GRW illustrates this: its totals were approximately lognormal even as it greatly overstated output and inequality. HD-H provided the strongest overall agreement and most closely reproduced the empirical departures from lognormality. These results extend Zhang et al.'s constructive counterexample to Shockley's interpretation: approximate lognormality alone neither identifies a mechanism nor establishes a model's empirical adequacy.
+Approximate lognormality was widespread across AARC fields and emerged in all four models fitted to DBLP, despite substantial differences in their agreement with observed productivity distributions and career dynamics. GRW illustrates this: its totals were approximately lognormal even as it greatly overstated output and inequality. HD-H provided the strongest overall agreement and most closely reproduced the empirical departures from lognormality. These results extend Zhang et~al.'s constructive counterexample to Shockley's interpretation: approximate lognormality alone neither identifies a mechanism nor establishes a model's empirical adequacy.
 
 HD-H improved agreement with observed rank persistence and reentry relative to H-AR(1). A matched ablation isolated the predictive contribution of history: HD-H improved held-out joint log score by 0.069 nats per transition relative to HD-0H (SI Appendix). Earlier output may carry information about ongoing projects, collaborations, resources, or persistent individual differences. The history term summarizes that information; distinguishing among these explanations requires evidence on the research activity that produces publications.
 
@@ -248,7 +247,7 @@ HD-H improved agreement with observed rank persistence and reentry relative to H
 
 
 \matmethods{We used computer science publication trajectories that
-Zhang et al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026}
+Zhang et~al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026}
 compiled from DBLP. Access to the AARC data is governed by a restricted
 data use agreement. Models were implemented in Python 3.13.
 Analysis code is available at
