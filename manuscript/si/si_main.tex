@@ -442,10 +442,19 @@ assess subsequent dynamics, not the origin of starting differences.
 We added a common-start sensitivity protocol for GRW, AR(1), H-AR(1),
 HD-0H, and HD-H. Every simulated researcher starts at the empirical
 year-zero mean, preserving the population's starting mean while
-removing its initial dispersion. Fitted parameters and history decay
+removing its initial dispersion. An additional activity-preserving
+condition uses the same sampled zero/nonzero assignments as the
+empirical-start condition within each seed, but replaces every positive
+starting output with the complete cohort's mean positive year-zero
+output. This removes variation among active researchers while retaining
+the sampled initial inactivity fraction. It preserves the population
+mean in expectation; the sampled mean can differ between conditions.
+Fitted parameters and history decay
 remain unchanged. Each condition uses the same 200 seeds and 10,000
 trajectories per model and seed. A paired empirical-start simulation
-provides the reference under the same diagnostic implementation.
+provides the reference under the same diagnostic implementation for
+both interventions. Initial activity is not assigned a causal
+interpretation as ability or opportunity.
 
 The comparison records years 17--20 totals, inequality, zero-total
 percentage, QQ $R^2$, QQ residual RMS gaps, annual Wasserstein distance,
@@ -453,8 +462,10 @@ dropout, and reentry. Annual Gini and zero-output curves show the
 development of heterogeneity. Correlation with year-zero ranks and its
 slope are undefined in the common-start condition and are omitted.
 Five-year-lag persistence is evaluated over endpoint years 6--20 in
-both conditions, excluding the correlation with a constant year-zero
-vector. Paired changes are common-start minus empirical-start values;
+all three conditions, excluding the correlation with a constant year-zero
+vector. Paired changes are exported for common-start minus empirical-start,
+activity-preserving minus empirical-start, and common-start minus
+activity-preserving values;
 Monte Carlo summaries do not incorporate fitting uncertainty.
 
 The focused pipeline \texttt{run\_initial\_heterogeneity.ipynb} uses
@@ -673,5 +684,6 @@ scalar diagnostic and its Monte Carlo standard error.}
 %%% Add this line AFTER all your figures and tables
 \FloatBarrier
 \end{document}
+
 
 
