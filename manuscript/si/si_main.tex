@@ -473,9 +473,17 @@ existing fits and writes separate diagnostics under
 \texttt{e\_diagnose/output/initial\_heterogeneity}, with figures under
 \texttt{f\_plot/output/initial\_heterogeneity}. Completed seeds are
 cached against the input and code identity for resumption. This
-sensitivity protocol does not replace the primary results. Its results
-must be inspected after execution before drawing conclusions about
-robustness. Parameters remain fitted to heterogeneous observed careers;
+sensitivity protocol does not replace the primary results. The saved
+primary-equivalence audit confirms agreement for all 55 shared
+empirical-start diagnostic means. The dropout target is reproduced by
+the complete-career cohort (8,785 active transitions), rather than the
+available-follow-up panel. Under activity-preserving equal-positive
+initialization, HD-H retains its advantages in mean residual gap, annual
+Wasserstein distance, terminal five-year-lag rank correlation, and reentry
+error among the five models. Its reentry agreement remains close to the
+empirical-start result; forcing all researchers to start active worsens
+that agreement. These results distinguish sensitivity to starting output
+magnitudes from sensitivity to starting activity composition. Parameters remain fitted to heterogeneous observed careers;
 the experiment tests whether initial dispersion is necessary for the
 fitted models' behavior, not whether real careers began identically.
 
@@ -661,6 +669,33 @@ AR(6,6) & \ARSixRankInitialFinal & \ARSixRankInitialFourYearSlope & \ARSixRankLa
 \endgroup
 \end{table}
 
+\begin{table}[ht]
+\centering
+\caption{\textbf{Activity-preserving initialization with equal positive output.}
+The same sampled zero/nonzero assignments are retained as in the
+empirical-start condition within each seed; every positive start is
+replaced by the complete cohort's mean positive year-zero output.
+Fitted parameters are unchanged. Entries are mean diagnostics over
+\SimulationSeedCount\ seeds with \SimulationTrajectoriesPerSeed\
+trajectories per model and seed. The empirical reference is unchanged.
+Totals and Zero (\%) cover years 17--20. Gap is the standardized QQ
+residual RMS discrepancy from DBLP. Annual Wasserstein-1 distances
+average years 1--20; rank correlations compare years 15 and 20.
+Dropout and reentry RMSEs are percentage points. Year-zero rank
+correlations and rank slopes are omitted to avoid comparison with the
+constant-start condition's undefined year-zero ranks and differing
+slope window. HD-0H fixes the history coefficients at zero.}
+\label{tab:si-activity-initialization}
+\setlength{\tabcolsep}{3pt}
+\begingroup
+\let\xspace\relax
+\small
+\input{../../dblp_models/g_report/output/activity_initialization_table.tex}
+\endgroup
+\end{table}
+
+
+
 
 \begin{figure}[ht]
 \centering
@@ -684,6 +719,7 @@ scalar diagnostic and its Monte Carlo standard error.}
 %%% Add this line AFTER all your figures and tables
 \FloatBarrier
 \end{document}
+
 
 
 

@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{Final four years (17--20)} & & & & \multicolumn{2}{c}{RMSE (pp)} \\
+\cmidrule(lr){2-7}\cmidrule(l){11-12}
+Model & QQ $R^2$ & Med. & Mean & SD & Gini & Zero (\%) & Gap & $\bar W_1$ & $\rho_S(R_{15},R_{20})$ & Dropout & Reentry \\
+\midrule
+\rowcolor{gray!12}
+\textit{dblp} & 0.975 & 21 & 28 & 26.5 & 0.467 & 2.0 & 0.0000 & \textemdash & 0.583 & \textemdash & \textemdash \\
+GRW & 0.970 & 25 & $2.4\times10^{6}$ & $2.1\times10^{8}$ & 0.998 & 2.4 & 0.3026 & $1.5\times10^{5}$ & 0.704 & 6.85 & 17.32 \\
+AR(1) & 0.991 & 18 & 38 & 70.1 & 0.622 & 0.1 & 0.0978 & 4.35 & 0.164 & 9.16 & 17.00 \\
+H-AR(1) & 0.930 & 22 & 29 & 26.5 & 0.444 & 1.1 & 0.0990 & 0.59 & 0.138 & 4.67 & 7.69 \\
+HD-0H & 0.990 & 21 & 29 & 30.0 & 0.465 & 1.1 & 0.0691 & 0.62 & 0.177 & 2.75 & 7.67 \\
+HD-H & 0.973 & 22 & 29 & 27.7 & 0.454 & 2.1 & 0.0340 & 0.52 & 0.547 & 3.08 & 1.23 \\
+\bottomrule
+\end{tabular}
