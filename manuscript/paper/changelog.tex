@@ -26,15 +26,55 @@
 \subsection{GRW fitting}
 Earlier, we were using a timewise-pooled dataset for GRW fitting, for the sake of simplicity. However, this raised two issues: first, that rendered the claim of `temporally motivated' much weaker, because successive shocks were not drawn from successive data, and second, this reduced comparability with subsequent models, which were all fitted stagewise. So, we changed GRW to stagewise fitting. This changed nothing about the important conclusions but fixed the comparability and interpretation issues.
 
-\subsection{}
+\subsection{Training cohort}
+Initially, several different cohorts were used for training. GRW used all adjacent-year transitions, including incomplete careers, as did AR(1). H-AR(1) did as well, but divided among activity, positive-output, and reentry components. Only researchers observed in all 21 years: the 510 complete careers. This reduced inter-model comparability. We modified everything to fit the same 510 complete careers and 10,200 adjacent-year transitions.
 
-% fitting, evaluation, simulation averaging, diagnostics
+\subsection{Zero treatment}
+Fitting did not initially reflect zeroes correctly. Previously, GRW fit the mean and SD of observed log-offset (+0.49) productivity increments; AR(1) used least squares on log-offset output as well. For GRW, this meant that any transition ending at zero was fitted as $\log(0.49)-\log(P_t+0.49)$. However, any latent increment at or below that threshold would produce the same value. The old fit therefore treated every zero as a landing exactly on the boundary, even though the simulation also recorded landings below it as zero. The corrected fit treats zero as evidence that the latent output fell somewhere at or below the boundary, using the probability of that entire region rather than the density at a single point. This aligns fitting with the simulation's clipping rule.
+
+\subsection{Initialization}
+Earlier, all of our models had different initialization rules, making comparability difficult. Now, all models are initialized from the same subsample of the initial-year vector. Subsequent differences therefore reflect only their transition rules rather than different starting samples.
+
+\subsection{History ablation}
+We previously went straight from H-AR(1) to HD-H; while the choices are justified and parsimonious, we changed too much to directly compare the two and attribute the change to any specific thing. So, we tested HD-0H, a model identical to HD-H in every way except that, in both margins, $\delta_k$, the coefficient of $H_t$, was clamped at 0, allowing us to compare what history itself added vs.\ what the more flexible margins added.
+
+\subsection{Simulation averaging}
+The manuscript used results from random seed 63. While this is technically defensible, a reviewer could correctly point out we didn't account for Monte Carlo noise. So, we ran the pipeline over random seeds 1-200 and took averages for all stats and figures, holding fitted parameters fixed.
+
+\subsection{GRW instability}
+The nature of GRW is to have huge, tail-sensitive moments. We changed these to scientific notation to avoid implying the precision we \emph{could} report them at is anything but numerical instability.
+
+\subsection{Distributional shape}
+We at first just addressed lognormality with QQ $R^2$. However, we noticed that HD-H frequently was closest to the empirical value, and other, worse models were often closer to 1.00. $R^2$ can hide the exact mode of divergence from linearity, so we tested for RMS gap on the residuals, and found it also closely resembles empirical departures from lognormality, while other models do so much less closely.
+
+\subsection{Identical-start sensitivity}
+It could be argued that, by initializing with empirical information, we allow extant ability-based stratification to enter our temporal models. So, we tested this by trying a uniform start, where each researcher starts with the year-0 mean, and with a uniform-intensive, empirical-extensive start, where the proportion of non-publishing researchers is the same, but those who publish all publish the same amount. The first test saw some worsening changes in certain models, especially HD-H, but overall, the same narrative is generally supported. The second saw barely any changes. We reported these in SI. 
 
 \section{Framing changes}
 
+\subsection{Relationship to Zhang et al.}
+Earlier, we were risking presenting a stochastic alternative to ability differences as the principal new result, when \textit{Scientific Productivity as a Random Walk} already demonstrates that their ARW4 can reproduce the average trajectory and cumulative lognormality. We reoriented ourselves around:
+\begin{itemize}
+    \item Direct challenges to Shockley. Zhang et al.\ provided a constructive counterexample; we also provide mathematical and methodological objections.
+    \item New diagnostics. Zhang et al.\ used canonical-trajectory proportion, cumulative lognormality and several CDF comparisons. We add numerous additional long-run dynamics.
+    \item Models capable of handling zero output years. ARW4 has left-truncated Laplace shocks, while our models have explicit zero-output handling.
+    \item Treatment of lognormality. We directly question and prove that a model's ability to reproduce cumulative lognormality is insufficient to identify a broadly consistent model.
+    \item RMS gap. Our added diagnostic that describes how much a model matches empirical \emph{departures} from lognormality both challenges Shockley's emphasis on nuance-free lognormality and provides a new way of understanding model behavior.
+\end{itemize}
+In this way, we have a stronger novelty claim, while previously, we didn't have one. We also directly acknowledge our position relative to Zhang et al.
+
+\subsection{Mathematical objection}
+We added Thorin's work on generators of lognormality as another mathematical objection to Shockley's model.
+
+\subsection{Role of GRW}
+Previously, we treated GRW as a model on the same standing as its successors, e.g.\ a plausible temporal explanation. This is problematic in light of Zhang et al., who already demonstrated a different kind of random walk has many of the advantages and few of the drawbacks of GRW, breaking the chain of `GRW is the unit-persistence case of AR(1) $\rightarrow$ Let's try AR(1) with unrestricted fitted persistence'. We now treat it as a two-sided counterexample to Shockley of non-identification and insufficiency.
+
+\subsection{Role of ARW4}
+Because we are inheriting work of Zhang et al., and are doing iterative model design, it was strange that we did not mention ARW4 at all, especially when its performance on some of our metrics outdid our own early models. We emphasize that it cannot explain the zero/nonzero process, while our models can, representing a more exact process simulation. We report ARW4 in the SI.
+
+
 % relationship to Zhang et al., inference, interpretation
 
-% uncomment if citations are used
 % \bibliographystyle{plain}
 % \bibliography{../references}
 
