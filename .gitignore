@@ -58,3 +58,7 @@ manuscript/si/pnas-new.original.bst
 
 # local aggregation recovery checkpoint
 /dblp_models/e_diagnose/output/ensemble_checkpoint.pkl
+
+# reproducible per-seed initialization-sensitivity caches
+/dblp_models/e_diagnose/output/initial_heterogeneity/*/
+/dblp_models/initial_heterogeneity_run.csv

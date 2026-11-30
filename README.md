@@ -135,3 +135,59 @@ supplemental benchmark; it is not given an artificial zero mass to enter
 the mixed-distribution log-score comparison.
 
 AARC notebooks and manuscript assets remain available in their existing paths.
+
+## Initial heterogeneity sensitivity
+
+The primary analysis samples year-zero output from the empirical cohort.
+The sensitivity analysis gives every researcher the empirical year-zero
+mean instead, holding fitted parameters fixed. It runs the five primary
+models under both starting conditions with the same 200 seeds and 10,000
+trajectories per condition, model and seed.
+
+After the primary pipeline has produced the fitted inputs and diagnostics,
+run the focused pipeline from `dblp_models`:
+
+```bash
+python -u - <<'PY'
+import json
+from pathlib import Path
+
+path = Path("run_initial_heterogeneity.ipynb")
+scope = {"__name__": "__main__"}
+for cell in json.loads(path.read_text())["cells"]:
+    exec(compile("".join(cell["source"]), str(path), "exec"), scope)
+PY
+```
+
+This does not repeat fitting or the primary ensemble. A full `run.ipynb`
+also includes the check. Completed seeds are cached by code and input
+identity; rerunning the focused pipeline resumes the same experiment.
+Changes to inputs or code select a new cache.
+
+Inspect `e_diagnose/output/initial_heterogeneity/`:
+
+| File | Contents |
+| --- | --- |
+| `progress.csv` | Completed seeds and elapsed time |
+| `protocol.csv` | Common starting value, simulation size and fixed-fit design |
+| `metric_summary.csv` | Per-condition mean, MCSE and central 95% simulation interval |
+| `paired_changes.csv` | Common-start minus empirical-start differences, paired by seed |
+| `metric_runs.csv` | Individual seed diagnostics |
+| `annual_curves.csv` | Annual Gini and zero-output percentage, including simulation intervals |
+| `empirical_metrics.csv` | Empirical targets using the same diagnostic definitions |
+
+Figures are saved to
+`f_plot/output/initial_heterogeneity/annual_sensitivity.pdf` and `.png`.
+Shading shows central 95% simulation intervals conditional on fixed fits.
+
+Year-zero rank correlations are undefined when everyone starts tied and
+are omitted. Five-year-lag slopes use endpoint years 6–20 in both
+conditions, so they differ from the main table's years 5–20 summary.
+The paired empirical-start condition is recomputed for this comparison.
+Undefined diagnostics remain undefined rather than dropping unsupported
+bins, durations or seeds. Positive paired changes mean a larger statistic,
+not necessarily a worse fit.
+
+This checks sensitivity to initial dispersion, not whether real careers
+began identically. Parameters were fitted to heterogeneous careers.
+Primary outputs and manuscript reference tags are unchanged.
