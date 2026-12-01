@@ -27,7 +27,7 @@
 Earlier, we were using a timewise-pooled dataset for GRW fitting, for the sake of simplicity. However, this raised two issues: first, that rendered the claim of `temporally motivated' much weaker, because successive shocks were not drawn from successive data, and second, this reduced comparability with subsequent models, which were all fitted stagewise. So, we changed GRW to stagewise fitting. This changed nothing about the important conclusions but fixed the comparability and interpretation issues.
 
 \subsection{Training cohort}
-Initially, several different cohorts were used for training. GRW used all adjacent-year transitions, including incomplete careers, as did AR(1). H-AR(1) did as well, but divided among activity, positive-output, and reentry components. Only researchers observed in all 21 years: the 510 complete careers. This reduced inter-model comparability. We modified everything to fit the same 510 complete careers and 10,200 adjacent-year transitions.
+Initially, several different cohorts were used for training. GRW used all adjacent-year transitions, including incomplete careers, as did AR(1). H-AR(1) did as well, but divided among activity, positive-output, and reentry components. Only researchers observed in all 21 years were used. This reduced inter-model comparability. We modified everything to fit the same 510 complete careers and 10,200 adjacent-year transitions.
 
 \subsection{Zero treatment}
 Fitting did not initially reflect zeroes correctly. Previously, GRW fit the mean and SD of observed log-offset (+0.49) productivity increments; AR(1) used least squares on log-offset output as well. For GRW, this meant that any transition ending at zero was fitted as $\log(0.49)-\log(P_t+0.49)$. However, any latent increment at or below that threshold would produce the same value. The old fit therefore treated every zero as a landing exactly on the boundary, even though the simulation also recorded landings below it as zero. The corrected fit treats zero as evidence that the latent output fell somewhere at or below the boundary, using the probability of that entire region rather than the density at a single point. This aligns fitting with the simulation's clipping rule.
@@ -39,7 +39,7 @@ Earlier, all of our models had different initialization rules, making comparabil
 We previously went straight from H-AR(1) to HD-H; while the choices are justified and parsimonious, we changed too much to directly compare the two and attribute the change to any specific thing. So, we tested HD-0H, a model identical to HD-H in every way except that, in both margins, $\delta_k$, the coefficient of $H_t$, was clamped at 0, allowing us to compare what history itself added vs.\ what the more flexible margins added.
 
 \subsection{Simulation averaging}
-The manuscript used results from random seed 63. While this is technically defensible, a reviewer could correctly point out we didn't account for Monte Carlo noise. So, we ran the pipeline over random seeds 1-200 and took averages for all stats and figures, holding fitted parameters fixed.
+The manuscript used results from random seed 63. While this is technically defensible, a reviewer could correctly point out we didn't account for Monte Carlo noise. So, we ran the pipeline over random seeds 0--199 and took averages for all stats and figures, holding fitted parameters fixed.
 
 \subsection{GRW instability}
 The nature of GRW is to have huge, tail-sensitive moments. We changed these to scientific notation to avoid implying the precision we \emph{could} report them at is anything but numerical instability.
@@ -72,7 +72,39 @@ Previously, we treated GRW as a model on the same standing as its successors, e.
 \subsection{Role of ARW4}
 Because we are inheriting work of Zhang et al., and are doing iterative model design, it was strange that we did not mention ARW4 at all, especially when its performance on some of our metrics outdid our own early models. We emphasize that it cannot explain the zero/nonzero process, while our models can, representing a more exact process simulation. We report ARW4 in the SI.
 
+\section{Lingering problems}
 
+\subsection{ARW4 Comparability}
+ARW4 is not fitted in the same way as the primary models. It uses scale-location-scale, like Zhang et al. This causes a lack of demonstrated joint convergence.
+
+\subsection{Sample}
+The 510 complete careers are a selected population. We do not have complete information on how follow-up and the early-output eligibility rule condition inclusion on career characteristics. This is an important scope limitation. Cross-validation within this population does not establish performance for incomplete or interrupted careers.
+
+\subsection{Seeds}
+Two hundred seeds quantify simulation variability, not uncertainty in the empirical findings or fitted parameters.
+
+\subsection{Model judgment}
+``Strongest overall agreement” lacks a unique, prespecified decision rule. Different diagnostics favor different models, including HD-0H and supplementary models.
+
+\subsection{Bias}
+The empirical temporal features and model architecture were developed using the same dataset. Nested cross-validation protects fitting and decay selection, but not the entire research-development process.
+
+\subsection{Stages}
+We inherit Zhang et al.'s stages, but don't explain why in the text.
+
+\subsection{Data}
+We don't describe or independently justify Zhang et al.'s adjusted productivity design. Also, it seems odd to introduce large, multi-field AARC data and then not use. A reviewer might wonder why we didn't validate on it and just kept focus on dblp CS data when that represents a major scope limitation. Also, missing records are problematic, because unobserved data is not unimportant, and empirical dynamics may be significantly different from what we see, especially long-run dynamics and things like dropout/reentry.
+
+\subsection{Novelty}
+We have a novelty claim that might be too weak for a PNAS Brief. We inherit a lot from Zhang et al.:\ the constructive counterexample to an ability-based interpretation of lognormality, ARW4, data preparation, and stagewise fitting. We provide additional stochastic models, but introducing models alone doesn't establish an advance.
+
+Our stronger contribution might be to distinguish reproducing approximate lognormality from explaining the observed productivity process. We compare models against distributional shape, rank persistence, inactivity, and reentry, showing that similar lognormal fits can coexist with substantial empirical failures. Comparing QQ residual curves further tests whether models reproduce the observed departures from lognormality. However, it's hard to say whether these findings constitute a sufficiently general insight beyond the parent paper.
+
+\subsection{History dependence versus persistent heterogeneity}
+History improving prediction does not establish that earlier output causally changes later productivity. Initialization tests address dependence on starting output but do not distinguish these mechanisms.
+
+\subsection{Publication inactivity versus research inactivity.} 
+A zero-publication year need not mean someone stopped researching. Publication delays, unfinished projects, and field conventions can produce zeros. “Zero-output,” “dropout,” and “reentry” therefore need operational definitions that avoid implying observed withdrawal from research.
 % relationship to Zhang et al., inference, interpretation
 
 % \bibliographystyle{plain}

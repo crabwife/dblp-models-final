@@ -40,14 +40,14 @@
 % Please include corresponding author, author contribution and author declaration information
 \authorcontributions{This is a placeholder for a description of the nature of SM and SZ contributions.}
 \authordeclaration{The authors declare no competing interest.}
-\equalauthors{\textsuperscript{1}Samantha Magid and Sam Zhang contributed equally to this work.}
 \correspondingauthor{\textsuperscript{2}To whom correspondence should be addressed. E-mail: sam.zhang@uvm.edu.}
 
 % At least three keywords are required at submission. Please provide three to five keywords, separated by the pipe symbol.
 \keywords{Scientific productivity $|$ science of science $|$ stochastic processes $|$ temporal dynamics $|$ inequality}
 
 \begin{abstract}
-In 1957, William Shockley attributed highly unequal, approximately lognormal scientific productivity to multiplicative differences in intrinsic individual abilities. We challenge the mathematical and conceptual grounds for this inference. Although stochastic temporal models can generate approximately lognormal productivity without assigning fixed ability differences, it remains unclear how strongly this distribution constrains the underlying generative mechanism. We compare stochastic temporal models against observed productivity distributions and career dynamics. Models that generated approximately lognormal totals nevertheless differed substantially in their agreement with these empirical features. A history-dependent hurdle model provided the strongest overall agreement and most closely reproduced the empirical departures from lognormality. These results show that approximate lognormality cannot identify ability differences as the source of productivity inequality, while temporal patterns provide additional constraints on competing explanations.\end{abstract}
+In 1957, Nobel Prizewinning physicist William Shockley reported that cumulative productivity counts over fixed durations were approximately lognormally distributed. He proposed that publication rates depend on the product of several individual attributes and invoked a central limit argument to explain the resulting distribution. Both the observation and the proposed mechanism remain in academic currency. However, different mechanisms can generate similar distributions of total output, and a close lognormal fit can obscure systematic departures in the observed distribution. We therefore challenge the mathematical and conceptual grounds of Shockley's influential contribution and question if cumulative lognormality can sufficiently constrain or identify a consistent model of scientific productivity. We find that multiple distinct models all generate approximately lognormal totals but nevertheless differ substantially in their agreement with these empirical features. These results show that approximate lognormality cannot identify ability differences as the source of productivity inequality, while temporal patterns provide additional constraints on competing explanations.
+\end{abstract}
 
 \dates{This manuscript was compiled on \today}
 \doi{\url{www.pnas.org/cgi/doi/10.1073/pnas.XXXXXXXXXX}}
@@ -57,151 +57,26 @@ In 1957, William Shockley attributed highly unequal, approximately lognormal sci
 \thispagestyle{firststyle}
 \ifthenelse{\boolean{shortarticle}}{\ifthenelse{\boolean{singlecolumn}}{\abscontentformatted}{\abscontent}}{}
 \Firstpage
-A central question in the study of scientific productivity is why publication output varies so widely across researchers, dating back to Lotka's Law~\cite{origins_of_productivity_frequency_law_lotka1926}. In the intervening century, the study of scientific productivity has attracted scientists from a wide array of fields. In 1957, a year after winning the Nobel Prize in Physics, William Shockley turned his attention to scientific productivity~\cite{product_of_factors_explains_lognormality_shockley1957}. He observed that individual scientific productivity was approximately lognormally distributed, with a minority of scientists producing much more than most. Shockley regarded lognormality as a fundamental characteristic of the process itself. He sought an explanation for the observed inequality in multiplicative differences in individual cognitive talent.
+Explaining the large differences in scientific productivity across researchers has been a central question in the science of science since a pioneering investigation by Alfred Lotka in 1926~\cite{origins_of_productivity_frequency_law_lotka1926}. In the intervening century, this question has attracted scientists from many fields. In 1957, a year after winning the Nobel Prize in Physics, William Shockley formalized his observation that individual scientific productivity was approximately lognormally distributed, with a minority of scientists producing much more than the rest~\cite{product_of_factors_explains_lognormality_shockley1957}. Shockley regarded lognormality as a fundamental characteristic of the process itself. He proposed that stratified publication rates could arise from differences in attributes of individual talent that combine multiplicatively.
 \subsection*{Shockley's idea}\label{subsec:intro_shockley}
-Shockley proposed that productivity $P$ was the product of independent,
-positive factors $F_i$ representing aspects of scientific ability.
-Since $\log P = \sum_{i=1}^{n}\log F_i$, a central limit argument
-explains how $\log P$ could be approximately normal.
-Shockley's contribution was an influential proposal for an explanatory model of scientific productivity~\cite{shockley_in_modern_science_of_science_wang2021}. However, his model has several major shortcomings:
+Shockley modeled productivity $P$ as the product of independent factors $F_i$ representing facets of scientific talent that he assumed varied independently across individuals. He invoked a central limit argument to suggest that $\log P = \sum_{i=1}^{n}\log F_i$ could be approximately normal.
+
+Shockley's model continues to inform how scientific productivity is approached. In the opening chapter of \textit{The Science of Science}, Wang and Barabási present his model as an explanation for the skew in publication output and as a framework for improving individual productivity without questioning the claim they cited~\cite{shockley_in_modern_science_of_science_wang2021}. In a brief review, we identified 25 works published between 2007 and 2026 that invoke Shockley's distributional finding or elements of his explanation in science of science and adjacent fields without scrutiny (SI, Table X). However, his model has several major shortcomings.
+
 
 \subsection*{Atemporality}\label{subsec:intro_atemp}
-Shockley's model lacks a temporal component, despite the fact that the accumulation of publications inherently occurs over time. It therefore cannot explain the temporal dependence of publication output.
+That Shockley's model omits publication timing greatly limits what it can explain about individual differences in scientific productivity. Suppose Dr.~Pace publishes four papers a year for ten years, while Dr.~Rush publishes 40 in year ten. They tie over the decade, but Pace beats Rush in the first nine years, and Rush beats Pace in the last nine. If we interpret the nine-year totals as measures of fixed talent, shifting the window by one year reverses who appears more talented. If the distribution of decade totals both motivates a model and serves as its only test, the model can pass while leaving Dr.~Rush's late burst unexplained.\Endparasplit
 
 \subsection*{Non-identification}\label{subsec:intro_nonID}
-Shockley inferred a product of ability factors from approximate
-lognormality. Yet the lognormal distribution admits representations as sums of arbitrarily many IID nonnegative terms~\cite{thorinInfiniteDivisibilityLognormal1977}. Even under a multiplicative model, the distribution leaves open what
-the factors represent; ability is not uniquely preferred by lognormality.
-
+Shockley used a product of individual talent factors to explain approximate lognormality. An exactly lognormal total can also arise through addition on the original scale~\cite{thorinInfiniteDivisibilityLognormal1977}. Even under a multiplicative model, the distribution of totals alone cannot establish that the factors represent talent.
 
 
 \subsection*{Ideology of intrinsic human differences}\label{subsec:intro_eugenics}
-Shockley believed in the central importance of intelligence and other stable individual traits. He believed that scientific ability is generated by intelligence, and that intelligence is determined by race, which intervention cannot meaningfully remediate~\cite{shockley_lectures_on_eugenics_and_research_taboos1967, shockley_public_hereditarian_and_eugenic_views1965}. Shockley's interpretation of the lognormal fit was consistent with these eugenicist commitments. 
+Shockley believed in the central importance of intelligence and other stable individual traits. He believed that scientific talent is generated by intelligence, and that intelligence is primarily determined by race, which intervention cannot meaningfully remediate~\cite{BrokenGeniusRise}. Shockley's interpretation of the lognormal fit was consistent with these eugenicist commitments. 
 
-\Endparasplit
 
 \subsection*{From publication totals to career trajectories}\label{subsec:intro_tots-to-trajs}
 Zhang et~al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026} showed that a temporal random walk can reproduce the average career trajectory and approximately lognormal cumulative output without assigning differences in ability. Its strictly positive transition distribution, however, cannot represent observed zero-publication years. We therefore examine models that accommodate inactivity. We compare distributions, rank persistence, dropout, and duration-dependent reentry, and test whether earlier publication history improves held-out prediction within a matched hurdle specification. We assess how closely these models reproduce empirical departures from lognormality.
-
-\section*{Empirical targets and model diagnostics}\label{sec:empirical_constraints}
-To design our models, we first undertook exploratory data analysis of publication records for 2,086 computer science researchers in the dblp computer science bibliography. 
-
-\begin{figure*}[t]
-    \centering
-    \begin{minipage}[t]{0.72\textwidth}
-        \vspace{0pt}
-        \includegraphics[width=\linewidth]{../../dblp_models/f_plot/output/pnas/pnas_dblp_temporal_wide_squished.pdf}
-    \end{minipage}\hfill%
-    \begin{minipage}[t]{0.26\textwidth}
-        \vspace{0pt}
-        \captionsetup{justification=raggedright,singlelinecheck=false,skip=0pt}
-        \caption{\textbf{Temporal patterns of publication in DBLP.}
-        (A) Spearman correlations with year 0 ranks decline, while correlations at five-year lags generally increase.
-        (B) Among researchers who published in a given year, the probability of zero output the following year declines across current output deciles.
-        (C) The probability of publishing the following year generally declines with the number of consecutive years of zero output.}\label{fig:dblp-rank-mixing}
-    \end{minipage}
-\end{figure*}
-
-We compared simulated and observed productivity using distributional and temporal diagnostics. For publication totals in career years 17--20, matching the length of Shockley's observation window, we report the median, mean, standard deviation, and Gini coefficient, and assess approximate lognormality among positive totals using QQ $R^2$. We compare standardized QQ residual curves using RMS discrepancy from the empirical curve. Standardizing log totals removes location and scale differences, so residual gaps assess distributional shape. We quantify agreement in annual output using the Wasserstein-1 distance between simulated and observed distributions, averaged over career years 1--20.
-
-For rank persistence, we report the year-20 Spearman correlations with year-zero ranks and with ranks five years earlier. We also report OLS slopes of the corresponding correlation curves over endpoint years 1--20 and 5--20, respectively. We summarize agreement with the dropout and reentry patterns in Fig.~\ref{fig:dblp-rank-mixing}B--C using RMSE in percentage points. Dropout errors are weighted by the observed number of active researcher-years in each output bin. Reentry errors are weighted by the observed number at risk at each inactive-spell duration, restricting evaluation to durations with at least 20 observed cases. Simulation diagnostics are calculated separately within each of \SimulationSeedCount\ seeds and then averaged, holding fitted parameters fixed. Empirical diagnostics are calculated from the observed cohort.
-
-To assess if approximate lognormality extends beyond computer
-science, we examined publication totals across 13 fields in Academic
-Analytics Research Center (AARC) data. Lognormal QQ $R^2$ ranged from
-approximately $0.96$ to $0.98$ in 12 fields and was $0.88$ in history
-\newpage
-(Fig.~\ref{fig:lognormal-fit}A).
-
-\begin{figure}[h]
-    \centering
-    \begin{minipage}[t]{0.44\columnwidth}
-        \vspace{0pt}
-        {\sffamily\bfseries\fontsize{8.5}{10}\selectfont
-         A\enspace AARC fields\par}
-        \includegraphics[width=\linewidth]{../../aarc_models/d_eda/output/pnas_aarc_field_lognormality.pdf}
-    \end{minipage}\hfill%
-    \begin{minipage}[t]{0.54\columnwidth}
-        \vspace{0pt}
-        \includegraphics[width=\linewidth]{../../dblp_models/f_plot/output/pnas/pnas_dblp_qq_gap_inset.pdf}
-    \end{minipage}
-    \caption{\textbf{Lognormal fit and departures from lognormality.}
-    (A) AARC QQ $R^2$ for positive totals in each faculty member's last
-    four observed career years, requiring at least five observed years.
-    (B) Mean RMS gap across \SimulationSeedCount\ simulation seeds
-    between model and DBLP standardized QQ residual curves, evaluated
-    at percentiles 1--99 of positive totals in career years 17--20.
-    (C) Observed DBLP and mean HD-H QQ residuals, computed as standardized log-total quantiles minus standard normal quantiles.}
-    \label{fig:lognormal-fit}
-\end{figure}
-
-\begin{table*}[t]
-    \centering
-    \caption{\textbf{Comparison of observed and simulated productivity.} Zero (\%) denotes zero total output in career years 17--20. Slopes are changes in Spearman $\rho$
-    per year, and RMSE is in percentage points (pp).
-    Zhang et~al.'s model is evaluated in SI Appendix, Table~S5.}
-    \label{tab:model-comparison}
-    \setlength{\tabcolsep}{4pt}
-    \begingroup
-    \let\xspace\relax
-    \begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
-        \toprule
-        & \multicolumn{6}{c}{Final four years (17--20)}
-        & & \multicolumn{4}{c}{Rank persistence}
-        & \multicolumn{2}{c}{RMSE (pp)} \\
-        \cmidrule(lr){2-7}\cmidrule(lr){9-12}
-        \cmidrule(l){13-14}
-        Model & QQ $R^2$ & Med. & Mean & SD & Gini & Zero (\%)
-        & $\bar{W}_1$
-        & $\rho_S(R_0,R_{20})$ & Slope
-        & $\rho_S(R_{15},R_{20})$ & Slope
-        & Dropout & Reentry \\
-        \midrule
-        \rowcolor{gray!12}
-        \textit{dblp}
-        & \DBLPFourYearQQRtwo & \DBLPFourYearMedianTotal
-        & \DBLPFourYearMeanTotal & \DBLPFourYearSDTotal
-        & \DBLPFourYearGini & \DBLPFourYearZeroPercent
-        & \textemdash
-        & \DBLPRankInitialFinal & \DBLPRankInitialFourYearSlope
-        & \DBLPRankLagFiveFinal & \DBLPRankLagFiveFourYearSlope
-        & \textemdash & \textemdash \\
-        GRW
-        & \GRWFourYearQQRtwo & \GRWFourYearMedianTotal
-        & $3.1\times10^6$ & $2.7\times10^8$
-        & \GRWFourYearGini & \GRWFourYearZeroPercent
-        & $1.8\times10^5$
-        & \GRWRankInitialFinal & \GRWRankInitialFourYearSlope
-        & \GRWRankLagFiveFinal & \GRWRankLagFiveFourYearSlope
-        & \GRWDropoutRMSEPoints & \GRWRestartHazardRMSEPoints \\
-        AR(1)
-        & \AROneFourYearQQRtwo & \AROneFourYearMedianTotal
-        & \AROneFourYearMeanTotal & \AROneFourYearSDTotal
-        & \AROneFourYearGini & \AROneFourYearZeroPercent
-        & \AROneAnnualWassersteinMean
-        & \AROneRankInitialFinal & \AROneRankInitialFourYearSlope
-        & \AROneRankLagFiveFinal & \AROneRankLagFiveFourYearSlope
-        & \AROneDropoutRMSEPoints & \AROneRestartHazardRMSEPoints \\
-        H-AR(1)
-        & \HurdleAROneFourYearQQRtwo & \HurdleAROneFourYearMedianTotal
-        & \HurdleAROneFourYearMeanTotal & \HurdleAROneFourYearSDTotal
-        & \HurdleAROneFourYearGini & \HurdleAROneFourYearZeroPercent
-        & \HurdleAROneAnnualWassersteinMean
-        & \HurdleAROneRankInitialFinal & \HurdleAROneRankInitialFourYearSlope
-        & \HurdleAROneRankLagFiveFinal & \HurdleAROneRankLagFiveFourYearSlope
-        & \HurdleAROneDropoutRMSEPoints & \HurdleAROneRestartHazardRMSEPoints \\
-        HD-H
-        & \HDHurdleFourYearQQRtwo & \HDHurdleFourYearMedianTotal
-        & \HDHurdleFourYearMeanTotal & \HDHurdleFourYearSDTotal
-        & \HDHurdleFourYearGini & \HDHurdleFourYearZeroPercent
-        & \HDHurdleAnnualWassersteinMean
-        & \HDHurdleRankInitialFinal & \HDHurdleRankInitialFourYearSlope
-        & \HDHurdleRankLagFiveFinal & \HDHurdleRankLagFiveFourYearSlope
-        & \HDHurdleDropoutRMSEPoints & \HDHurdleRestartHazardRMSEPoints \\
-        \bottomrule
-    \end{tabular}
-    \endgroup
-\end{table*}
 
 \section*{Temporal models}\label{sec:model}
 We developed and tested several models of scientific productivity. All models were fitted to the same cohort of 510 complete careers.  Models share the same sampled vector of empirical year-zero outputs within each seed. (SI Table S6). Results are summarized in Table~\ref{tab:model-comparison}.
@@ -213,18 +88,6 @@ The GRW generated approximately lognormal career totals, yet substantially misre
 
 Reproducing approximate lognormality did not yield an adequate model of productivity. GRW provides a twofold counterexample to Shockley's explanation: successive stochastic shocks can generate approximate lognormality without assigning fixed differences in ability, and reproducing approximate lognormality identifies neither a specific nor an accurate model. 
 
-\newpage
-
-% This does not exclude contributions from individual traits or establish the GRW as a sufficient explanation; it demonstrates that distributional form alone cannot identify Shockley's proposed mechanism.
-\subsection*{First-order autoregressive}\label{subsec_model_AR1} In GRW, shocks persist in log-offset productivity, allowing dispersion to accumulate. To permit their effects to decay, we fitted a first order autoregressive model AR(1).
-
-AR(1) retained approximate cumulative lognormality and brought the mean, median, and SD of publication totals much closer to empirical values. However, it substantially underpredicted both fixed-point and fixed-lag rank persistence. Its dropout error is larger than GRW, while its reentry error is only marginally less, and it underestimated the proportion of zero-publication streaks. When a count data process model underestimates zero proportions, a hurdle model is a common response~\cite{longitudinal_zero_and_positive_outcomes_farewell2017}. Therefore, we moved towards a hurdle model~\cite{bacciniCrossingHurdleDeterminants2014}.
-
-\subsection*{Hurdle autoregressive}\label{subsec:model_hurdleAR}
-
-We next fitted a hurdle autoregressive model H-AR(1) that separates whether a researcher publishes from how much they publish. This lets the probability of dropping to zero depend on current output and gives inactive researchers a separate probability of returning to activity. For those who continue publishing, output is an autoregressive process. 
-
-H-AR(1) saw marked improvement in most metrics. It again produced approximate cumulative lognormality. It also yielded a substantial reduction in dropout and reentry error. However, it still failed on long-run dynamics; by year 20 it retained scarce association with initial ranks, motivating us to include earlier history in prediction. 
 
 \subsection*{History-dependent hurdle}\label{subsec:model_HD}
 
