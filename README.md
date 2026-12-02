@@ -228,7 +228,7 @@ The PDF and PNG files go to `f_plot/output/pnas/` with the prefix
 | `qq_rms_gap` | `onecol`, `twocol` |
 | `average_{log_main,linear_main}` | `onecol`, `twocol` |
 | `average_rank_{log_main,linear_main}` | `twocol`, `sidecaption` |
-| `annual_qq_{2x2,annual_stack,cumulative_stack}` | `twocol` |
+| `annual_qq_{2x2,1x4,annual_stack,cumulative_stack}` | `twocol` |
 
 The QQ curves use positive totals in career years 17–20. The inset shows
 the mean of the per-seed RMS gaps from DBLP. Annual trajectories plot the
@@ -244,7 +244,7 @@ and no zero floor. It converts the resulting Pearson correlation to Spearman
 correlation using the bivariate Gaussian formula.
 
 The combined annual and QQ figures show DBLP and HD-H on linear main axes
-for annual mean and variance, with all three series in the semilog insets.
+for annual mean and spread, with all three series in the semilog insets.
 Annual variance is computed across researchers within each cohort and year,
 then averaged across simulation seeds for each model. Both QQ panels use
 the same theoretical normal quantiles for standardized log positive totals.
@@ -253,3 +253,6 @@ the same theoretical normal quantiles for standardized log positive totals.
 `annual_stack` stacks annual mean over variance in a 2:1 grid, with QQ and
 residuals occupying the other two columns. `cumulative_stack` gives mean
 and variance separate columns and stacks the QQ panels in the last column.
+
+`1x4` places annual mean, annual SD, QQ and QQ residuals in a single row.
+It uses the mean of the per-seed cohort standard deviations for each model.
