@@ -212,3 +212,32 @@ saved primary target and records the matching cohort in
 diagnostic means against the primary ensemble; the deliberately different
 rank-slope window is excluded. Any failed audit stops the focused pipeline
 before plotting. Rerun the same focused pipeline after pulling this update.
+
+## December manuscript figures
+
+Run `run.ipynb` from `dblp_models/` with `DBLP_PIPELINE=december-figures` to
+render the ten variants from the checked-in diagnostic tables. The full
+pipeline also renders them and recomputes the Gaussian rank reference from the
+prepared DBLP panel and fitted GRW innovation variances.
+
+The PDF and PNG files go to `f_plot/output/pnas/` with the prefix
+`pnas_dblp_dec_`.
+
+| Figure | Layouts |
+| --- | --- |
+| `qq_rms_gap` | `onecol`, `twocol` |
+| `average_{log_main,linear_main}` | `onecol`, `twocol` |
+| `average_rank_{log_main,linear_main}` | `twocol`, `sidecaption` |
+
+The QQ curves use positive totals in career years 17–20. The inset shows
+the mean of the per-seed RMS gaps from DBLP. Annual trajectories plot the
+arithmetic mean of adjusted publications per researcher, including zeros.
+`log_main` plots all three series on a log axis, with DBLP and HD-H on a
+linear axis in the inset. `linear_main` puts the linear comparison in the
+main panel and the three-series log view in the inset.
+
+Rank persistence compares each year's annual output rank to year zero. The
+dotted Gaussian GRW reference uses a Gaussian log start with the empirical
+year-zero log-offset variance, the fitted stage-specific innovation variances,
+and no zero floor. It converts the resulting Pearson correlation to Spearman
+correlation using the bivariate Gaussian formula.
