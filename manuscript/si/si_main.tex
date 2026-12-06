@@ -21,21 +21,24 @@
 
 %% Adds the main heading for the SI text. Comment out this line if you do not have any supporting information text.
 \SItext
+\subsection*{Scope of the appendix}
+The DBLP cohort and model equations below specify the fits used in the Brief. The geometric random walk (GRW) provides a temporal counterexample to interpreting a lognormal distribution of publication totals as evidence of fixed ability. The intermediate models, matched history ablation, and initialization experiments assess how well the fitted processes reproduce the data and which parts of the specification account for their predictive performance.
+
 \subsection*{Cohort construction}
 
 \paragraph{DBLP.}
-We used the adjusted annual publication counts prepared by Zhang et al. We retained researchers whose PhD year was 1980 or later, dropped each researcher's final source record, and retained source career ages 1--21, indexed here as years 0--20. For researchers with a retained record at source career age 5, we excluded those whose cumulative adjusted output by that age was below three. We computed cumulative output before restricting records to the analysis window.
+We used the adjusted annual publication counts prepared by Zhang et al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026}, using the adjustment of Way et al.~\cite{wayMisleadingNarrativeCanonical2017a}. The pipeline reads those preadjusted counts. Here years 0--20 represent 21 annual observations and 20 annual transitions. We retained researchers whose PhD year was 1980 or later, dropped each researcher's final source record, and retained source career ages 1--21, indexed here as years 0--20. For researchers with a retained record at source career age 5, we excluded those whose cumulative adjusted output by that age was below three. We computed cumulative output before restricting records to the analysis window.
 
 We kept observed zero-output years as zeros and treated unobserved years as missing. An observed transition required records in two consecutive career years. The complete-career cohort comprised the 510 researchers with observations in all 21 years. We used this cohort as the empirical reference for publication totals, annual output distributions, rank persistence, dropout, and reentry. All model fits use this same complete-career population. The available-follow-up panel is retained separately for audit and is not used for the primary comparisons.
 
-\paragraph{AARC.}
+\paragraph{AARC comparison.} The AARC analysis is a separate descriptive check on four-year lognormality across fields. The models and their diagnostic comparisons in the Brief use DBLP.
 We used department, program, and medical faculty rosters from 368 institutions over 2011--2023. We retained assistant, associate, and full professors in units observed in at least five roster years. We indexed career year 1 to the first retained roster appearance, requiring that the researcher appeared as an assistant professor and that the preceding census year was represented in the rosters. We assigned field membership from the taxonomy codes at entry. Faculty could contribute to more than one of the 13 fields.
 
 We counted matched articles and conference proceedings through 2023, deduplicating works within each publication type for each researcher. A year with no matched publications through 2023 counted as zero. Patents were not included in this article-and-proceedings measure. For faculty with at least five observed career years, we summed output over their last four observed years and computed QQ $R^2$ separately by field using positive totals.
 
 \section*{Stochastic Models}
 
-Let $P_t$ denote annual adjusted publication output at career year $t$, with $t=0,\ldots,20$. We use $Y_t=\log(P_t+\epsilon)$, where $\epsilon=0.49$ keeps the transformation finite at zero. For the stage-specific models, $k=k(t)$ indexes the stage of the transition from $t$ to $t+1$. The four stages comprise transition-start years 0--4, 5--7, 8--13, and 14--19. All primary models use the same 10,200 transitions from the 510 complete careers. The same complete-career population is used for supplemental fits.
+The hurdle models separate activity from positive output~\cite{longitudinal_zero_and_positive_outcomes_farewell2017}. Let $P_t$ denote annual adjusted publication output at career year $t$, with $t=0,\ldots,20$. We use $Y_t=\log(P_t+\epsilon)$, where $\epsilon=0.49$ keeps the transformation finite at zero. For the stage-specific models, $k=k(t)$ indexes the stage of the transition from $t$ to $t+1$. The four stages comprise transition-start years 0--4, 5--7, 8--13, and 14--19. All primary models use the same 10,200 transitions from the 510 complete careers. The same complete-career population is used for supplemental fits.
 
 \subsection*{Lognormal geometric random walk}
 
@@ -47,6 +50,36 @@ P_{t+1}=\max\{0,(P_t+\epsilon)e^{\eta_t}-\epsilon\},
 \mathcal{N}(\hat\mu_k,\hat\sigma_k^2).
 \label{eq:grw}
 \end{equation}
+
+For a transition from $P_t=p$, let $y=\log(p+\epsilon)$ and $b=\log\epsilon$. The probability of an observed zero is
+$\Phi((b-y-\hat\mu_k)/\hat\sigma_k)$.
+For an observation $P_{t+1}=q>0$, its density is the Gaussian density of $\log(q+\epsilon)$, with mean $y+\hat\mu_k$ and variance $\hat\sigma_k^2$, divided by $q+\epsilon$.
+The floor is applied before the next update. With $b=\log\epsilon$, the realized state is $Y_{t+1}=\max\{b,Y_t+\eta_t\}$. The Gaussian parameters are estimated once per stage and held fixed in simulation. Conditional on those parameters, each researcher-year receives an independent draw. The distributions may differ by stage. A realized change in $Y_t$ can differ from its drawn shock when the floor binds.
+
+\paragraph{Unfloored reference walk.}
+To evaluate the effect of compounding, fix the observed starting value $Y_0=y_0$ and define the unfloored state $U_T=y_0+\sum_{t=0}^{T-1}\eta_t$. Its conditional distribution is Gaussian with mean $y_0+M_T$ and variance $V_T$, where
+\begin{equation*}
+M_T=\sum_{t=0}^{T-1}\hat\mu_{k(t)},\qquad
+V_T=\sum_{t=0}^{T-1}\hat\sigma_{k(t)}^2.
+\end{equation*}
+Each earlier innovation contributes its full variance to the later log state. The offset annual output $X_T=\exp(U_T)$ is exactly lognormal conditional on $y_0$, since the innovations are Gaussian. Its moments are
+\begin{align*}
+\mathbb E[X_T\mid y_0] &= \exp(y_0+M_T+V_T/2),\\
+\operatorname{med}(X_T\mid y_0) &= \exp(y_0+M_T),\\
+\operatorname{Var}(X_T\mid y_0)
+ &= \bigl[\exp(V_T)-1\bigr]\exp\bigl(2(y_0+M_T)+V_T\bigr).
+\end{align*}
+These are moments of offset annual output. Subtracting $\epsilon$ shifts the mean and median by $-\epsilon$ and leaves the variance unchanged. Mixing over empirical starting values generally produces a mixture of conditional lognormals.
+
+Jensen's inequality gives $\mathbb E[\exp(U_T)\mid y_0]>\exp(\mathbb E[U_T\mid y_0])$ for $V_T>0$. Gaussianity gives the exact mean-to-median factor $\exp(V_T/2)$. At a single step, the conditional mean multiplier is $\exp(\hat\mu_{k(t)}+\hat\sigma_{k(t)}^2/2)$, so even a negative mean log shock can coexist with growth in the arithmetic mean. The illustration in the Brief sets $V_T=22$ and $y_0+M_T=0$, giving a variance of about $1.29\times10^{19}$. With the four fitted stages and their respective 5, 3, 6, and 6 transition years, the corresponding cumulative log drift and log variance are $M_{20}=-1.424$ and $V_{20}=28.261$. These parameters imply a mean multiplier relative to offset starting output of about $3.30\times10^5$ for the unfloored reference, conditional on the starting value.
+
+\paragraph{Effect of the zero floor.}
+With shared shocks and the same starting value, the simulated log state admits the decomposition
+\begin{equation*}
+Y_T=U_T+\sum_{t=0}^{T-1}(b-Y_t-\eta_t)_+,
+\qquad (x)_+=\max(x,0).
+\end{equation*}
+The corrections are state-dependent, so the sum of innovation variances gives $\operatorname{Var}(U_T\mid y_0)$, while the variance of $Y_T$ also depends on the corrections and their covariances. The floored process has an atom at $P_T=0$. Jensen's inequality still applies to $\exp(Y_T)$, but the Gaussian moment expressions apply only to $U_T$. The decomposition also gives $Y_T\ge U_T$ pathwise, so the unfloored mean is a lower bound for the floored mean when compared on the same scale. These results concern annual output. The four-year totals in the Brief sum simulated annual outputs after applying the floor; their approximate lognormality is evaluated empirically using the QQ diagnostic below.
 
 \subsection*{First-order autoregression}
 
@@ -90,7 +123,7 @@ H_t=
      {\sum_{j=0}^{t-1}\rho^{t-1-j}},
 \qquad t\geq1,\qquad H_0=0.
 \end{equation}
-The activity equation was
+In the Brief's target-year indexing, $P_t$ in these equations corresponds to the most recent year before the target, and $H_t$ uses all earlier available years. The activity equation was
 \begin{equation}
 \operatorname{logit}\Pr(P_{t+1}>0\mid P_t,H_t)
 =\alpha_k+\beta_kX_t+\gamma_kw_t+\delta_kH_t.
@@ -215,7 +248,7 @@ For each simulated career, we jointly resampled one observed six-year prefix $P_
 \subsection*{Diagnostic definitions}
 
 \paragraph{Publication totals and lognormality.}
-For DBLP and each model, we summed annual output over career years 17--20. The median, mean, standard deviation, and Gini coefficient included zero totals. The reported zero percentage is 100 times the fraction of researchers whose entire four-year total is zero; it is not the fraction of individual years with zero output. The observed cohort contained \DBLPFourYearNZero\ zero totals among \DBLPFourYearNTotal\ researchers and \DBLPFourYearNPositive\ positive totals. We calculated QQ $R^2$ as the squared Pearson correlation between the ordered log-positive totals and their theoretical normal quantiles, using the plotting positions from SciPy's \texttt{probplot}. Throughout the Brief, approximate lognormality is descriptive: it denotes resemblance to a straight line in a lognormal QQ plot, not acceptance under a formal goodness-of-fit test. A high QQ $R^2$ does not establish distributional compatibility or agreement in output scale, dispersion, inequality, or temporal dependence. Output standard deviations use the population normalization within each observed or simulated sample; standardizing log totals for the residual curves instead uses the sample standard deviation below.
+For DBLP and each model, we summed annual output over career years 17--20. We used the same terminal window for all models. The median, mean, standard deviation, and Gini coefficient included zero totals. The reported zero percentage is 100 times the fraction of researchers whose entire four-year total is zero; it is not the fraction of individual years with zero output. The observed cohort contained \DBLPFourYearNZero\ zero totals among \DBLPFourYearNTotal\ researchers and \DBLPFourYearNPositive\ positive totals. We calculated QQ $R^2$ as the squared Pearson correlation between the ordered log-positive totals and their theoretical normal quantiles, using the plotting positions from SciPy's \texttt{probplot}. Throughout the Brief, approximate lognormality is descriptive: it denotes resemblance to a straight line in a lognormal QQ plot, not acceptance under a formal goodness-of-fit test. A high QQ $R^2$ does not establish distributional compatibility or agreement in output scale, dispersion, inequality, or temporal dependence. Output standard deviations use the population normalization within each observed or simulated sample; standardizing log totals for the residual curves instead uses the sample standard deviation below.
 
 To compare departures from lognormality, we standardized the log-positive totals within each sample using its mean and sample standard deviation. Quantiles use NumPy's default linear interpolation. At each integer percentile from 1 to 99, we subtracted the standard normal quantile from the corresponding sample quantile. Each sample is standardized separately, so this diagnostic compares shape rather than location or scale. For each model, we calculated the RMS of the differences between its residuals and the DBLP residuals at those same percentiles.
 
@@ -225,7 +258,7 @@ We calculated the Wasserstein-1 distance between the observed and simulated annu
 \paragraph{Dropout and reentry.}
 We pooled observed adjacent-year pairs and obtained common output bins from the deciles of positive starting-year output, collapsing duplicate cut points. Within each bin, dropout was the fraction of transitions ending at zero. We calculated the model RMSE using the empirical number of transitions in each bin as the weight.
 
-We defined reentry at duration $d$ as the probability of positive output in the year after $d$ consecutive observed zero-output years. A missing observation interrupted the spell. The main-text reentry curve pools observed pairs from the complete-career cohort. For the reentry RMSE in the main-text model comparison, we used the complete-career empirical hazards and retained durations with at least 20 empirical researcher-years at risk. We weighted each duration by its empirical risk count. Both RMSEs are reported in percentage points.
+We defined reentry at duration $d$ as the probability of positive output in the year after $d$ consecutive observed zero-output years. A missing observation interrupted the spell. We pooled observed pairs from the complete-career cohort. For the comparison in Table~\ref{tab:model-comparison}, we retained durations with at least 20 empirical researcher-years at risk and used the complete-career hazards as the reference. We weighted each duration by its empirical risk count. Both RMSEs are reported in percentage points.
 
 
 \subsection*{Sensitivity to initial productivity heterogeneity}
@@ -234,7 +267,7 @@ The primary simulations condition on the empirical distribution of year-zero out
 The comparison records years 17--20 totals, inequality, zero-total percentage, QQ $R^2$, QQ residual RMS gaps, annual Wasserstein distance, dropout, and reentry. Annual Gini and zero-output curves show the development of heterogeneity. Correlation with year-zero ranks and its slope are undefined in the common-start condition and are omitted. Five-year-lag persistence is evaluated over endpoint years 6--20 in all three conditions, excluding the correlation with a constant year-zero vector. Paired changes are exported for common-start minus empirical-start, activity-preserving minus empirical-start, and common-start minus activity-preserving values; Monte Carlo summaries do not incorporate fitting uncertainty.
 
 The focused pipeline \texttt{run\_initial\_heterogeneity.ipynb} uses existing fits and writes separate diagnostics under \\ 
-\texttt{e\_diagnose/output/initial\_heterogeneity}, with figures under \texttt{f\_plot/output/initial\_heterogeneity}. Completed seeds are cached against the input and code identity for resumption. This sensitivity protocol does not replace the primary results. The saved primary-equivalence audit confirms agreement for all 55 shared empirical-start diagnostic means. The dropout target is reproduced by the complete-career cohort (8,785 active transitions), rather than the available-follow-up panel. Under activity-preserving equal-positive initialization, HD-H retains its advantages in mean residual gap, annual Wasserstein distance, terminal five-year-lag rank correlation, and reentry error among the five models. Its reentry agreement remains close to the empirical-start result; forcing all researchers to start active worsens that agreement. These results distinguish sensitivity to starting output magnitudes from sensitivity to starting activity composition. Parameters remain fitted to heterogeneous observed careers; the experiment tests whether initial dispersion is necessary for the fitted models' behavior, not whether real careers began identically.
+\texttt{e\_diagnose/output/initial\_heterogeneity}, with figures under \texttt{f\_plot/output/initial\_heterogeneity}. Completed seeds are cached against the input and code identity for resumption. This sensitivity protocol does not replace the primary results. The saved primary-equivalence audit confirms agreement for all 55 shared empirical-start diagnostic means. The dropout target is reproduced by the complete-career cohort (8,785 active transitions), rather than the available-follow-up panel. Under activity-preserving equal-positive initialization, HD-H retains its advantages in mean residual gap, annual Wasserstein distance, terminal five-year-lag rank correlation, and reentry error among the five models. For HD-H, reentry RMSE is 1.22 percentage points under empirical initialization and 1.23 under activity-preserving equal-positive initialization (Table~\ref{tab:si-activity-initialization}). Starting every researcher at the same positive output increases that error to 3.98 points. HD-H still produces a four-year Gini of 0.446 from that common start, compared with 0.457 from empirical starts and 0.467 in DBLP. These results distinguish sensitivity to starting output magnitudes from sensitivity to starting activity composition. Parameters remain fitted to heterogeneous observed careers; the experiment tests whether initial dispersion is necessary for the fitted models' behavior, not whether real careers began identically.
 
 \subsection*{Simulation averaging and numerical variability}
 All reported simulation diagnostics are means over \SimulationSeedCount\ seeds (\SimulationFirstSeed--\SimulationLastSeed), with \SimulationTrajectoriesPerSeed\ trajectories per model and seed. Fitted parameters, decay estimates, stages, and initialization rules are held fixed across these simulations. Within each seed, all age-one simulators receive the same sampled year-zero vector. Empirical statistics and curves are calculated from the observed cohort and are not averaged over simulation seeds. Cross-validation scores likewise retain their original matched-fold evaluation.
@@ -250,11 +283,11 @@ HD-0H is included in the residual comparison. The outputs separately record whic
 \paragraph{Observed simulation variability and residual agreement.}
 HD-H had the smallest RMS gap from the empirical QQ residual curve in \HDHurdleRMSClosestSeedCount\ of \SimulationSeedCount\ seeds among the four primary plotted models, and in \HDHurdleRMSAblationClosestSeedCount\ seeds when HD-0H was included. The mean RMS gaps were \HDHurdleQQResidualRMSGap\ for HD-H and \HDNullHistoryQQResidualRMSGap\ for HD-0H. HD-H's QQ $R^2$ was closest to the observed value in \HDHurdleQQClosestSeedCount\ of \HDHurdleQQSeedCount\ seeds. These are distinct criteria: agreement in QQ linearity does not determine agreement in the pattern of standardized QQ residuals. HD-H's QQ $R^2$ fell below the empirical value in \HDHurdleQQBelowSeedCount\ runs. The all-model comparison in \texttt{seed\_residual\_rankings.csv} also selected HD-H as having the smallest RMS gap in all \SimulationSeedCount\ seeds, including ARW4 and AR(6,6). Seed counts describe numerical robustness conditional on the fitted models, not independent replications of the empirical sample or tests of population significance.
 
-The Brief's description of overall agreement summarizes the separate diagnostics in Table~\ref{tab:model-comparison}; it does not mean that HD-H minimizes every error. In particular, AR(1) more closely matches the fixed-distance rank slope among the main-text models, while HD-0H has smaller dropout RMSE than HD-H. Neither descriptive agreement nor the predictive history gain identifies the causal source of temporal dependence or excludes persistent individual differences.
+Table~\ref{tab:model-comparison} reports the diagnostics separately. HD-H closely matches the empirical shape of four-year totals and the terminal fixed-distance rank correlation. AR(1) more closely matches the fixed-distance rank slope among the primary models, and HD-0H has a smaller dropout RMSE than HD-H. Neither descriptive agreement nor the predictive history gain identifies the causal source of temporal dependence or excludes persistent individual differences.
 
 The GRW's tail-sensitive diagnostics remained numerically imprecise. Across the 200 runs, its mean four-year mean output was approximately $3.1\times10^6$, with Monte Carlo standard error $1.2\times10^6$; the median of the per-run means was $5.3\times10^5$. Its mean annual Wasserstein distance was approximately $1.8\times10^5$, with Monte Carlo standard error $6.5\times10^4$; the median per-run distance was $4.1\times10^4$. These rounded values summarize the current 200-run experiment, not precisely converged expectations of the fitted model. Medians across runs describe typical finite simulations and do not replace means as estimates of expected diagnostics. In contrast, the GRW's mean RMS residual gap was approximately 0.30284 after both 100 and 200 seeds. Numerical stability is therefore diagnostic-specific. We do not interpret extreme means or distances to their exported decimal precision.
 
-Illustrative individual trajectories retain reference seed \ModelSeed; they are explicitly labeled as examples. Bold population-mean curves in those panels use the ensemble averages. The main empirical temporal panels are observed quantities and remain unchanged.
+The annual panels in the Brief use the observed DBLP moments and the means of the corresponding per-seed model moments. The annual SD is the between-researcher SD within each year, averaged across runs for each fitted model. At year 20 the GRW mean and SD were about $2.1\times10^6$ and $2.0\times10^8$ adjusted publications, compared with 6.79 and 7.33 in DBLP. The per-run medians averaged 4.63 in GRW, close to the observed median of 4.65. The annual mean and SD are sensitive to the simulated upper tail. The linear main axes of the two annual panels compare DBLP with HD-H, and the semilog insets show all three series. The QQ panel adds the theoretical quantiles to the same mean residual curves displayed in the detrended panel.
 
 \begin{table}[ht]
 \centering
@@ -353,8 +386,52 @@ The same sampled zero/nonzero assignments are retained as in the empirical-start
 \end{figure}
 
 
-%%% Add this line AFTER all your figures and tables
 \FloatBarrier
+\subsection*{Uses of Shockley's productivity study}
+We conducted a targeted citation review of Shockley's 1957 paper~\cite{product_of_factors_explains_lognormality_shockley1957}. We used citation-index searches (OpenAlex, Semantic Scholar, and OpenCitations) and searches for the title, DOI, author and year, and relevant text. We deduplicated versions of the same work and examined the passages in which the paper was invoked. Table~\ref{tab:si-shockley-citing-works} records the works retained from science of science and adjacent fields.
+
+The review distinguished three uses of the source: citing the approximate lognormality of publication output as an empirical observation, invoking the product-of-factors explanation, and invoking individual attributes as contributors to productivity. Inclusion indicates that the work used at least one of these ideas without a substantive reexamination of that particular claim in the citing passage. It therefore includes descriptive citations of the distributional observation. It does not imply endorsement of the talent mechanism, of all aspects of the 1957 paper, or of Shockley's other views. The review was targeted, so the table documents examples and does not estimate how common such uses are among all citations.
+
+\begin{table}[!ht]
+\centering
+\caption{Works in the targeted review of uses of Shockley's 1957 productivity study. The citations identify the reviewed works. Links identify versions not listed in the shared bibliography.}
+\label{tab:si-shockley-citing-works}
+\small
+\begin{tabular}{@{}rl@{\hspace{2em}}rl@{}}
+\toprule
+ & Work & & Work \\
+\midrule
+1 & Bartneck et al. (2026)~\cite{bartneckDeferredAcceptanceAlgorithm2026a} &
+14 & J\o rgensen (2023)~\cite{jorgensenCharacteristicsGenerativeMechanisms2023} \\
+2 & Bornmann (2024)~\cite{bornmannSkewedDistributionsScientists2024} &
+15 & Latham and Le Bas (2010)~\cite{lathamCausesConsequencesDynamics2010} \\
+3 & Buckle and Creedy (2019)~\cite{buckleEvaluationMetricsUsed2019} &
+16 & Lee et al. (2025)~\cite{leeSynthesisInnovationObsolescence2025} \\
+4 & Buckle and Creedy (2024)~\cite{bucklePerformanceBasedResearch2024} &
+17 & \href{https://doi.org/10.37062/sf.53.18254}{Menger (2016)} \\
+5 & Chatterjee (2015)~\cite{chatterjeeSocioEconomicInequalitiesStatistical2015} &
+18 & Menger (2024)~\cite{mengerTalentSocialPhysics2024/mai/15} \\
+6 & Chatterjee et al. (2016)~\cite{chatterjeeUniversalityCitationDistributions2016} &
+19 & \href{https://researchportal.bath.ac.uk/files/193103092/PhD_Thesis_PURE_and_hard_bound_final_version_3_June_2019_Ivan_F_Rodriguez.pdf}{Rodriguez Hernandez (2019)} \\
+7 & Duckworth et al. (2015)~\cite{duckworthMechanicsHumanAchievement2015} &
+20 & \href{https://antk.uni-nke.hu/document/akk-copy-uni-nke-hu/Anna_Karenina-elv2025.pdf}{Sasv\'ari (2025)} \\
+8 & \href{https://arxiv.org/abs/0811.4603v2}{Franceschet (2009), v2}~\cite{franceschetFrozenFootprints2009} &
+21 & Seguin (2023)~\cite{seguinOriginsHitsCumulative2023} \\
+9 & Franceschet (2010)~\cite{franceschetJournalInfluenceFactors2010} &
+22 & Sornette et al. (2019)~\cite{sornetteFairRewardProblem2019} \\
+10 & Franceschet (2011)~\cite{franceschetSkewnessComputerScience2011} &
+23 & Tsai (2026)~\cite{tsaiWhatBreaksWhen2026} \\
+11 & Havemann (2009)~\cite{havemannEinfuehrungBibliometrie2009} &
+24 & Ujum et al. (2015)~\cite{ujumBestBothWorlds2015} \\
+12 & Hoisl (2007)~\cite{hoislCloserLookInventor2007} &
+25 & Wang and Barab\'asi (2021)~\cite{shockley_in_modern_science_of_science_wang2021} \\
+13 & Johnson and Bouchard (2014)~\cite{johnsonGeneticsIntellectualPersonality2014} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\bibliography{references}
 \end{document}
 
 
