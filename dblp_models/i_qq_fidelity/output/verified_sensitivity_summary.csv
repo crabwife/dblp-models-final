@@ -1,0 +1,10 @@
+experiment,composite,lower_tau_b_rounded,median_tau_b_rounded,upper_tau_b_rounded,draws
+family_weights,overall,0.2,0.6,0.8,2000
+family_weights,temporal,0.2,0.2,0.8,2000
+family_weights,non_temporal,0.4,0.6,0.8,2000
+paired_seed_bootstrap,overall,0.6,0.6,0.8,1000
+paired_seed_bootstrap,temporal,0.316,0.4,0.6,1000
+paired_seed_bootstrap,non_temporal,0.8,0.8,1,1000
+single_seed,overall,0.6,0.6,0.8,200
+single_seed,temporal,0.2,0.4,0.6,200
+single_seed,non_temporal,0.8,0.8,1,200

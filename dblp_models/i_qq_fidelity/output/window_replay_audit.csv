@@ -1,0 +1,8 @@
+statistic,comparison,n,max_abs_difference
+QQResidualRMSGap,all saved primary seeds,1400,4.121702978920894e-15
+FourYearQQRtwo,all saved primary seeds,1400,3.219646771412954e-15
+FourYearFitKSD,all saved primary seeds,1400,2.5202062658991053e-14
+FourYearEmpiricalKSD,saved benchmark ensemble mean,7,1.3877787807814457e-16
+FourYearWasserstein,saved benchmark ensemble mean,7,4.6566128730773926e-09
+AnnualWassersteinCommon,saved benchmark ensemble mean,7,2.9103830456733704e-10
+IncrementLogSDNRMSEPercent,saved benchmark ensemble mean,7,1.2434497875801753e-14

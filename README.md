@@ -256,3 +256,12 @@ and variance separate columns and stacks the QQ panels in the last column.
 
 `1x4` places annual mean, annual SD, QQ and QQ residuals in a single row.
 It uses the mean of the per-seed cohort standard deviations for each model.
+
+## Q–Q residual gap and model fidelity
+
+The [Q–Q fidelity analysis](dblp_models/i_qq_fidelity/README.md) compares
+the four-year residual RMS gap with Q–Q R², KS, and Wasserstein distances
+against independent empirical criteria. Run `run.ipynb` from
+`dblp_models/` with `DBLP_PIPELINE=qq-fidelity` to use the saved benchmark
+and standard DBLP source CSV. The full pipeline also runs this analysis.
+Tables, figures, and LaTeX macros are in `dblp_models/i_qq_fidelity/output/`.

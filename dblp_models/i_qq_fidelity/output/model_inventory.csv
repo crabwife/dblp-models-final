@@ -1,0 +1,10 @@
+source,label,architecture,generated_from,role,ensemble,prediction_cv,expected_simulation_seeds,expected_trajectories_per_seed
+lognormal_grw,GRW,Censored Gaussian,1,primary,True,True,200,10000
+ar1_s,AR(1),Censored Gaussian,1,primary,True,True,200,10000
+hurdle_ar1_s_p,H-AR(1),Stagewise hurdle,1,primary,True,True,200,10000
+hd_0h_s,HD-0H,History hurdle,1,primary,True,True,200,10000
+hd_hurdle_s,HD-H,History hurdle,1,primary,True,True,200,10000
+arw4,ARW4,Truncated Laplace,1,supplemental; reentry undefined,True,False,200,10000
+ar6_6,"AR(6,6)",Multilag hurdle,6,supplemental; observed six-year prefix,True,False,200,10000
+ar1_y,Year-specific AR(1),Censored Gaussian,1,legacy; outside current benchmark,False,False,0,0
+grw_gaussian,Gaussian GRW rank reference,Gaussian reference,1,analytical rank curve only,False,False,0,0

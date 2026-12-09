@@ -1,0 +1,8 @@
+window,start_age,end_age,overall_tau_b,temporal_tau_b,non_temporal_tau_b
+early_four,6,9,0.6,0.4,0.8
+middle_four,10,13,0.2,0,0.4
+late_four,14,17,0.4,0.2,0.6
+last_four,17,20,0.6,0.4,0.8
+last_two,19,20,0.6,0.4,0.8
+last_eight,13,20,0.4,0.2,0.6
+common_generated,6,20,0.2,0,0.4

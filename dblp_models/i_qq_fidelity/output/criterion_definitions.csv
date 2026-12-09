@@ -1,0 +1,16 @@
+statistic,label,family,component,domain,orientation,upstream_definition,units,expanded,role
+FourYearMeanTotal,Total mean,totals,location,non_temporal,target,historic_distribution_summary: last_four mean,papers,True,primary_or_shared
+FourYearMedianTotal,Total median,totals,location,non_temporal,target,historic_distribution_summary: last_four median,papers,True,primary_or_shared
+FourYearSDTotal,Total SD,totals,dispersion,non_temporal,target,historic_distribution_summary: last_four sd,papers,True,primary_or_shared
+FourYearZeroPercent,Zero totals,totals,zero_mass,non_temporal,target,lognormality_summary: last_four zero_fraction × 100,percent,True,primary_or_shared
+AnnualMeanNRMSEPercent,Annual mean curve,annual_moments,location,non_temporal,distance,"curve_agreement: raw annual mean NRMSE × 100, ages 6–20",percent,True,primary_or_shared
+AnnualMedianNRMSEPercent,Annual median curve,annual_moments,location,non_temporal,distance,"curve_agreement: raw annual median NRMSE × 100, ages 6–20",percent,True,primary_or_shared
+AnnualVarianceNRMSEPercent,Annual variance curve,annual_moments,dispersion,non_temporal,distance,"curve_agreement: raw annual variance NRMSE × 100, ages 6–20",percent,True,primary_or_shared
+FourYearGini,Four-year Gini,inequality,relative_dispersion,non_temporal,target,lognormality_summary: last_four gini_total,Gini,True,primary_or_shared
+DropoutRMSEPoints,Dropout,activity,transitions,temporal,distance,dropout_agreement: pooled risk-weighted RMSE × 100,percentage points,False,primary_or_shared
+RestartHazardRMSEPoints,Reentry duration,activity,transitions,temporal,distance,"reentry_agreement: duration-weighted RMSE × 100, empirical risk ≥ 20",percentage points,False,primary_or_shared
+LongestInactiveSpellKSD,Longest inactive spell,activity,spells,temporal,distance,path_agreement: common_generated longest_observed_zero_run KS D,KS D,True,primary_or_shared
+RankInitialRMSE,Rank vs. year zero,rank,fixed_origin,temporal,distance,model_comparison: age_0_rmse11_20,Spearman rho,False,primary_or_shared
+RankLagThreeRMSE,Rank at lag 3,rank,fixed_lag,temporal,distance,model_comparison: lag_3_rmse11_20,Spearman rho,True,primary_or_shared
+RankLagFiveRMSE,Rank at lag 5,rank,fixed_lag,temporal,distance,model_comparison: lag_5_rmse11_20,Spearman rho,True,primary_or_shared
+IncrementLogSDNRMSEPercent,Log change SD curve,changes,dispersion,temporal,distance,"curve_agreement: offset_log increment sd NRMSE × 100, ages 7–20",percent,True,primary_or_shared

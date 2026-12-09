@@ -1,0 +1,8 @@
+diagnostic,label,statistic,better,definition
+rms_gap,Q–Q residual RMS gap,QQResidualRMSGap,smaller,mean seed RMS over empirical minus simulated standardized log residuals at percentiles 1–99
+qq_r2,Lognormal Q–Q R²,FourYearQQRtwo,larger,mean seed squared normal probability-plot correlation on positive log totals
+qq_r2_match,Q–Q R² discrepancy,FourYearQQRtwo,closer,absolute difference of mean seed Q–Q R² from empirical Q–Q R²
+lognormal_ks,Fitted lognormal KS,FourYearFitKSD,smaller,one-sample KS D on positive log totals using the fitted normal CDF
+totals_ks,Four-year totals KS,FourYearEmpiricalKSD,smaller,two-sample KS D for raw totals including zeros
+totals_w1,Four-year totals W₁,FourYearWasserstein,smaller,two-sample Wasserstein-1 for raw totals including zeros
+annual_w1,Annual W₁,AnnualWassersteinCommon,smaller,"mean annual raw-output Wasserstein-1 over common generated ages 6–20, including zeros"
