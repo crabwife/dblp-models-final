@@ -1,0 +1,336 @@
+source,statistic,n_finite,n_seed_rows,role
+arw4,FourYearQQRtwo,200,200,candidate diagnostic
+arw4,FourYearMeanTotal,200,200,fidelity criterion
+arw4,FourYearGini,200,200,fidelity criterion
+arw4,FourYearFitKSD,200,200,candidate diagnostic
+arw4,FourYearNTotal,200,200,auxiliary or redundant benchmark
+arw4,FourYearNPositive,200,200,auxiliary or redundant benchmark
+arw4,FourYearNZero,200,200,auxiliary or redundant benchmark
+arw4,FourYearZeroPercent,200,200,fidelity criterion
+arw4,FourYearMedianTotal,200,200,fidelity criterion
+arw4,FourYearSDTotal,200,200,fidelity criterion
+arw4,FourYearVarianceTotal,200,200,auxiliary or redundant benchmark
+arw4,CareerQQRtwo,200,200,auxiliary or redundant benchmark
+arw4,CareerMeanTotal,200,200,auxiliary or redundant benchmark
+arw4,CareerGini,200,200,auxiliary or redundant benchmark
+arw4,CareerFitKSD,200,200,auxiliary or redundant benchmark
+arw4,CareerNTotal,200,200,auxiliary or redundant benchmark
+arw4,CareerNPositive,200,200,auxiliary or redundant benchmark
+arw4,CareerNZero,200,200,auxiliary or redundant benchmark
+arw4,CareerZeroPercent,200,200,auxiliary or redundant benchmark
+arw4,CareerMedianTotal,200,200,auxiliary or redundant benchmark
+arw4,CareerSDTotal,200,200,auxiliary or redundant benchmark
+arw4,CareerVarianceTotal,200,200,auxiliary or redundant benchmark
+arw4,RankInitialFinal,200,200,auxiliary or redundant benchmark
+arw4,RankLagThreeFinal,200,200,auxiliary or redundant benchmark
+arw4,RankLagFiveFinal,200,200,auxiliary or redundant benchmark
+arw4,RankInitialRMSE,200,200,fidelity criterion
+arw4,RankLagThreeRMSE,200,200,fidelity criterion
+arw4,RankLagFiveRMSE,200,200,fidelity criterion
+arw4,FinalYearZeroPercent,200,200,auxiliary or redundant benchmark
+arw4,RankInitialFourYearSlope,200,200,auxiliary or redundant benchmark
+arw4,RankLagFiveFourYearSlope,200,200,auxiliary or redundant benchmark
+arw4,AnnualWassersteinMean,200,200,auxiliary or redundant benchmark
+arw4,AnnualWassersteinSlope,200,200,auxiliary or redundant benchmark
+arw4,AnnualWassersteinStageOneMean,200,200,auxiliary or redundant benchmark
+arw4,AnnualWassersteinStageTwoMean,200,200,auxiliary or redundant benchmark
+arw4,AnnualWassersteinStageThreeMean,200,200,auxiliary or redundant benchmark
+arw4,AnnualWassersteinStageFourMean,200,200,auxiliary or redundant benchmark
+arw4,AnnualMeanNRMSEPercent,200,200,fidelity criterion
+arw4,AnnualMedianNRMSEPercent,200,200,fidelity criterion
+arw4,AnnualVarianceNRMSEPercent,200,200,fidelity criterion
+arw4,DropoutRMSEPoints,200,200,fidelity criterion
+arw4,RestartHazardRMSEPoints,0,200,fidelity criterion
+arw4,LongestInactiveSpellKSD,200,200,fidelity criterion
+arw4,QQResidualRMSGap,200,200,candidate diagnostic
+lognormal_grw,FourYearQQRtwo,200,200,candidate diagnostic
+lognormal_grw,FourYearMeanTotal,200,200,fidelity criterion
+lognormal_grw,FourYearGini,200,200,fidelity criterion
+lognormal_grw,FourYearFitKSD,200,200,candidate diagnostic
+lognormal_grw,FourYearNTotal,200,200,auxiliary or redundant benchmark
+lognormal_grw,FourYearNPositive,200,200,auxiliary or redundant benchmark
+lognormal_grw,FourYearNZero,200,200,auxiliary or redundant benchmark
+lognormal_grw,FourYearZeroPercent,200,200,fidelity criterion
+lognormal_grw,FourYearMedianTotal,200,200,fidelity criterion
+lognormal_grw,FourYearSDTotal,200,200,fidelity criterion
+lognormal_grw,FourYearVarianceTotal,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerQQRtwo,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerMeanTotal,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerGini,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerFitKSD,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerNTotal,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerNPositive,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerNZero,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerZeroPercent,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerMedianTotal,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerSDTotal,200,200,auxiliary or redundant benchmark
+lognormal_grw,CareerVarianceTotal,200,200,auxiliary or redundant benchmark
+lognormal_grw,RankInitialFinal,200,200,auxiliary or redundant benchmark
+lognormal_grw,RankLagThreeFinal,200,200,auxiliary or redundant benchmark
+lognormal_grw,RankLagFiveFinal,200,200,auxiliary or redundant benchmark
+lognormal_grw,RankInitialRMSE,200,200,fidelity criterion
+lognormal_grw,RankLagThreeRMSE,200,200,fidelity criterion
+lognormal_grw,RankLagFiveRMSE,200,200,fidelity criterion
+lognormal_grw,FinalYearZeroPercent,200,200,auxiliary or redundant benchmark
+lognormal_grw,RankInitialFourYearSlope,200,200,auxiliary or redundant benchmark
+lognormal_grw,RankLagFiveFourYearSlope,200,200,auxiliary or redundant benchmark
+lognormal_grw,AnnualWassersteinMean,200,200,auxiliary or redundant benchmark
+lognormal_grw,AnnualWassersteinSlope,200,200,auxiliary or redundant benchmark
+lognormal_grw,AnnualWassersteinStageOneMean,200,200,auxiliary or redundant benchmark
+lognormal_grw,AnnualWassersteinStageTwoMean,200,200,auxiliary or redundant benchmark
+lognormal_grw,AnnualWassersteinStageThreeMean,200,200,auxiliary or redundant benchmark
+lognormal_grw,AnnualWassersteinStageFourMean,200,200,auxiliary or redundant benchmark
+lognormal_grw,AnnualMeanNRMSEPercent,200,200,fidelity criterion
+lognormal_grw,AnnualMedianNRMSEPercent,200,200,fidelity criterion
+lognormal_grw,AnnualVarianceNRMSEPercent,200,200,fidelity criterion
+lognormal_grw,DropoutRMSEPoints,200,200,fidelity criterion
+lognormal_grw,RestartHazardRMSEPoints,200,200,fidelity criterion
+lognormal_grw,LongestInactiveSpellKSD,200,200,fidelity criterion
+lognormal_grw,QQResidualRMSGap,200,200,candidate diagnostic
+ar1_s,FourYearQQRtwo,200,200,candidate diagnostic
+ar1_s,FourYearMeanTotal,200,200,fidelity criterion
+ar1_s,FourYearGini,200,200,fidelity criterion
+ar1_s,FourYearFitKSD,200,200,candidate diagnostic
+ar1_s,FourYearNTotal,200,200,auxiliary or redundant benchmark
+ar1_s,FourYearNPositive,200,200,auxiliary or redundant benchmark
+ar1_s,FourYearNZero,200,200,auxiliary or redundant benchmark
+ar1_s,FourYearZeroPercent,200,200,fidelity criterion
+ar1_s,FourYearMedianTotal,200,200,fidelity criterion
+ar1_s,FourYearSDTotal,200,200,fidelity criterion
+ar1_s,FourYearVarianceTotal,200,200,auxiliary or redundant benchmark
+ar1_s,CareerQQRtwo,200,200,auxiliary or redundant benchmark
+ar1_s,CareerMeanTotal,200,200,auxiliary or redundant benchmark
+ar1_s,CareerGini,200,200,auxiliary or redundant benchmark
+ar1_s,CareerFitKSD,200,200,auxiliary or redundant benchmark
+ar1_s,CareerNTotal,200,200,auxiliary or redundant benchmark
+ar1_s,CareerNPositive,200,200,auxiliary or redundant benchmark
+ar1_s,CareerNZero,200,200,auxiliary or redundant benchmark
+ar1_s,CareerZeroPercent,200,200,auxiliary or redundant benchmark
+ar1_s,CareerMedianTotal,200,200,auxiliary or redundant benchmark
+ar1_s,CareerSDTotal,200,200,auxiliary or redundant benchmark
+ar1_s,CareerVarianceTotal,200,200,auxiliary or redundant benchmark
+ar1_s,RankInitialFinal,200,200,auxiliary or redundant benchmark
+ar1_s,RankLagThreeFinal,200,200,auxiliary or redundant benchmark
+ar1_s,RankLagFiveFinal,200,200,auxiliary or redundant benchmark
+ar1_s,RankInitialRMSE,200,200,fidelity criterion
+ar1_s,RankLagThreeRMSE,200,200,fidelity criterion
+ar1_s,RankLagFiveRMSE,200,200,fidelity criterion
+ar1_s,FinalYearZeroPercent,200,200,auxiliary or redundant benchmark
+ar1_s,RankInitialFourYearSlope,200,200,auxiliary or redundant benchmark
+ar1_s,RankLagFiveFourYearSlope,200,200,auxiliary or redundant benchmark
+ar1_s,AnnualWassersteinMean,200,200,auxiliary or redundant benchmark
+ar1_s,AnnualWassersteinSlope,200,200,auxiliary or redundant benchmark
+ar1_s,AnnualWassersteinStageOneMean,200,200,auxiliary or redundant benchmark
+ar1_s,AnnualWassersteinStageTwoMean,200,200,auxiliary or redundant benchmark
+ar1_s,AnnualWassersteinStageThreeMean,200,200,auxiliary or redundant benchmark
+ar1_s,AnnualWassersteinStageFourMean,200,200,auxiliary or redundant benchmark
+ar1_s,AnnualMeanNRMSEPercent,200,200,fidelity criterion
+ar1_s,AnnualMedianNRMSEPercent,200,200,fidelity criterion
+ar1_s,AnnualVarianceNRMSEPercent,200,200,fidelity criterion
+ar1_s,DropoutRMSEPoints,200,200,fidelity criterion
+ar1_s,RestartHazardRMSEPoints,200,200,fidelity criterion
+ar1_s,LongestInactiveSpellKSD,200,200,fidelity criterion
+ar1_s,QQResidualRMSGap,200,200,candidate diagnostic
+hurdle_ar1_s_p,FourYearQQRtwo,200,200,candidate diagnostic
+hurdle_ar1_s_p,FourYearMeanTotal,200,200,fidelity criterion
+hurdle_ar1_s_p,FourYearGini,200,200,fidelity criterion
+hurdle_ar1_s_p,FourYearFitKSD,200,200,candidate diagnostic
+hurdle_ar1_s_p,FourYearNTotal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,FourYearNPositive,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,FourYearNZero,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,FourYearZeroPercent,200,200,fidelity criterion
+hurdle_ar1_s_p,FourYearMedianTotal,200,200,fidelity criterion
+hurdle_ar1_s_p,FourYearSDTotal,200,200,fidelity criterion
+hurdle_ar1_s_p,FourYearVarianceTotal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerQQRtwo,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerMeanTotal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerGini,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerFitKSD,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerNTotal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerNPositive,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerNZero,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerZeroPercent,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerMedianTotal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerSDTotal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,CareerVarianceTotal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,RankInitialFinal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,RankLagThreeFinal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,RankLagFiveFinal,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,RankInitialRMSE,200,200,fidelity criterion
+hurdle_ar1_s_p,RankLagThreeRMSE,200,200,fidelity criterion
+hurdle_ar1_s_p,RankLagFiveRMSE,200,200,fidelity criterion
+hurdle_ar1_s_p,FinalYearZeroPercent,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,RankInitialFourYearSlope,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,RankLagFiveFourYearSlope,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,AnnualWassersteinMean,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,AnnualWassersteinSlope,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,AnnualWassersteinStageOneMean,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,AnnualWassersteinStageTwoMean,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,AnnualWassersteinStageThreeMean,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,AnnualWassersteinStageFourMean,200,200,auxiliary or redundant benchmark
+hurdle_ar1_s_p,AnnualMeanNRMSEPercent,200,200,fidelity criterion
+hurdle_ar1_s_p,AnnualMedianNRMSEPercent,200,200,fidelity criterion
+hurdle_ar1_s_p,AnnualVarianceNRMSEPercent,200,200,fidelity criterion
+hurdle_ar1_s_p,DropoutRMSEPoints,200,200,fidelity criterion
+hurdle_ar1_s_p,RestartHazardRMSEPoints,200,200,fidelity criterion
+hurdle_ar1_s_p,LongestInactiveSpellKSD,200,200,fidelity criterion
+hurdle_ar1_s_p,QQResidualRMSGap,200,200,candidate diagnostic
+ar6_6,FourYearQQRtwo,200,200,candidate diagnostic
+ar6_6,FourYearMeanTotal,200,200,fidelity criterion
+ar6_6,FourYearGini,200,200,fidelity criterion
+ar6_6,FourYearFitKSD,200,200,candidate diagnostic
+ar6_6,FourYearNTotal,200,200,auxiliary or redundant benchmark
+ar6_6,FourYearNPositive,200,200,auxiliary or redundant benchmark
+ar6_6,FourYearNZero,200,200,auxiliary or redundant benchmark
+ar6_6,FourYearZeroPercent,200,200,fidelity criterion
+ar6_6,FourYearMedianTotal,200,200,fidelity criterion
+ar6_6,FourYearSDTotal,200,200,fidelity criterion
+ar6_6,FourYearVarianceTotal,200,200,auxiliary or redundant benchmark
+ar6_6,CareerQQRtwo,200,200,auxiliary or redundant benchmark
+ar6_6,CareerMeanTotal,200,200,auxiliary or redundant benchmark
+ar6_6,CareerGini,200,200,auxiliary or redundant benchmark
+ar6_6,CareerFitKSD,200,200,auxiliary or redundant benchmark
+ar6_6,CareerNTotal,200,200,auxiliary or redundant benchmark
+ar6_6,CareerNPositive,200,200,auxiliary or redundant benchmark
+ar6_6,CareerNZero,200,200,auxiliary or redundant benchmark
+ar6_6,CareerZeroPercent,200,200,auxiliary or redundant benchmark
+ar6_6,CareerMedianTotal,200,200,auxiliary or redundant benchmark
+ar6_6,CareerSDTotal,200,200,auxiliary or redundant benchmark
+ar6_6,CareerVarianceTotal,200,200,auxiliary or redundant benchmark
+ar6_6,RankInitialFinal,200,200,auxiliary or redundant benchmark
+ar6_6,RankLagThreeFinal,200,200,auxiliary or redundant benchmark
+ar6_6,RankLagFiveFinal,200,200,auxiliary or redundant benchmark
+ar6_6,RankInitialRMSE,200,200,fidelity criterion
+ar6_6,RankLagThreeRMSE,200,200,fidelity criterion
+ar6_6,RankLagFiveRMSE,200,200,fidelity criterion
+ar6_6,FinalYearZeroPercent,200,200,auxiliary or redundant benchmark
+ar6_6,RankInitialFourYearSlope,200,200,auxiliary or redundant benchmark
+ar6_6,RankLagFiveFourYearSlope,200,200,auxiliary or redundant benchmark
+ar6_6,AnnualWassersteinMean,200,200,auxiliary or redundant benchmark
+ar6_6,AnnualWassersteinSlope,200,200,auxiliary or redundant benchmark
+ar6_6,AnnualWassersteinStageTwoMean,200,200,auxiliary or redundant benchmark
+ar6_6,AnnualWassersteinStageThreeMean,200,200,auxiliary or redundant benchmark
+ar6_6,AnnualWassersteinStageFourMean,200,200,auxiliary or redundant benchmark
+ar6_6,AnnualMeanNRMSEPercent,200,200,fidelity criterion
+ar6_6,AnnualMedianNRMSEPercent,200,200,fidelity criterion
+ar6_6,AnnualVarianceNRMSEPercent,200,200,fidelity criterion
+ar6_6,DropoutRMSEPoints,200,200,fidelity criterion
+ar6_6,RestartHazardRMSEPoints,200,200,fidelity criterion
+ar6_6,LongestInactiveSpellKSD,200,200,fidelity criterion
+ar6_6,QQResidualRMSGap,200,200,candidate diagnostic
+hd_hurdle_s,FourYearQQRtwo,200,200,candidate diagnostic
+hd_hurdle_s,FourYearMeanTotal,200,200,fidelity criterion
+hd_hurdle_s,FourYearGini,200,200,fidelity criterion
+hd_hurdle_s,FourYearFitKSD,200,200,candidate diagnostic
+hd_hurdle_s,FourYearNTotal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,FourYearNPositive,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,FourYearNZero,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,FourYearZeroPercent,200,200,fidelity criterion
+hd_hurdle_s,FourYearMedianTotal,200,200,fidelity criterion
+hd_hurdle_s,FourYearSDTotal,200,200,fidelity criterion
+hd_hurdle_s,FourYearVarianceTotal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerQQRtwo,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerMeanTotal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerGini,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerFitKSD,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerNTotal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerNPositive,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerNZero,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerZeroPercent,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerMedianTotal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerSDTotal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,CareerVarianceTotal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,RankInitialFinal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,RankLagThreeFinal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,RankLagFiveFinal,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,RankInitialRMSE,200,200,fidelity criterion
+hd_hurdle_s,RankLagThreeRMSE,200,200,fidelity criterion
+hd_hurdle_s,RankLagFiveRMSE,200,200,fidelity criterion
+hd_hurdle_s,FinalYearZeroPercent,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,RankInitialFourYearSlope,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,RankLagFiveFourYearSlope,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,AnnualWassersteinMean,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,AnnualWassersteinSlope,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,AnnualWassersteinStageOneMean,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,AnnualWassersteinStageTwoMean,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,AnnualWassersteinStageThreeMean,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,AnnualWassersteinStageFourMean,200,200,auxiliary or redundant benchmark
+hd_hurdle_s,AnnualMeanNRMSEPercent,200,200,fidelity criterion
+hd_hurdle_s,AnnualMedianNRMSEPercent,200,200,fidelity criterion
+hd_hurdle_s,AnnualVarianceNRMSEPercent,200,200,fidelity criterion
+hd_hurdle_s,DropoutRMSEPoints,200,200,fidelity criterion
+hd_hurdle_s,RestartHazardRMSEPoints,200,200,fidelity criterion
+hd_hurdle_s,LongestInactiveSpellKSD,200,200,fidelity criterion
+hd_hurdle_s,QQResidualRMSGap,200,200,candidate diagnostic
+hd_0h_s,FourYearQQRtwo,200,200,candidate diagnostic
+hd_0h_s,FourYearMeanTotal,200,200,fidelity criterion
+hd_0h_s,FourYearGini,200,200,fidelity criterion
+hd_0h_s,FourYearFitKSD,200,200,candidate diagnostic
+hd_0h_s,FourYearNTotal,200,200,auxiliary or redundant benchmark
+hd_0h_s,FourYearNPositive,200,200,auxiliary or redundant benchmark
+hd_0h_s,FourYearNZero,200,200,auxiliary or redundant benchmark
+hd_0h_s,FourYearZeroPercent,200,200,fidelity criterion
+hd_0h_s,FourYearMedianTotal,200,200,fidelity criterion
+hd_0h_s,FourYearSDTotal,200,200,fidelity criterion
+hd_0h_s,FourYearVarianceTotal,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerQQRtwo,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerMeanTotal,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerGini,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerFitKSD,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerNTotal,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerNPositive,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerNZero,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerZeroPercent,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerMedianTotal,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerSDTotal,200,200,auxiliary or redundant benchmark
+hd_0h_s,CareerVarianceTotal,200,200,auxiliary or redundant benchmark
+hd_0h_s,RankInitialFinal,200,200,auxiliary or redundant benchmark
+hd_0h_s,RankLagThreeFinal,200,200,auxiliary or redundant benchmark
+hd_0h_s,RankLagFiveFinal,200,200,auxiliary or redundant benchmark
+hd_0h_s,RankInitialRMSE,200,200,fidelity criterion
+hd_0h_s,RankLagThreeRMSE,200,200,fidelity criterion
+hd_0h_s,RankLagFiveRMSE,200,200,fidelity criterion
+hd_0h_s,FinalYearZeroPercent,200,200,auxiliary or redundant benchmark
+hd_0h_s,RankInitialFourYearSlope,200,200,auxiliary or redundant benchmark
+hd_0h_s,RankLagFiveFourYearSlope,200,200,auxiliary or redundant benchmark
+hd_0h_s,AnnualWassersteinMean,200,200,auxiliary or redundant benchmark
+hd_0h_s,AnnualWassersteinSlope,200,200,auxiliary or redundant benchmark
+hd_0h_s,AnnualWassersteinStageOneMean,200,200,auxiliary or redundant benchmark
+hd_0h_s,AnnualWassersteinStageTwoMean,200,200,auxiliary or redundant benchmark
+hd_0h_s,AnnualWassersteinStageThreeMean,200,200,auxiliary or redundant benchmark
+hd_0h_s,AnnualWassersteinStageFourMean,200,200,auxiliary or redundant benchmark
+hd_0h_s,AnnualMeanNRMSEPercent,200,200,fidelity criterion
+hd_0h_s,AnnualMedianNRMSEPercent,200,200,fidelity criterion
+hd_0h_s,AnnualVarianceNRMSEPercent,200,200,fidelity criterion
+hd_0h_s,DropoutRMSEPoints,200,200,fidelity criterion
+hd_0h_s,RestartHazardRMSEPoints,200,200,fidelity criterion
+hd_0h_s,LongestInactiveSpellKSD,200,200,fidelity criterion
+hd_0h_s,QQResidualRMSGap,200,200,candidate diagnostic
+lognormal_grw,IncrementLogSDNRMSEPercent,200,200,fidelity criterion
+lognormal_grw,FourYearEmpiricalKSD,200,200,candidate diagnostic
+lognormal_grw,FourYearWasserstein,200,200,candidate diagnostic
+lognormal_grw,AnnualWassersteinCommon,200,200,candidate diagnostic
+ar1_s,IncrementLogSDNRMSEPercent,200,200,fidelity criterion
+ar1_s,FourYearEmpiricalKSD,200,200,candidate diagnostic
+ar1_s,FourYearWasserstein,200,200,candidate diagnostic
+ar1_s,AnnualWassersteinCommon,200,200,candidate diagnostic
+hurdle_ar1_s_p,IncrementLogSDNRMSEPercent,200,200,fidelity criterion
+hurdle_ar1_s_p,FourYearEmpiricalKSD,200,200,candidate diagnostic
+hurdle_ar1_s_p,FourYearWasserstein,200,200,candidate diagnostic
+hurdle_ar1_s_p,AnnualWassersteinCommon,200,200,candidate diagnostic
+hd_0h_s,IncrementLogSDNRMSEPercent,200,200,fidelity criterion
+hd_0h_s,FourYearEmpiricalKSD,200,200,candidate diagnostic
+hd_0h_s,FourYearWasserstein,200,200,candidate diagnostic
+hd_0h_s,AnnualWassersteinCommon,200,200,candidate diagnostic
+hd_hurdle_s,IncrementLogSDNRMSEPercent,200,200,fidelity criterion
+hd_hurdle_s,FourYearEmpiricalKSD,200,200,candidate diagnostic
+hd_hurdle_s,FourYearWasserstein,200,200,candidate diagnostic
+hd_hurdle_s,AnnualWassersteinCommon,200,200,candidate diagnostic
+arw4,IncrementLogSDNRMSEPercent,200,200,fidelity criterion
+arw4,FourYearEmpiricalKSD,200,200,candidate diagnostic
+arw4,FourYearWasserstein,200,200,candidate diagnostic
+arw4,AnnualWassersteinCommon,200,200,candidate diagnostic
+ar6_6,IncrementLogSDNRMSEPercent,200,200,fidelity criterion
+ar6_6,FourYearEmpiricalKSD,200,200,candidate diagnostic
+ar6_6,FourYearWasserstein,200,200,candidate diagnostic
+ar6_6,AnnualWassersteinCommon,200,200,candidate diagnostic
