@@ -1,0 +1,210 @@
+% !TeX program = xelatex
+% Dynamics Days 2027 | Gemini, https://github.com/anishathalye/gemini
+% Build with latexmk -xelatex poster.tex
+
+\documentclass[final]{beamer}
+\usepackage[size=custom,width=118.9,height=84.1,scale=1.0]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{gemini}
+\usepackage{graphicx,booktabs,tikz,anyfontsize}
+
+% --- Edit the palette here. The Gemini style files can stay unchanged.
+\definecolor{Ink}{HTML}{0A0E12}
+\definecolor{Paper}{HTML}{FAF7EF}
+\definecolor{Body}{HTML}{D5DEE2}
+\definecolor{Mint}{HTML}{67E5CF}
+\definecolor{Apricot}{HTML}{FFB276}
+\definecolor{Rule}{HTML}{43535C}
+
+\setbeamercolor{background canvas}{bg=Ink}
+\setbeamercolor{normal text}{fg=Body,bg=Ink}
+\setbeamercolor{structure}{fg=Mint}
+\setbeamercolor{alerted text}{fg=Apricot}
+\setbeamercolor{math text}{fg=Paper}
+\setbeamercolor{heading}{fg=Mint}
+\setbeamercolor{block title}{fg=Paper,bg=Ink}
+\setbeamercolor{block body}{fg=Body,bg=Ink}
+\setbeamercolor{block separator}{bg=Rule}
+\setbeamercolor{caption}{fg=Body}
+\setbeamercolor{caption name}{fg=Mint}
+\setbeamercolor{item}{fg=Apricot}
+\setbeamercolor{bibliography entry author}{fg=Paper}
+\setbeamercolor{bibliography entry title}{fg=Body}
+\setbeamercolor{bibliography entry location}{fg=Body}
+\setbeamercolor{bibliography entry note}{fg=Body}
+
+% --- Header and footer are part of the frame for easier layout changes.
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamersize{text margin left=4cm,text margin right=4cm}
+\title{The dynamics of scientific productivity}
+% Manuscript order. The presenter is in bold.
+\newcommand{\affmark}[1]{\textsuperscript{\textcolor{Apricot}{#1}}}
+\author[Magid et al.]{Samantha L. Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, Sam Zhang}
+\newcommand{\posterbyline}{%
+  \textbf{Samantha L. Magid}\affmark{1,*}\hfill
+  Aanjaneya Kumar\affmark{3}\hfill
+  Daniel B. Larremore\affmark{3,4}\hfill
+  Aaron Clauset\affmark{3,4}\hfill
+  Sam Zhang\affmark{1,2,3,4,*}}
+
+% The two slots accept PDF or PNG artwork. Keep the files beside poster.tex.
+\newcommand{\logoslot}[2]{%
+  \begin{minipage}[c][5.3cm][c]{0.455\linewidth}
+    \centering
+    \IfFileExists{#1.pdf}{\includegraphics[width=\linewidth,height=5.3cm,keepaspectratio]{#1.pdf}}{%
+      \IfFileExists{#1.png}{\includegraphics[width=\linewidth,height=5.3cm,keepaspectratio]{#1.png}}{%
+        {\Lato\bfseries\fontsize{46}{52}\selectfont\color{Body}#2\par}}}
+  \end{minipage}}
+\newcommand{\meeting}{Dynamics Days 2027}
+\newcommand{\posterfont}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\hairline}{\par\nointerlineskip{\color{Rule}\hrule height 1.8pt}\par}
+\newcommand{\sectiontitle}[3]{%
+  {\Lato\bfseries\posterfont{29}{35}\color{#1}#2\par}
+  \vspace{0.65cm}
+  {\Raleway\bfseries\posterfont{52}{61}\color{Paper}#3\par}
+  \vspace{1.35cm}}
+\newcommand{\topic}[2]{%
+  {\Lato\bfseries\posterfont{41}{48}\color{#1}#2\par}
+  \vspace{0.35cm}}
+\newcommand{\bodyfont}{\Lato\mdseries\posterfont{38}{49}\color{Body}\raggedright}
+
+% Decorative paths in the title area. No plotted data.
+\newcommand{\pathmotif}{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \path[use as bounding box] (0,0) rectangle (46,19);
+    \foreach \i in {0,...,13}{
+      \pgfmathsetmacro{\u}{\i/13}
+      \pgfmathsetmacro{\shadepct}{36+64*\u}
+      \draw[Apricot!\shadepct!Ink,line width=2.7pt,line cap=round]
+        (0, {11.4+6.9*\u}) .. controls (12,{11.4+6.9*\u}) and
+        (14,{-3+10*\u}) .. (25,{5.4+5.8*\u})
+        .. controls (32,{10.8+3.6*\u}) and (36,{15.8-4*\u}) .. (45,9.5);
+      \draw[Mint!\shadepct!Ink,line width=2.7pt,line cap=round]
+        (0,{7.6-6.9*\u}) .. controls (11,{7.6-6.9*\u}) and
+        (13,{22-9*\u}) .. (24,{14.3-6.2*\u})
+        .. controls (31,{9.4-5.8*\u}) and (37,{2.5+5.3*\u}) .. (45,9.5);
+    }
+    \fill[Paper] (45,9.5) circle[radius=0.42cm];
+  \end{tikzpicture}}
+
+\begin{document}
+\begin{frame}[t]
+\vspace*{2cm}
+\noindent
+\begin{minipage}[c]{0.60\linewidth}
+  \raggedright
+  {\Lato\bfseries\posterfont{32}{38}\color{Apricot}\MakeUppercase{\meeting}\par}
+  \vspace{1.1cm}
+  {\Raleway\bfseries\posterfont{145}{153}\color{Paper}The dynamics of\\
+    \textcolor{Mint}{scientific productivity}\par}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.36\linewidth}
+  \resizebox{\linewidth}{!}{\pathmotif}
+\end{minipage}
+
+\vspace{1.2cm}
+\noindent
+\begin{minipage}[c]{0.736\linewidth}
+  {\Lato\posterfont{44}{53}\color{Paper}\posterbyline\par}
+  \vspace{0.85cm}
+  {\Lato\posterfont{33}{43}\color{Body}%
+    \begin{minipage}[t]{0.50\linewidth}
+      \raggedright
+      \affmark{1}\,Vermont Complex Systems Institute, University of Vermont\\
+      \affmark{2}\,Department of Mathematics and Statistics, University of Vermont
+    \end{minipage}%
+    \begin{minipage}[t]{0.50\linewidth}
+      \raggedright
+      \affmark{3}\,Santa Fe Institute\hspace{4cm}\affmark{*}\,Equal contribution\\
+      \affmark{4}\,Department of Computer Science, University of Colorado Boulder
+    \end{minipage}\par}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.24\linewidth}
+  \logoslot{uvm-logo}{UVM}\hfill
+  \raisebox{-1.55cm}{\color{Rule}\rule{1.8pt}{3.5cm}}\hfill
+  \logoslot{vcsi-logo}{VCSI}
+\end{minipage}
+
+\vspace{1.6cm}
+\hairline
+\vspace{2.4cm}
+
+% --- Left and right columns take 29% each, annual dynamics take 35%.
+\noindent
+\begin{minipage}[t]{0.29\linewidth}
+  \bodyfont
+  \sectiontitle{Apricot}{01\quad ORIGINS}{Shockley's hypothesis}
+  In 1957, William Shockley found that publication counts over fixed periods were
+  approximately lognormal. He modeled productivity as the product of several stable traits of
+  “scientific ability.”
+
+  \vspace{3.5cm}
+  \topic{Apricot}{From years to totals}
+  If researcher \(i\) publishes \(Y_i(t)\) papers in year \(t\), their total over \(T\) years is
+  \par\vspace{1.3cm}
+  {\centering\color{Paper}\resizebox{0.49\linewidth}{!}{%
+    \(\displaystyle S_i(T)=\sum_{t=1}^{T}Y_i(t)\)}\par}
+  \vspace{1.8cm}
+  Which features of a publication history can we recover from its total?
+  % Optional figure: different orderings of one publication history.
+  % Reference: Shockley (1957). Add the final citation with the project bibliography.
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.35\linewidth}
+  \bodyfont
+  \sectiontitle{Mint}{02\quad DYNAMICS}{Annual publication histories}
+  We use the publication histories of 92,527 faculty to examine four aspects of annual output.
+
+  \vspace{2.55cm}
+  \topic{Mint}{Burstiness}
+  Do publications cluster in time within a career?
+  % Figure: observed and shuffled publication histories.
+
+  \vspace{2.55cm}
+  \topic{Mint}{Rank persistence}
+  How long do researchers retain their relative positions in the productivity distribution?
+  % Figure: rank correlations by career age and lag.
+
+  \vspace{2.55cm}
+  \topic{Mint}{Reentry}
+  How does the probability of publishing again vary with the length of a publishing gap?
+  % Figure: reentry probability by gap duration.
+
+  \vspace{2.55cm}
+  \topic{Mint}{Memory}
+  If we know this year’s output, do earlier years improve our prediction for next year?
+  % Figure: Chapman--Kolmogorov test of a first-order Markov description.
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.29\linewidth}
+  \bodyfont
+  \sectiontitle{Apricot}{03\quad MODELING}{A hurdle model}
+  Our decaying-memory hurdle model separates activity from positive output.
+
+  \vspace{2.55cm}
+  \topic{Apricot}{Activity}
+  Will the researcher publish this year?
+
+  \vspace{2.55cm}
+  \topic{Apricot}{Positive output}
+  If so, how many papers will they publish?
+
+  \vspace{2.55cm}
+  \topic{Apricot}{Decaying memory}
+  The model gives recent years more weight than earlier years.
+  % Add the memory update and the two conditional model equations here.
+
+  \vspace{2.55cm}
+  \topic{Apricot}{Model comparison}
+  Which models reproduce both the distribution of totals and the dynamics of annual output?
+  % Figure: compare the same models across cumulative and temporal diagnostics.
+\end{minipage}
+
+\vskip 0pt plus 1filll
+\hairline
+\vspace{1.6cm}
+{\Raleway\bfseries\posterfont{71}{82}\color{Paper}%
+  Can a \textcolor{Mint}{common stochastic process} generate the disparities Shockley observed?\par}
+\vspace*{2.5cm}
+\end{frame}
+\end{document}
+
