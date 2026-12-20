@@ -1,0 +1,9 @@
+{
+  "seed": 63,
+  "draws": 999,
+  "paths": 10000,
+  "ensembles": 20,
+  "min_risk": 30,
+  "cv_grid": 51,
+  "folds": 5
+}

@@ -63,7 +63,7 @@
   {\Lato\bfseries\posterfont{29}{35}\color{#1}#2\par}
   \vspace{0.65cm}
   {\Raleway\bfseries\posterfont{52}{61}\color{Paper}#3\par}
-  \vspace{1.35cm}}
+  \vspace{0.8cm}}
 \newcommand{\topic}[2]{%
   {\Lato\bfseries\posterfont{41}{48}\color{#1}#2\par}
   \vspace{0.35cm}}
@@ -88,22 +88,66 @@
     \fill[Paper] (45,9.5) circle[radius=0.42cm];
   \end{tikzpicture}}
 
+% Only show estimates after the last notebook finishes.
+\newif\ifresults
+\IfFileExists{d_plot/output/ready.tex}{\resultstrue\input{d_plot/output/ready.tex}}{\resultsfalse}
+\newcommand{\plotfile}[1]{\par\noindent\includegraphics[width=\linewidth]{d_plot/output/#1.pdf}\par}
+\newcommand{\detail}[1]{{\Lato\ifresults\posterfont{30}{36}\else\posterfont{34}{42}\fi\color{Body}#1\par}}
+\newcommand{\subhead}[2]{\par\ifresults\vspace{0.65cm}\else\vspace{1.35cm}\fi\topic{#1}{#2}}
+\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifresults\posterfont{36}{43}\else\posterfont{40}{47}\fi\color{Paper}\(\displaystyle #1\)\par}\vspace{0.5cm}}
+
+% Three permutations of seven illustrative annual counts.
+\newcommand{\orders}{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \foreach \row/\name/\tone/\counts in {
+       0/Dispersed/Mint/{4,0,3,0,4,0,1},
+       1/Clustered/Apricot/{0,0,4,4,3,1,0},
+       2/Declining/Paper/{4,4,3,1,0,0,0}}{
+      \begin{scope}[yshift=-\row*1.9cm]
+        \node[anchor=west,text=Body,font=\Lato\posterfont{34}{39}] at (0,.74) {\name};
+        \draw[Rule,line width=2pt] (7.5,0)--(26.8,0);
+        \foreach \v [count=\j from 0] in \counts{
+          \fill[\tone] (8+\j*2.7,0) rectangle ++(1.95,{.36*\v});
+          \ifnum\v=0 \fill[\tone] (8.975+\j*2.7,0) circle (.10);\fi
+        }
+        \node[anchor=west,text=\tone,font=\Lato\bfseries\posterfont{38}{43}] at (27.5,.74) {12};
+      \end{scope}
+    }
+  \end{tikzpicture}}
+
+% Current output enters separately from the strictly earlier history.
+\newcommand{\memorydiagram}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+    every node/.style={text=Paper,font=\Lato\posterfont{32}{39},inner sep=0pt}]
+    \foreach \j/\a/\h in {0/25/.6,1/45/1.05,2/70/1.8,3/100/3.1}{
+      \fill[Mint!\a!Ink] (\j*2.05,2.3) rectangle ++(1.55,\h);
+    }
+    \node at (3.85,1.25) {History \(H_t\)};
+    \draw[Mint,line width=3pt,->] (8.4,3.7)--(12.5,3.7);
+    \node at (14,3.7) {\(\boldsymbol{+}\)};
+    \node at (14,6.55) {Current \(Y_t\)};
+    \draw[Apricot,line width=3pt,->] (14,5.65)--(14,4.6);
+    \draw[Paper,line width=3pt,->] (15.4,3.7)--(17,3.7)|-(19,5.3);
+    \draw[Paper,line width=3pt,->] (17,3.7)|-(19,2.1);
+    \node[anchor=west] at (19.6,5.3) {Publish?};
+    \node[anchor=west] at (19.6,2.1) {How much if active?};
+  \end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[t]
 \vspace*{2cm}
 \noindent
-\begin{minipage}[c]{0.60\linewidth}
+\begin{minipage}[c]{0.73\linewidth}
   \raggedright
   {\Lato\bfseries\posterfont{32}{38}\color{Apricot}\MakeUppercase{\meeting}\par}
   \vspace{1.1cm}
-  {\Raleway\bfseries\posterfont{145}{153}\color{Paper}The dynamics of\\
-    \textcolor{Mint}{scientific productivity}\par}
+  {\Raleway\bfseries\posterfont{108}{118}\color{Paper}The dynamics of\hspace{0.22em}\textcolor{Mint}{scientific productivity}\par}
 \end{minipage}\hfill%
-\begin{minipage}[c]{0.36\linewidth}
+\begin{minipage}[c]{0.245\linewidth}
   \resizebox{\linewidth}{!}{\pathmotif}
 \end{minipage}
 
-\vspace{1.2cm}
+\vspace{0.85cm}
 \noindent
 \begin{minipage}[c]{0.736\linewidth}
   {\Lato\posterfont{44}{53}\color{Paper}\posterbyline\par}
@@ -126,85 +170,109 @@
   \logoslot{vcsi-logo}{VCSI}
 \end{minipage}
 
-\vspace{1.6cm}
+\vspace{1.2cm}
 \hairline
-\vspace{2.4cm}
+\vspace{1.45cm}
 
-% --- Left and right columns take 29% each, annual dynamics take 35%.
+% --- Body
 \noindent
 \begin{minipage}[t]{0.29\linewidth}
   \bodyfont
   \sectiontitle{Apricot}{01\quad ORIGINS}{Shockley's hypothesis}
-  In 1957, William Shockley found that publication counts over fixed periods were
-  approximately lognormal. He modeled productivity as the product of several stable traits of
-  “scientific ability.”
-
-  \vspace{3.5cm}
-  \topic{Apricot}{From years to totals}
-  If researcher \(i\) publishes \(Y_i(t)\) papers in year \(t\), their total over \(T\) years is
-  \par\vspace{1.3cm}
-  {\centering\color{Paper}\resizebox{0.49\linewidth}{!}{%
-    \(\displaystyle S_i(T)=\sum_{t=1}^{T}Y_i(t)\)}\par}
-  \vspace{1.8cm}
-  Which features of a publication history can we recover from its total?
-  % Optional figure: different orderings of one publication history.
-  % Reference: Shockley (1957). Add the final citation with the project bibliography.
+  \detail{William Shockley (1957) attributed roughly lognormal publication totals to a product of stable traits of “scientific ability.”}
+  \subhead{Apricot}{Three paths to twelve papers}
+  \resizebox{.99\linewidth}{!}{\orders}\par
+  \detail{Each row rearranges seven annual publication counts \(Y_i(t)\). The total erases their order.}
+  \subhead{Apricot}{What can a total tell us?}
+  \ifresults
+    \plotfile{totals}
+    \detail{Standardized log totals for positive 12-year counts. A straight line suggests lognormality.}
+  \else
+    \mathrow{S_i(T)=\sum_{t=0}^{T-1}Y_i(t)}
+    \detail{We compare the shapes of positive 12-year totals under four models using normal Q--Q plots of standardized log totals.}
+  \fi
+  \subhead{Apricot}{Hold the total fixed}
+  \detail{We add a timing rule. If yearly counts are independent Poisson draws with means \(a_t F_i\), fixing the total cancels the persistent factor \(F_i\).}
+  \ifresults
+    \plotfile{timing}
+    \detail{We reallocate held-out totals with age weights \(a_t\) and test products of adjacent standardized residuals (\(p=\TimingP\)).}
+  \else
+    \mathrow{\mathbf Y_i\mid S_i \sim
+      \mathrm{Multinomial}\!\left(S_i,\frac{\mathbf a}{\sum_t a_t}\right)}
+    \detail{If we redistribute each researcher's papers across years with these probabilities,
+    do adjacent years still resemble each other as closely?}
+  \fi
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.35\linewidth}
   \bodyfont
-  \sectiontitle{Mint}{02\quad DYNAMICS}{Annual publication histories}
-  We use the publication histories of 92,527 faculty to examine four aspects of annual output.
-
-  \vspace{2.55cm}
-  \topic{Mint}{Burstiness}
-  Do publications cluster in time within a career?
-  % Figure: observed and shuffled publication histories.
-
-  \vspace{2.55cm}
-  \topic{Mint}{Rank persistence}
-  How long do researchers retain their relative positions in the productivity distribution?
-  % Figure: rank correlations by career age and lag.
-
-  \vspace{2.55cm}
-  \topic{Mint}{Reentry}
-  How does the probability of publishing again vary with the length of a publishing gap?
-  % Figure: reentry probability by gap duration.
-
-  \vspace{2.55cm}
-  \topic{Mint}{Memory}
-  If we know this year’s output, do earlier years improve our prediction for next year?
-  % Figure: Chapman--Kolmogorov test of a first-order Markov description.
+  \sectiontitle{Mint}{02\quad DYNAMICS}{What survives from year to year?}
+  \detail{We follow \ifresults\FacultyN\else 92,527\fi{} faculty in AARC.
+  We measure clustering over seven years and use
+  \ifresults\CompleteN{} complete\else complete\fi{} 12-year histories for the other comparisons.}
+  \ifresults
+    \vspace{.6cm}
+    \plotfile{dynamics}
+    \detail{\textcolor{Mint}{A}\quad Among \BurstN{} publishing faculty, the busiest three consecutive years account for \PeakShare{} on average versus \ShuffleShare{} after shuffling each career (\(p=\BurstP\)).}
+    \vspace{.55cm}
+    \detail{\textcolor{Mint}{B}\quad At age 11, rank correlates \StartRank{} with starting rank and
+      \RecentRank{} with rank three years earlier.}
+    \vspace{.55cm}
+    \detail{\textcolor{Mint}{C}\quad After publication gaps of one and three years, the chances of resuming next year are \GapOne{} and \GapThree{}, respectively.}
+    \vspace{.55cm}
+    \detail{\textcolor{Mint}{D}\quad Chapman--Kolmogorov residuals in percentage points. We compare observed and composed two-year transitions by shuffling continuations at equal age and count (\(p=\CkP\)).}
+  \else
+    \subhead{Mint}{A\quad Burstiness}
+    \detail{What share of a researcher's first seven years of output falls in the busiest
+    three consecutive years? We compare that share to the same statistic after
+    shuffling the years within each career.}
+    \subhead{Mint}{B\quad Rank persistence}
+    \detail{We track Spearman correlations between annual output ranks at career age \(t\)
+    and ranks at entry, three years earlier and five years earlier.}
+    \mathrow{\rho_S(t,0),\quad\rho_S(t,t-3),\quad\rho_S(t,t-5)}
+    \subhead{Mint}{C\quad Reentry}
+    \detail{After a researcher has published, how does the chance of publishing again change
+    with the length \(d\) of the current gap?}
+    \mathrow{r_d=\Pr(Y_{t+1}>0\mid D_t=d)}
+    \subhead{Mint}{D\quad Is annual output Markovian?}
+    \detail{If the present count captures all predictive information from the past, the
+    one-year transition matrices must compose to give the two-year matrix.}
+    \mathrow{R_t=P_{t,t+2}-P_{t,t+1}P_{t+1,t+2}}
+    \detail{We reassign continuations among careers with the same count at the same age.
+    How large are the observed residuals relative to those from the reassigned paths?}
+  \fi
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.29\linewidth}
   \bodyfont
-  \sectiontitle{Apricot}{03\quad MODELING}{A hurdle model}
-  Our decaying-memory hurdle model separates activity from positive output.
-
-  \vspace{2.55cm}
-  \topic{Apricot}{Activity}
-  Will the researcher publish this year?
-
-  \vspace{2.55cm}
-  \topic{Apricot}{Positive output}
-  If so, how many papers will they publish?
-
-  \vspace{2.55cm}
-  \topic{Apricot}{Decaying memory}
-  The model gives recent years more weight than earlier years.
-  % Add the memory update and the two conditional model equations here.
-
-  \vspace{2.55cm}
-  \topic{Apricot}{Model comparison}
-  Which models reproduce both the distribution of totals and the dynamics of annual output?
-  % Figure: compare the same models across cumulative and temporal diagnostics.
+  \sectiontitle{Apricot}{03\quad MODELING}{A hurdle model with memory}
+  \detail{Write \(X_t=\log(1+Y_t)\) and \(w_t=\mathbf 1\{Y_t>0\}\). The weight of each earlier year decays geometrically.}
+  \mathrow{H_t=\frac{\sum_{j=0}^{t-1}\rho^{t-1-j}X_j}
+                           {\sum_{j=0}^{t-1}\rho^{t-1-j}},\quad H_0=0}
+  \resizebox{.98\linewidth}{!}{\memorydiagram}\par
+  \vspace{.45cm}
+  \detail{At career stage \(k\), both steps use \(z_t=(1,X_t,w_t,H_t)^\top\).}
+  \mathrow{\begin{aligned}
+    \mathrm{logit}\,\Pr(w_{t+1}=1\mid z_t)&=\boldsymbol\beta_k^\top z_t,\\
+    \log Y_{t+1}\mid w_{t+1}=1,z_t&\sim\mathcal N(\boldsymbol\theta_k^\top z_t,\sigma_k^2).
+  \end{aligned}}
+  \detail{We select the decay by fivefold cross-validation across researchers\ifresults{} (\(\hat\rho=\FittedDecay\))\fi.}
+  \subhead{Apricot}{Which dynamics fit?}
+  \detail{We simulate fixed rates, a geometric random walk (GRW) and hurdle models with one year (H-AR(1)) or a longer history (HD-H).}
+  \ifresults
+    \vspace{.65cm}\plotfile{comparison}
+    \detail{HD-H root mean square gaps are \RankGap{} for rank correlation and \ReturnGap{} percentage points for reentry. These comparisons use simulations from full-cohort fits.}
+  \else
+    \vspace{1cm}
+    \detail{We simulate complete careers, then compare correlations with starting rank
+      and reentry probabilities against the observed curves. The temporal models
+      share the same sample of starting outputs.}
+  \fi
 \end{minipage}
 
 \vskip 0pt plus 1filll
 \hairline
-\vspace{1.6cm}
-{\Raleway\bfseries\posterfont{71}{82}\color{Paper}%
+\vspace{1.2cm}
+{\Raleway\bfseries\posterfont{59}{70}\color{Paper}%
   Can a \textcolor{Mint}{common stochastic process} generate the disparities Shockley observed?\par}
-\vspace*{2.5cm}
+\vspace*{1.7cm}
 \end{frame}
 \end{document}
-

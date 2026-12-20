@@ -1,99 +1,50 @@
-# Gemini [![Build Status](https://github.com/anishathalye/gemini/actions/workflows/ci.yml/badge.svg)](https://github.com/anishathalye/gemini/actions/workflows/ci.yml)
+# The dynamics of scientific productivity
 
-Gemini is a modern LaTeX [beamerposter] theme.
+Dynamics Days 2027 · A0 landscape · [methods preview](poster.pdf)
 
-<p align="center">
-<a href="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-gemini.pdf">
-<img src="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-gemini-small.png">
-</a>
-</p>
+The TeX source has two layouts. A fresh checkout shows the questions, definitions and two TikZ illustrations. The full build replaces the methods prompts with four vector figures and data-derived captions. The decorative header, three seven-year sequences and memory weights are illustrations. No example outcomes enter the data pipeline.
 
-If you're looking for a beamer presentation theme, take a look at [Auriga].
+## Build from this directory
 
-## Dependencies
+Use XeLaTeX, latexmk, Raleway and Lato with the included [Gemini theme](https://github.com/anishathalye/gemini). Optional `uvm-logo` and `vcsi-logo` files can be PDF or PNG. In a fresh checkout, `make` builds the methods preview.
 
-- A TeX installation that includes [LuaTeX]
-    - You also need `latexmk` if you want to use the provided `Makefile`
-- LaTeX package dependencies including beamerposter (these usually come with your TeX installation, but if not, you can get them from [CTAN])
-- [Raleway] and [Lato], which are both available under Open Font License
+For the full version, use a Python environment with NumPy, pandas, SciPy, scikit-learn, threadpoolctl, IPython, seaborn and Matplotlib. Use the **global AARC wide panel** exported by the trajectory notebook, with one row per `dblp_id` and nonnegative integer publication counts in columns `0` through `11`. Keep trailing missing follow-up blank. The 13-field roster and DBLP panels have different definitions.
 
-## Usage
+```bash
+cd dd_poster
+make full
+```
 
-1. Copy the files in this repository (or clone the repository)
+The importer checks `AARC_PANEL`, then `a_import/input/secret_scientist_trajectories.csv`, then `~/Desktop/NSF_GRFP/NSF_EDA/data/trajectories/secret_scientist_trajectories.csv`. To use a different path, run `AARC_PANEL=/absolute/path/to/secret_scientist_trajectories.csv make full`. Set `PYTHON` to select another interpreter.
 
-1. In `poster.tex`, set up your paper size, column layout, and scale the content as necessary
+- `make full` runs the pipeline and builds the ignored `poster-results.pdf`.
+- `make figures` or Run All in `run.ipynb` from this directory runs the same four notebooks in order. Input symlinks resolve relative to the checkout. Each stage receives its own namespace.
+- The last notebook writes `d_plot/output/ready.tex` after all plots. Recompile `poster.tex` in the editor to use those results. The runner clears that marker on startup. Removing only that marker restores the methods layout.
+- Keep inputs, intermediate cohorts and outputs local. The original template tracks `poster.pdf` and some TeX build products. Review staged files before publishing a local build.
 
-1. Make a copy of `beamercolorthemegemini.sty`, update the `\usecolortheme` line in `poster.tex`, and theme the poster to your liking (optional, but highly recommended)
+## Analyses
 
-1. Run `make` to build your poster
+The seed is 63. The run settings live in `config.json`. Check the sample counts in `a_import/output/cohorts.csv` and the model diagnostics before interpreting a new build.
 
-## FAQ
+| Stage | What it produces |
+| --- | --- |
+| `a_import` | A seven-year cohort with a positive total and a separate complete 12-year cohort including zero totals. No identifier is exported. |
+| `b_dynamics` | Burst concentration, fixed-total timing test, rank correlations, Chapman–Kolmogorov residuals and simulation references. |
+| `c_models` | Four new AARC fits and simulated 12-year histories summarized by Q–Q coordinates, rank, reentry, zero mass and moments. |
+| `d_plot` | `totals.pdf`, `timing.pdf`, `dynamics.pdf`, `comparison.pdf`, RMS gaps and the caption macros. |
 
-See the [FAQ] in the Wiki for answers to frequently asked questions such as how to add an institution logo to the poster.
+### Timing and dynamics
 
-## Themes
+- For each positive seven-year history, maximize the fraction of output in three consecutive years. Recompute the maximum after each within-person permutation. Plot the cumulative distributions at 2.5 percentage point intervals. The statistic uses unbinned shares.
+- The fixed-factor benchmark adds an explicit independent Poisson observation process to [Shockley (1957)](https://doi.org/10.1109/JRPROC.1957.278364). For the timing test only, estimate relative age weights on 80% of complete histories. Reallocate each held-out positive total using those multinomial probabilities. Compare mean adjacent products of standardized residuals to their simulated distribution. This one-sided plug-in test treats the estimated profile as fixed.
+- Rank correlations use average ties. Reentry is the probability of positive output next year for a gap of exactly 1–5 consecutive zeros following publication. Omit gaps without an observed next year. Suppress estimates with fewer than 30 observations at risk. The pooled age and duration composition may vary with gap length.
+- The poster uses a new age-specific Chapman–Kolmogorov test. For each starting age, compose transitions through **exact** middle-year counts. Bin only the endpoints into 0, 1, 2–3, 4–7, 8–15 and 16+. Pool observed and expected counts over ages, normalize by start-bin support, and display the signed difference in percentage points. The test statistic is the start-frequency-weighted sum of squared row residuals. Reassign successors within exact counts independently at each age, preserving every adjacent transition table. A discrepancy can also arise from unobserved heterogeneity. Agreement alone cannot establish the Markov property.
+- All three upper-tail Monte Carlo tests include ties and use (exceedances + 1)/(draws + 1) with 999 draws by default.
 
-Gemini includes several color themes, and it's also easy to make your own. Gemini has three built-in themes:
+### Model comparison
 
-- `gemini`, default
-- `mit` ([Massachusetts Institute of Technology](https://mit.edu))
-- `labsix` ([LabSix](https://www.labsix.org/))
+The poster refits the manuscript's temporal specifications on the same complete 12-year AARC histories. It imports the estimator notebook under `../dblp_models/c_fit/src/` and uses the manuscript offset and stages truncated to transition starts 0–4, 5–7 and 8–10. A longer optimizer line search preserves the likelihoods. These are descriptive simulation checks. The original manuscript scores and the conference abstract's earlier tests are separate analyses.
 
-The community has also contributed a number of themes:
-
-<!-- keep these in sorted order by theme name -->
-
-- `beluga` (based on Beamer's `whale` colortheme)
-- `bristol` ([University of Bristol](https://www.bristol.ac.uk/))
-- `czu` ([Czech University of Life Sciences](https://www.czu.cz/))
-- `dart` ([Dartmouth College](https://dartmouth.edu))
-- `iitgn` ([Indian Institute of Technology Gandhinagar](https://iitgn.ac.in/))
-- `kit` ([Karlsruhe Institute of Technology](https://www.kit.edu/))
-- `lfc` ([Lake Forest College](https://www.lakeforest.edu/))
-- `rochester` ([University of Rochester](https://www.rochester.edu/))
-- `snu` ([Seoul National University](https://snu.ac.kr))
-- `soton` ([University of Southampton](https://southampton.ac.uk/))
-- `stetson` ([Stetson University](https://stetson.edu))
-- `umich` ([University of Michigan](https://umich.edu/))
-- `warwick` ([University of Warwick](https://warwick.ac.uk/))
-
-If you create a Gemini theme, feel free to send a pull request to add it here!
-
-### MIT theme
-
-<p align="center">
-<a href="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-mit.pdf">
-<img src="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-mit-small.png">
-</a>
-</p>
-
-### LabSix theme
-
-<p align="center">
-<a href="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-labsix.pdf">
-<img src="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-labsix-small.png">
-</a>
-</p>
-
-## Design goals
-
-- **Minimal**: clean and easy to read, so that the emphasis is on the content
-- **Batteries included**: works and looks good out of the box
-- **Easy theming**: easy to create and use a new color theme
-
-## Contributing
-
-Contributions to Gemini such as bug reports, new themes, and new poster components are greatly appreciated! Given the subjective nature of design, you're encouraged to open an issue or pull request early to get feedback before investing a lot of time in implementing a new feature.
-
-## License
-
-Copyright (c) Anish Athalye. Released under the MIT License. See [LICENSE.md][license] for details.
-
-[beamerposter]: https://github.com/deselaers/latex-beamerposter
-[Auriga]: https://github.com/anishathalye/auriga
-[LuaTeX]: http://www.luatex.org/
-[CTAN]: https://ctan.org/
-[Raleway]: https://www.fontsquirrel.com/fonts/raleway
-[Lato]: https://www.fontsquirrel.com/fonts/lato
-[license]: LICENSE.md
-[FAQ]: https://github.com/anishathalye/gemini/wiki/FAQ
+- The persistent benchmark uses a unit-mean lognormal factor. Estimate the common age profile by column means and the factor variance by the nonnegative excess variance of totals divided by the squared mean total. Generate every year from that shared latent factor.
+- The censored GRW, first-order hurdle and HD-H models share the same resampled starting counts within a replicate. Later years are simulated recursively. H-AR(1) uses exponential restart draws. HD-H excludes the current count from the historical average. Its positive equation uses the equivalent active-indicator coding in the display instead of the restart indicator in the implementation. Select decay on 51 values from 0 to 0.98 by fivefold researcher cross-validation, then refit on the complete cohort.
+- Curves average 20 independent ensembles of 10,000 paths each. Q–Q curves standardize log positive totals within each ensemble. See `c_models/output/moments.csv` for location, spread and zero mass. A standardized Q–Q match alone cannot establish agreement in inequality or scale. RMS gaps compare the averaged curves to observations on common supported points, excluding the rank at initialization.
