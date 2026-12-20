@@ -8,11 +8,13 @@ The TeX source has two layouts. A fresh checkout shows the questions, definition
 
 Use XeLaTeX, latexmk, Raleway and Lato with the included [Gemini theme](https://github.com/anishathalye/gemini). Optional `uvm-logo` and `vcsi-logo` files can be PDF or PNG. In a fresh checkout, `make` builds the methods preview.
 
-For the full version, use a Python environment with NumPy, pandas, SciPy, scikit-learn, threadpoolctl, IPython, seaborn and Matplotlib. Use the **global AARC wide panel** exported by the trajectory notebook, with one row per `dblp_id` and nonnegative integer publication counts in columns `0` through `11`. Keep trailing missing follow-up blank. The 13-field roster and DBLP panels have different definitions.
+For the full version, run `make setup` once in this directory. It creates `.venv` and installs the plotting and modeling dependencies there. Subsequent builds select that environment automatically. No shell activation is needed. To reuse an existing environment, skip setup and run `make full PYTHON=/path/to/python`.
+
+Use the **global AARC wide panel** exported by the trajectory notebook, with one row per `dblp_id` and nonnegative integer publication counts in columns `0` through `11`. Keep trailing missing follow-up blank. The 13-field roster and DBLP panels have different definitions.
 
 ```bash
 cd dd_poster
-make full
+make setup && make full
 ```
 
 The importer checks `AARC_PANEL`, then `a_import/input/secret_scientist_trajectories.csv`, then `~/Desktop/NSF_GRFP/NSF_EDA/data/trajectories/secret_scientist_trajectories.csv`. To use a different path, run `AARC_PANEL=/absolute/path/to/secret_scientist_trajectories.csv make full`. Set `PYTHON` to select another interpreter.
