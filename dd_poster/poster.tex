@@ -10,26 +10,26 @@
 \usepackage{graphicx,booktabs,tikz,anyfontsize}
 
 % --- Edit the palette here. The Gemini style files can stay unchanged.
-\definecolor{Ink}{HTML}{0A0E12}
-\definecolor{Paper}{HTML}{FAF7EF}
-\definecolor{Body}{HTML}{D5DEE2}
-\definecolor{Mint}{HTML}{67E5CF}
-\definecolor{Apricot}{HTML}{FFB276}
-\definecolor{Rule}{HTML}{43535C}
+\definecolor{Apricot}{HTML}{FFF0E2}
+\definecolor{Ink}{HTML}{162B32}
+\definecolor{Body}{HTML}{253A3E}
+\definecolor{Teal}{HTML}{00665F}
+\definecolor{Rust}{HTML}{A23F1E}
+\definecolor{Rule}{HTML}{B89E86}
 
-\setbeamercolor{background canvas}{bg=Ink}
-\setbeamercolor{normal text}{fg=Body,bg=Ink}
-\setbeamercolor{structure}{fg=Mint}
-\setbeamercolor{alerted text}{fg=Apricot}
-\setbeamercolor{math text}{fg=Paper}
-\setbeamercolor{heading}{fg=Mint}
-\setbeamercolor{block title}{fg=Paper,bg=Ink}
-\setbeamercolor{block body}{fg=Body,bg=Ink}
+\setbeamercolor{background canvas}{bg=Apricot}
+\setbeamercolor{normal text}{fg=Body,bg=Apricot}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{alerted text}{fg=Rust}
+\setbeamercolor{math text}{fg=Ink}
+\setbeamercolor{heading}{fg=Teal}
+\setbeamercolor{block title}{fg=Ink,bg=Apricot}
+\setbeamercolor{block body}{fg=Body,bg=Apricot}
 \setbeamercolor{block separator}{bg=Rule}
 \setbeamercolor{caption}{fg=Body}
-\setbeamercolor{caption name}{fg=Mint}
-\setbeamercolor{item}{fg=Apricot}
-\setbeamercolor{bibliography entry author}{fg=Paper}
+\setbeamercolor{caption name}{fg=Teal}
+\setbeamercolor{item}{fg=Rust}
+\setbeamercolor{bibliography entry author}{fg=Ink}
 \setbeamercolor{bibliography entry title}{fg=Body}
 \setbeamercolor{bibliography entry location}{fg=Body}
 \setbeamercolor{bibliography entry note}{fg=Body}
@@ -40,7 +40,7 @@
 \setbeamersize{text margin left=4cm,text margin right=4cm}
 \title{The dynamics of scientific productivity}
 % Manuscript order. The presenter is in bold.
-\newcommand{\affmark}[1]{\textsuperscript{\textcolor{Apricot}{#1}}}
+\newcommand{\affmark}[1]{\textsuperscript{\textcolor{Rust}{#1}}}
 \author[Magid et al.]{Samantha L. Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, Sam Zhang}
 \newcommand{\posterbyline}{%
   \textbf{Samantha L. Magid}\affmark{1,*}\hfill
@@ -49,50 +49,27 @@
   Aaron Clauset\affmark{3,4}\hfill
   Sam Zhang\affmark{1,2,3,4,*}}
 
-% The two slots accept PDF or PNG artwork. Keep the files beside poster.tex.
-\newcommand{\logoslot}[2]{%
-  \begin{minipage}[c][4.4cm][c]{0.455\linewidth}
-    \centering
-    \IfFileExists{#1.pdf}{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{#1.pdf}}{%
-      \IfFileExists{#1.png}{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{#1.png}}{%
-        {\Lato\bfseries\fontsize{46}{52}\selectfont\color{Body}#2\par}}}
-  \end{minipage}}
+% Two rows of institutional marks, scaled to their wordmarks.
+\newcommand{\logopair}[4]{%
+  \noindent\raisebox{-.5\height}{\includegraphics[width=#1\linewidth]{logos/#2.png}}\hfill%
+  \raisebox{-.5\height}{\includegraphics[width=#3\linewidth]{logos/#4.png}}\par}
 \newcommand{\meeting}{Dynamics Days 2027}
 \newcommand{\posterfont}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\hairline}{\par\nointerlineskip{\color{Rule}\hrule height 1.8pt}\par}
 \newcommand{\sectiontitle}[3]{%
   {\Lato\bfseries\posterfont{29}{35}\color{#1}#2\par}
   \vspace{0.65cm}
-  {\Raleway\bfseries\posterfont{52}{61}\color{Paper}#3\par}
+  {\Raleway\bfseries\posterfont{52}{61}\color{Ink}#3\par}
   \vspace{0.8cm}}
 \newcommand{\topic}[2]{%
   {\Lato\bfseries\posterfont{41}{48}\color{#1}#2\par}
   \vspace{0.35cm}}
 \newcommand{\bodyfont}{\Lato\mdseries\posterfont{38}{49}\color{Body}\raggedright}
 
-% Decorative paths in the title area. No plotted data.
-\newcommand{\pathmotif}{%
-  \begin{tikzpicture}[x=1cm,y=1cm]
-    \path[use as bounding box] (0,0) rectangle (46,19);
-    \foreach \i in {0,...,13}{
-      \pgfmathsetmacro{\u}{\i/13}
-      \pgfmathsetmacro{\shadepct}{36+64*\u}
-      \draw[Apricot!\shadepct!Ink,line width=2.7pt,line cap=round]
-        (0, {11.4+6.9*\u}) .. controls (12,{11.4+6.9*\u}) and
-        (14,{-3+10*\u}) .. (25,{5.4+5.8*\u})
-        .. controls (32,{10.8+3.6*\u}) and (36,{15.8-4*\u}) .. (45,9.5);
-      \draw[Mint!\shadepct!Ink,line width=2.7pt,line cap=round]
-        (0,{7.6-6.9*\u}) .. controls (11,{7.6-6.9*\u}) and
-        (13,{22-9*\u}) .. (24,{14.3-6.2*\u})
-        .. controls (31,{9.4-5.8*\u}) and (37,{2.5+5.3*\u}) .. (45,9.5);
-    }
-    \fill[Paper] (45,9.5) circle[radius=0.42cm];
-  \end{tikzpicture}}
-
 % Only show estimates after the last notebook finishes.
 \newif\ifresults
 \IfFileExists{d_plot/output/ready.tex}{\input{d_plot/output/ready.tex}%
-  \ifdefined\QQDirection\resultstrue\else
+  \ifdefined\TemporalFitRows\resultstrue\else
     \PackageWarningNoLine{ddposter}{Rebuild figures with make full for the model comparisons}%
   \fi}{\resultsfalse}
 
@@ -110,15 +87,15 @@
 \newcommand{\plotfile}[1]{\par\noindent\includegraphics[width=\linewidth]{d_plot/output/#1.pdf}\par}
 \newcommand{\detail}[1]{{\Lato\ifempirical\posterfont{28}{32}\else\posterfont{32}{39}\fi\color{Body}#1\par}}
 \newcommand{\subhead}[2]{\par\ifempirical\vspace{0.65cm}\else\vspace{1.12cm}\fi\topic{#1}{#2}}
-\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifempirical\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Paper}\(\displaystyle #1\)\par}\vspace{0.5cm}}
+\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifempirical\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Ink}\(\displaystyle #1\)\par}\vspace{0.5cm}}
 
 % Three permutations of seven illustrative annual counts.
 \newcommand{\orders}{%
   \begin{tikzpicture}[x=1cm,y=1cm]
     \foreach \row/\name/\tone/\counts in {
-       0/Dispersed/Mint/{4,0,3,0,4,0,1},
-       1/Clustered/Apricot/{0,0,4,4,3,1,0},
-       2/Declining/Paper/{4,4,3,1,0,0,0}}{
+       0/Dispersed/Teal/{4,0,3,0,4,0,1},
+       1/Clustered/Rust/{0,0,4,4,3,1,0},
+       2/Declining/Ink/{4,4,3,1,0,0,0}}{
       \begin{scope}[yshift=-\row*1.9cm]
         \node[anchor=west,text=Body,font=\Lato\posterfont{34}{39}] at (0,.74) {\name};
         \draw[Rule,line width=2pt] (7.5,0)--(26.8,0);
@@ -134,17 +111,17 @@
 % Current output enters separately from the strictly earlier history.
 \newcommand{\memorydiagram}{%
   \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
-    every node/.style={text=Paper,font=\Lato\posterfont{32}{39},inner sep=0pt}]
+    every node/.style={text=Ink,font=\Lato\posterfont{32}{39},inner sep=0pt}]
     \foreach \j/\a/\h in {0/25/.6,1/45/1.05,2/70/1.8,3/100/3.1}{
-      \fill[Mint!\a!Ink] (\j*2.05,2.3) rectangle ++(1.55,\h);
+      \fill[Teal!\a!Apricot] (\j*2.05,2.3) rectangle ++(1.55,\h);
     }
     \node at (3.85,1.25) {History \(H_t\)};
-    \draw[Mint,line width=3pt,->] (8.4,3.7)--(12.5,3.7);
+    \draw[Teal,line width=3pt,->] (8.4,3.7)--(12.5,3.7);
     \node at (14,3.7) {\(\boldsymbol{+}\)};
     \node at (14,6.55) {Current \(Y_t\)};
-    \draw[Apricot,line width=3pt,->] (14,5.65)--(14,4.6);
-    \draw[Paper,line width=3pt,->] (15.4,3.7)--(17,3.7)|-(19,5.3);
-    \draw[Paper,line width=3pt,->] (17,3.7)|-(19,2.1);
+    \draw[Rust,line width=3pt,->] (14,5.65)--(14,4.6);
+    \draw[Ink,line width=3pt,->] (15.4,3.7)--(17,3.7)|-(19,5.3);
+    \draw[Ink,line width=3pt,->] (17,3.7)|-(19,2.1);
     \node[anchor=west] at (19.6,5.3) {Publish?};
     \node[anchor=west] at (19.6,2.1) {How much if active?};
   \end{tikzpicture}}
@@ -159,9 +136,9 @@
 \noindent
 \begin{minipage}[c]{0.736\linewidth}
   \raggedright
-  {\Raleway\bfseries\posterfont{104}{110}\color{Paper}The dynamics of\hspace{0.22em}\textcolor{Mint}{scientific productivity}\par}
+  {\Raleway\bfseries\posterfont{104}{110}\color{Ink}The dynamics of\hspace{0.22em}\textcolor{Teal}{scientific productivity}\par}
   \vspace{0.65cm}
-  {\Lato\posterfont{44}{53}\color{Paper}\posterbyline\par}
+  {\Lato\posterfont{44}{53}\color{Ink}\posterbyline\par}
   \vspace{0.53cm}
   {\Lato\posterfont{32}{40}\color{Body}%
     \begin{minipage}[t]{0.50\linewidth}
@@ -176,17 +153,12 @@
     \end{minipage}\par}
 \end{minipage}\hfill%
 \begin{minipage}[c]{0.24\linewidth}
-  \noindent
-  \begin{minipage}[c]{0.48\linewidth}
-    \resizebox{\linewidth}{!}{\pathmotif}
-  \end{minipage}\hfill%
-  \begin{minipage}[c]{0.49\linewidth}
-    \centering\Lato\bfseries\posterfont{32}{38}\color{Apricot}\MakeUppercase{\meeting}
-  \end{minipage}\par
-  \vspace{0.25cm}
-  \logoslot{uvm-logo}{UVM}\hfill
-  \raisebox{-1.25cm}{\color{Rule}\rule{1.8pt}{2.9cm}}\hfill
-  \logoslot{vcsi-logo}{VCSI}
+  \centering
+  {\Lato\bfseries\posterfont{32}{38}\color{Rust}\MakeUppercase{\meeting}\par}
+  \vspace{.65cm}
+  \logopair{.42}{uvm}{.45}{vcsi}
+  \vspace{.65cm}
+  \logopair{.37}{sfi}{.55}{cu-boulder}
 \end{minipage}
 
 \vspace{0.85cm}
@@ -197,7 +169,7 @@
 \noindent
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Apricot}{01\quad THE OBSERVATION}{What do totals tell us?}
+  \sectiontitle{Rust}{01\quad THE OBSERVATION}{What do totals tell us?}
   \detail{Nobel Prizewinning physicist William Shockley (1957) found roughly lognormal publication totals over fixed periods. He proposed that each researcher's publication rate $P_i$ was the product of $N$ stable, positive traits $F$ of “scientific ability.”}
   \mathrow{P_i=\prod_{n=1}^{N} F_{in}
     \quad\Longrightarrow\quad 
@@ -209,70 +181,62 @@
     $\log P_i$; so, $P_i$ is approximately lognormal, and so is expected
     output over a fixed period.}
 
-  \subhead{Apricot}{Where did we need stable traits?}
+  \subhead{Rust}{Where did we need stable traits?}
   \detail{Nowhere. Suppose two seven-year periods. Randomly
     permuting the names on the second set of totals preserves both
     distributions exactly, but the expected rank correlation is zero.
     Lognormality alone cannot ascertain whether the same researchers stay prolific.}
-  \subhead{Apricot}{Three ways to publish twelve papers}
+  \subhead{Rust}{Three ways to publish twelve papers}
   \resizebox{.99\linewidth}{!}{\orders}\par
-  \detail{Permuting years within a career also preserves the total.}
+  \detail{Each researcher publishes twelve papers. The busiest three
+    consecutive years account for seven of the twelve in the first
+    career and eleven in each of the other two.}
 
-  \subhead{Apricot}{When does stable talent produce papers?}
-  \detail{Shockley did not specify when papers appear. We give all researchers
-    a common career-age profile \(a_t\). Given \(P_i\), we draw annual
-    publication counts independently.}
-  \mathrow{Y_i(t)\mid P_i\sim\mathrm{Poisson}(a_t P_i)}
-  \detail{Fix the total \(S_i=\sum_t Y_i(t)\). The probability that a given
-    paper appears in year \(t\) no longer depends on \(P_i\).}
-  \mathrow{p_t=\frac{a_t P_i}{\sum_j a_j P_i}=\frac{a_t}{\sum_j a_j}.}
+  \subhead{Rust}{Do publications come in bursts?}
+  \detail{We follow \ifempirical\FacultyN{}\else 92,527\fi{} faculty in AARC.
+    \ifempirical Of these, \BurstN{} published at least once in their first
+    seven years and were observed for all seven.\else We consider faculty
+    observed for seven years who published at least once in that period.\fi{}
+    Let \(Y_i(t)\) be researcher \(i\)'s publication count in year \(t\).
+    We measure the share of their output in the busiest three-year period,}
+  \mathrow{B_i=\frac{\displaystyle\max_{0\le t\le4}
+    \big[Y_i(t)+Y_i(t+1)+Y_i(t+2)\big]}{\displaystyle\sum_{t=0}^{6}Y_i(t)}.}
+  \detail{How much of this concentration would we expect by chance?
+    We shuffle the seven annual counts within each career and again
+    identify the busiest three consecutive years.}
   \ifempirical
     \empiricalplot{burstiness}
-    \detail{Of \FacultyN{} AARC faculty, \BurstN{} had seven years of follow-up
-    and a positive total. The busiest three consecutive years account for
-    \PeakShare{} on average, versus \ShuffleShare{} after shuffling years within careers (\(p=\BurstP\)).}
-    \ifresults
-      \vspace{.5cm}
-      \detail{The mean product of adjacent standardized residuals is \Adjacent{},
-      versus \NullMean{} when we redistribute held-out totals according to
-      \(p_t\) (\(p=\TimingP\)).}
-    \else
-      \vspace{.5cm}
-      \detail{Shuffling preserves each researcher's seven annual counts. We
-        change their order and find the busiest three-year period anew.}
-    \fi
+    \detail{The busiest three consecutive years account for \PeakShare{} of output
+      on average, versus \ShuffleShare{} after shuffling (\(p=\BurstP\)).}
   \else
-    \subhead{Apricot}{Do publications come in bursts?}
-    \detail{We follow 92,527 faculty in AARC. The busiest three consecutive years
-    account for a larger share of the first seven years' output than we
-    expect after shuffling years within careers.}
     \vspace{.75cm}
-    \detail{A common age profile could itself produce bursts. We estimate \(p_t\)
-    on one set of careers and redistribute each remaining researcher's papers
-    accordingly. Do adjacent years still resemble one another as closely?}
+    \detail{The busiest three consecutive years account for a larger
+      share of output on average than we observe after shuffling.
+      The shuffle preserves each researcher’s annual counts and changes
+      which counts are adjacent.}
   \fi
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
-  \sectiontitle{Mint}{02\quad EMPIRICAL DYNAMICS}{Who stays prolific?}
+  \sectiontitle{Teal}{02\quad EMPIRICAL DYNAMICS}{Who stays prolific?}
   \detail{We rank \ifempirical\CompleteN{} \fi faculty by annual output over 12 years.}
   \ifempirical
     \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
-    \detail{\textcolor{Mint}{\textbf{Rank persistence.}} At career age 11,
+    \detail{\textcolor{Teal}{\textbf{Rank persistence.}} At career age 11,
       Spearman's \(\rho\) is \StartRank{} with rank at entry, \LagFive{} with
       rank five years earlier and \LagThree{} with rank three years earlier.}
     \vspace{.55cm}
-    \detail{\textcolor{Mint}{\textbf{Reentry.}} \ifresults We count gaps following publication in the same cohort.%
+    \detail{\textcolor{Teal}{\textbf{Reentry.}} \ifresults We count gaps following publication in the same cohort.%
       \else We include shorter careers, counting gaps after publication only when we observe the following year.\fi{}
       The probability of publishing next year is \GapOne{} after one inactive
       year and \GapThree{} after three.}
   \else
-    \subhead{Mint}{Rank persistence}
+    \subhead{Teal}{Rank persistence}
     \detail{Relative rank persists for over a decade. At career age 11, rank
       correlates more strongly with rank three or five years earlier than
       with rank at entry. We use Spearman's rank correlation.}
     \mathrow{\rho_S(Y_t,Y_0),\quad \rho_S(Y_t,Y_{t-5}),\quad \rho_S(Y_t,Y_{t-3})}
-    \subhead{Mint}{Reentry after inactivity}
+    \subhead{Teal}{Reentry after inactivity}
     \detail{Suppose two researchers published nothing this year. One last
       published a year ago, the other three years ago. Are they equally
       likely to publish next year?}
@@ -281,7 +245,7 @@
       publication. Empirically, the longer the gap, the less likely reentry becomes.}
   \fi
 
-  \subhead{Mint}{Does this year's count suffice?}
+  \subhead{Teal}{Does this year's count suffice?}
   \detail{For a first-order Markov process, the transition matrices satisfy}
   \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
   \ifresults
@@ -293,7 +257,7 @@
       subsequent productivity even given this year's count.}
   \fi
 
-  \subhead{Mint}{What, then, is multiplying?}
+  \subhead{Teal}{What, then, is multiplying?}
   \detail{Suppose Shockley's factors are changes in productivity from one
     year to the next. For a geometric random walk (GRW) at career stage
     \(k\), with \(\epsilon=0.49\),}
@@ -310,7 +274,7 @@
       sum over years. The walk can produce approximately lognormal totals
       while substantially overestimating their mean.}
   \fi
-  \subhead{Mint}{Where do the Q--Q curves bend?}
+  \subhead{Teal}{Where do the Q--Q curves bend?}
   \detail{For standardized logs \(L\) of positive 12-year totals, the Q--Q residual
     \(D(p)=Q_L(p)-\Phi^{-1}(p)\) is the signed departure from the diagonal.}
   \ifresults
@@ -331,7 +295,7 @@
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Apricot}{03\quad HURDLE MODELS}{What happens at zero?}
+  \sectiontitle{Rust}{03\quad HURDLE MODELS}{What happens at zero?}
   \detail{At zero, GRW restarts if \(Z_t>0\), regardless of gap length.
     In a first-order hurdle model, H-AR(1), we separate reentry from growth.}
   \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
@@ -351,7 +315,7 @@
     \else{} Pooling career stages can obscure this restriction. Can we
     distinguish the two researchers even within the same stage?\fi}
 
-  \subhead{Apricot}{What does earlier output predict?}
+  \subhead{Rust}{What does earlier output predict?}
   \detail{The stagewise self-exciting hurdle model (SE-Hurdle-S) adds a weighted
     history to both equations. Let \(X_t=\log(1+Y_t)\).}
   \mathrow{H_t=\frac{\sum_{j=0}^{t-1}\rho^{t-1-j}X_j}
@@ -378,7 +342,7 @@
         also informs how much they publish if they do return.}
     \fi
   \fi
-  \subhead{Apricot}{Returning to Shockley}
+  \subhead{Rust}{Returning to Shockley}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par
     \detail{SE-Hurdle-S gives reentry probabilities of \SEOne{} and \SEThree{} after one
@@ -386,12 +350,12 @@
       gap from the empirical Q--Q residual curve is \HistoryQQ{} for
       SE-Hurdle-S and \WalkQQ{} for GRW.}
     \vspace{.55cm}
-    {\Lato\posterfont{28}{34}\color{Paper}
+    {\Lato\posterfont{28}{34}\color{Ink}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
       \toprule
       Model & Mean ratio & Q--Q & Rank & Reentry (pp)\\
       \midrule
-      \FitRows\\
+      \TemporalFitRows\\
       \bottomrule
     \end{tabular*}\par}
     \vspace{.45cm}
@@ -407,8 +371,8 @@
 \vskip 0pt plus 1filll
 \hairline
 \vspace{1.15cm}
-{\Raleway\bfseries\posterfont{54}{64}\color{Paper}%
-  \textcolor{Mint}{Stochastic dynamics} can generate the disparities Shockley attributed to fixed differences in ability.\par}
+{\Raleway\bfseries\posterfont{54}{64}\color{Ink}%
+  \textcolor{Teal}{Stochastic dynamics} can generate the disparities Shockley attributed to fixed differences in ability.\par}
 \vspace*{1.55cm}
 \end{frame}
 \end{document}
