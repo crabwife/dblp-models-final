@@ -2,7 +2,7 @@
 
 Dynamics Days 2027 · A0 landscape · [methods preview](poster.pdf)
 
-The TeX source has two layouts. A fresh checkout shows the questions, definitions and two TikZ illustrations. The full build replaces the methods prompts with four vector figures and data-derived captions. The decorative header, three seven-year sequences and memory weights are illustrations. No example outcomes enter the data pipeline.
+The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The public preview gives the argument and qualitative findings. The full build adds four vector figures, fitted values and a comparison table. The three permutations of twelve papers, the header and the memory diagram are illustrations.
 
 ## Build from this directory
 
@@ -10,18 +10,17 @@ Use XeLaTeX, latexmk, Raleway and Lato with the included [Gemini theme](https://
 
 For the full version, run `make setup` once in this directory. It creates `.venv` and installs the plotting and modeling dependencies there. Subsequent builds select that environment automatically. No shell activation is needed. To reuse an existing environment, skip setup and run `make full PYTHON=/path/to/python`.
 
-Use the **global AARC wide panel** exported by the trajectory notebook, with one row per `dblp_id` and nonnegative integer publication counts in columns `0` through `11`. Keep trailing missing follow-up blank. The 13-field roster and DBLP panels have different definitions.
+For the full build, point `AARC_PANEL` to the local wide panel used by the import notebook. Keep all inputs and generated estimates local. The default search order is unchanged. Set `PYTHON` to select another interpreter.
 
 ```bash
 cd dd_poster
-make setup && make full
+make setup
+AARC_PANEL=/path/to/panel.csv make full
 ```
-
-The importer checks `AARC_PANEL`, then `a_import/input/secret_scientist_trajectories.csv`, then `~/Desktop/NSF_GRFP/NSF_EDA/data/trajectories/secret_scientist_trajectories.csv`. To use a different path, run `AARC_PANEL=/absolute/path/to/secret_scientist_trajectories.csv make full`. Set `PYTHON` to select another interpreter.
 
 - `make full` runs the pipeline and builds the ignored `poster-results.pdf`.
 - `make figures` or Run All in `run.ipynb` from this directory runs the same four notebooks in order. Input symlinks resolve relative to the checkout. Each stage receives its own namespace.
-- The last notebook writes `d_plot/output/ready.tex` after all plots. Recompile `poster.tex` in the editor to use those results. The runner clears that marker on startup. Removing only that marker restores the methods layout.
+- The last notebook writes `d_plot/output/ready.tex` after all plots and the comparison table. If you have figures from an earlier checkout, run `make full` to regenerate them. An older marker without the table selects the methods preview. Recompile `poster.tex` in the editor to use those results. The runner clears that marker on startup. Removing only that marker restores the methods layout.
 - Keep inputs, intermediate cohorts and outputs local. The original template tracks `poster.pdf` and some TeX build products. Review staged files before publishing a local build.
 
 ## Analyses
@@ -34,6 +33,13 @@ The seed is 63. The run settings live in `config.json`. Check the sample counts 
 | `b_dynamics` | Burst concentration, fixed-total timing test, rank correlations, Chapman–Kolmogorov residuals and simulation references. |
 | `c_models` | Four new AARC fits and simulated 12-year histories summarized by Q–Q coordinates, rank, reentry, zero mass and moments. |
 | `d_plot` | `totals.pdf`, `timing.pdf`, `dynamics.pdf`, `comparison.pdf`, RMS gaps and the caption macros. |
+
+### Reading the figures
+
+1. `timing.pdf` compares publication bursts with shuffled careers and adjacent residuals with the fixed-total null.
+2. `totals.pdf` compares observed, fixed-rate and GRW totals. The second panel tracks empirical rank persistence.
+3. `dynamics.pdf` compares reentry under GRW and H-AR(1) with observed reentry, then shows the two-year transition residuals.
+4. `comparison.pdf` overlays all four models and the data. The table reports the simulated-to-observed mean ratio and three root mean square errors. The sentence comparing HD-H with H-AR(1) uses the rank and reentry errors at the precision shown in the table.
 
 ### Timing and dynamics
 

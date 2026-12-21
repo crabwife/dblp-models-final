@@ -90,11 +90,14 @@
 
 % Only show estimates after the last notebook finishes.
 \newif\ifresults
-\IfFileExists{d_plot/output/ready.tex}{\resultstrue\input{d_plot/output/ready.tex}}{\resultsfalse}
+\IfFileExists{d_plot/output/ready.tex}{\input{d_plot/output/ready.tex}%
+  \ifdefined\FitRows\resultstrue\else
+    \PackageWarningNoLine{ddposter}{Rebuild figures with make full for the model comparisons}%
+  \fi}{\resultsfalse}
 \newcommand{\plotfile}[1]{\par\noindent\includegraphics[width=\linewidth]{d_plot/output/#1.pdf}\par}
-\newcommand{\detail}[1]{{\Lato\ifresults\posterfont{30}{36}\else\posterfont{34}{42}\fi\color{Body}#1\par}}
-\newcommand{\subhead}[2]{\par\ifresults\vspace{0.65cm}\else\vspace{1.35cm}\fi\topic{#1}{#2}}
-\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifresults\posterfont{36}{43}\else\posterfont{40}{47}\fi\color{Paper}\(\displaystyle #1\)\par}\vspace{0.5cm}}
+\newcommand{\detail}[1]{{\Lato\ifresults\posterfont{28}{32}\else\posterfont{32}{39}\fi\color{Body}#1\par}}
+\newcommand{\subhead}[2]{\par\ifresults\vspace{0.65cm}\else\vspace{1.12cm}\fi\topic{#1}{#2}}
+\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifresults\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Paper}\(\displaystyle #1\)\par}\vspace{0.5cm}}
 
 % Three permutations of seven illustrative annual counts.
 \newcommand{\orders}{%
@@ -175,103 +178,173 @@
 
 % --- Body
 \noindent
-\begin{minipage}[t]{0.29\linewidth}
+\begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Apricot}{01\quad ORIGINS}{Shockley's hypothesis}
-  \detail{William Shockley (1957) attributed roughly lognormal publication totals to a product of stable traits of “scientific ability.” This observation and explanation remain in scientific currency, but besides being non-identifying, his explanation, lacking a temporal component, cannot account for temporal dynamics.}
-  \subhead{Apricot}{Three paths to twelve papers}
+  \sectiontitle{Apricot}{01\quad THE OBSERVATION}{What does a total tell us?}
+  \detail{William Shockley (1957) attributed roughly lognormal publication totals
+    over fixed periods to a product of stable traits of “scientific ability.”}
+  \mathrow{F_i=\prod_{\ell=1}^{m} f_{i\ell},
+    \qquad \log F_i=\sum_{\ell=1}^{m}\log f_{i\ell}}
+  \detail{Both the observation and its explanation remain in scientific currency.
+    But in what order did these papers appear?}
+  \subhead{Apricot}{Three ways to publish twelve papers}
   \resizebox{.99\linewidth}{!}{\orders}\par
-  \detail{Each row rearranges seven annual publication counts \(Y_i(t)\). The total erases their order.}
-  \subhead{Apricot}{What can a total tell us?}
-  \ifresults
-    \plotfile{totals}
-    \detail{Standardized log totals for positive 12-year counts. A straight line suggests lognormality.}
-  \else
-    \mathrow{S_i(T)=\sum_{t=0}^{T-1}Y_i(t)}
-    \detail{We compare the shapes of positive 12-year totals under four models using normal Q--Q plots of standardized log totals.}
-  \fi
-  \subhead{Apricot}{Hold the total fixed}
-  \detail{We add a timing rule. If yearly counts are independent Poisson draws with means \(a_t F_i\), fixing the total cancels the persistent factor \(F_i\).}
+  \detail{Rearranging seven years of output \(Y_i(t)\) leaves the total unchanged.}
+
+  \subhead{Apricot}{When do fixed traits produce papers?}
+  \detail{Shockley did not specify a timing process. We give each researcher
+    a fixed lognormal factor \(F_i\) and all researchers a common career-age
+    profile \(a_t\). Conditional on \(F_i\), we draw annual counts independently.}
+  \mathrow{Y_i(t)\mid F_i\sim\mathrm{Poisson}(a_t F_i)}
+  \detail{Fix the total \(S_i=\sum_t Y_i(t)\). The probability that a given
+    paper appears in year \(t\) no longer depends on \(F_i\).}
+  \mathrow{p_t=\frac{a_t F_i}{\sum_j a_j F_i}=\frac{a_t}{\sum_j a_j}.}
   \ifresults
     \plotfile{timing}
-    \detail{We reallocate held-out totals with age weights \(a_t\) and test products of adjacent standardized residuals (\(p=\TimingP\)).}
+    \detail{Of \FacultyN{} AARC faculty, \BurstN{} had seven years of follow-up
+    and a positive total. Their busiest three years in a row account for
+    \PeakShare{} on average, versus \ShuffleShare{} after shuffling years within careers (\(p=\BurstP\)).}
+    \vspace{.5cm}
+    \detail{How closely do adjacent years resemble one another? The mean product
+    of adjacent standardized residuals is \Adjacent{}, versus \NullMean{}
+    when we redistribute held-out totals according to \(p_t\) (\(p=\TimingP\)).}
   \else
-    \mathrow{\mathbf Y_i\mid S_i \sim
-      \mathrm{Multinomial}\!\left(S_i,\frac{\mathbf a}{\sum_t a_t}\right)}
-    \detail{If we redistribute each researcher's papers across years with these probabilities,
-    do adjacent years still resemble each other as closely?}
+    \subhead{Apricot}{Does fixing the total suffice?}
+    \detail{We follow 92,527 faculty in AARC. The busiest three consecutive years
+    account for a larger share of the first seven years' output than we
+    expect after shuffling years within careers.}
+    \vspace{.75cm}
+    \detail{A common age profile could itself produce bursts. We estimate \(p_t\)
+    on one set of careers and redistribute each remaining researcher's papers
+    accordingly. Do adjacent years still resemble one another as closely?}
   \fi
+  \vspace{.65cm}
+  \detail{No choice of the distribution of \(F_i\) can change this timing
+    prediction. What if we retain Shockley's product and change the factors?}
 \end{minipage}\hfill%
-\begin{minipage}[t]{0.35\linewidth}
+\begin{minipage}[t]{0.34\linewidth}
   \bodyfont
-  \sectiontitle{Mint}{02\quad DYNAMICS}{What survives from year to year?}
-  \detail{We follow \ifresults\FacultyN\else 92,527\fi{} faculty in AARC.
-  We measure clustering over seven years and use
-  \ifresults\CompleteN{} complete\else complete\fi{} 12-year histories for the other comparisons.}
+  \sectiontitle{Mint}{02\quad TEMPORAL MODELS}{What, then, is multiplying?}
+  \detail{Suppose the factors are successive changes in productivity. For a
+    geometric random walk (GRW) at career stage \(k\), with \(\epsilon=0.49\),}
+  \mathrow{\begin{aligned}
+    Y_{t+1}&=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\},\\
+    Z_t&\sim\mathcal N(\mu_k,\sigma_k^2)\quad\text{independently.}
+  \end{aligned}}
+  \detail{Without the floor at zero, \(\log(Y_t+\epsilon)\) accumulates by
+    addition. Shockley, however, measured a sum of \emph{outputs}.}
   \ifresults
-    \vspace{.6cm}
-    \plotfile{dynamics}
-    \detail{\textcolor{Mint}{A}\quad Among \BurstN{} publishing faculty, the busiest three consecutive years account for \PeakShare{} on average versus \ShuffleShare{} after shuffling each career (\(p=\BurstP\)).}
-    \vspace{.55cm}
-    \detail{\textcolor{Mint}{B}\quad At age 11, rank correlates \StartRank{} with starting rank and
-      \RecentRank{} with rank three years earlier.}
-    \vspace{.55cm}
-    \detail{\textcolor{Mint}{C}\quad After publication gaps of one and three years, the chances of resuming next year are \GapOne{} and \GapThree{}, respectively.}
-    \vspace{.55cm}
-    \detail{\textcolor{Mint}{D}\quad Chapman--Kolmogorov residuals in percentage points. We compare observed and composed two-year transitions by shuffling continuations at equal age and count (\(p=\CkP\)).}
+    \plotfile{totals}
+    \detail{Standardizing log positive totals obscures scale. For \CompleteN{} complete
+      12-year histories, the walk gives \WalkMean{} times the empirical mean
+      total. The correlation between ranks at entry and year 11 is \WalkRank{}
+      for the walk and \StartRank{} empirically.}
   \else
-    \subhead{Mint}{A\quad Burstiness}
-    \detail{What share of a researcher's first seven years of output falls in the busiest
-    three consecutive years? We compare that share to the same statistic after
-    shuffling the years within each career.}
-    \subhead{Mint}{B\quad Rank persistence}
-    \detail{We track Spearman correlations between annual output ranks at career age \(t\)
-    and ranks at entry, three years earlier and five years earlier.}
-    \mathrow{\rho_S(t,0),\quad\rho_S(t,t-3),\quad\rho_S(t,t-5)}
-    \subhead{Mint}{C\quad Reentry}
-    \detail{After a researcher has published, how does the chance of publishing again change
-    with the length \(d\) of the current gap?}
-    \mathrow{r_d=\Pr(Y_{t+1}>0\mid D_t=d)}
-    \subhead{Mint}{D\quad Is annual output Markovian?}
-    \detail{If the present count captures all predictive information from the past, the
-    one-year transition matrices must compose to give the two-year matrix.}
-    \mathrow{R_t=P_{t,t+2}-P_{t,t+1}P_{t+1,t+2}}
-    \detail{We reassign continuations among careers with the same count at the same age.
-    How large are the observed residuals relative to those from the reassigned paths?}
+    \subhead{Mint}{A distribution has a scale, too}
+    \detail{The walk can reproduce approximately lognormal totals and still
+    overestimate mean output. Standardizing the log totals obscures this
+    discrepancy. Before clipping, the expected growth factor is}
+    \mathrow{\mathbb E[e^{Z_t}]=e^{\mu_k+\sigma_k^2/2}.}
+    \detail{An increase of a given size in log output adds more papers than an
+    equal decrease takes away. Even when \(\mu_k=0\), this asymmetry
+    compounds. We also compare each year's rank with rank at entry and
+    three and five years earlier.}
+  \fi
+
+  \subhead{Mint}{What happens at zero?}
+  \detail{At zero, the walk restarts if \(Z_t>0\). The same shock governs reentry
+    and growth. We separate the two in a first-order hurdle model, H-AR(1).}
+  \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
+    \begin{cases}
+       r_k,&y=0,\\
+       1-\ell(c_k+d\log(y+\epsilon)),&y>0.
+    \end{cases}}
+  \detail{Here \(\ell\) is logistic. Given activity, how many papers appear?}
+  \mathrow{Y_{t+1}\mid Y_{t+1}>0,Y_t=y\sim
+    \begin{cases}
+       \mathrm{Exp}(\text{mean }m),&y=0,\\
+       \mathrm{Lognormal}(a_k+b_k\log y,s_k^2),&y>0.
+    \end{cases}}
+  \ifresults
+    \plotfile{dynamics}
+    \detail{After one and three inactive years, reentry probabilities are
+    \GapOne{} and \GapThree{}. H-AR(1) gives \HarOne{} and \HarThree{}.
+    Within each stage it assigns both the same \(r_k\).}
+  \else
+    \subhead{Mint}{One zero looks much like another}
+    \detail{Empirically, the longer a researcher goes without publishing, the less
+    likely they are to publish next year. H-AR(1) can fit a separate reentry rate for each stage, but
+    within a stage it assigns the same \(r_k\) after one inactive year as after
+    five. Pooling stages can obscure this restriction.}
   \fi
 \end{minipage}\hfill%
-\begin{minipage}[t]{0.29\linewidth}
+\begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Apricot}{03\quad MODELING}{A hurdle model with memory}
-  \detail{Write \(X_t=\log(1+Y_t)\) and \(w_t=\mathbf 1\{Y_t>0\}\). The weight of each earlier year decays geometrically.}
+  \sectiontitle{Apricot}{03\quad HISTORY DEPENDENCE}{Does this year suffice?}
+  \detail{For two researchers of the same career age who published nothing
+    this year, does it matter when they last published?}
+  \mathrow{P_{t,t+2}\stackrel{?}{=}P_{t,t+1}P_{t+1,t+2}}
+  \detail{Under the first-order Markov hypothesis, one-year transitions compose
+    to give two-year transitions (Chapman--Kolmogorov).
+    \ifresults
+      The heatmap shows observed minus predicted probabilities (pp).
+      We shuffle continuations at equal age and count (\(p=\CkP\)).
+    \else
+      We find evidence against this description. We test the discrepancy by
+      reassigning continuations among researchers of equal career age and output.
+    \fi
+    }
+
+  \subhead{Apricot}{A hurdle model with decaying memory}
+  \detail{Let \(X_t=\log(1+Y_t)\). We weight earlier output geometrically.}
   \mathrow{H_t=\frac{\sum_{j=0}^{t-1}\rho^{t-1-j}X_j}
-                           {\sum_{j=0}^{t-1}\rho^{t-1-j}},\quad H_0=0}
-  \resizebox{.98\linewidth}{!}{\memorydiagram}\par
-  \vspace{.45cm}
-  \detail{At career stage \(k\), both steps use \(z_t=(1,X_t,w_t,H_t)^\top\).}
+                      {\sum_{j=0}^{t-1}\rho^{t-1-j}},\quad H_0=0.}
+  \ifresults\else\resizebox{.97\linewidth}{!}{\memorydiagram}\par\fi
+  \detail{In the history-dependent hurdle model (HD-H), \(H_t\) enters both
+    equations. Let \(w_t=\mathbf 1\{Y_t>0\}\) and \(z_t=(1,X_t,w_t,H_t)^\top\).}
   \mathrow{\begin{aligned}
     \mathrm{logit}\,\Pr(w_{t+1}=1\mid z_t)&=\boldsymbol\beta_k^\top z_t,\\
     \log Y_{t+1}\mid w_{t+1}=1,z_t&\sim\mathcal N(\boldsymbol\theta_k^\top z_t,\sigma_k^2).
   \end{aligned}}
-  \detail{We select the decay by fivefold cross-validation across researchers\ifresults{} (\(\hat\rho=\FittedDecay\))\fi.}
-  \subhead{Apricot}{Which dynamics fit?}
-  \detail{We simulate fixed rates, a geometric random walk (GRW) and hurdle models with one year (H-AR(1)) or a longer history (HD-H).}
+  \detail{We select \(\rho\) by fivefold researcher cross-validation\ifresults{}
+    (\(\hat\rho=\FittedDecay\))\fi. Even when \(Y_t=0\), \(H_t\) can differ.}
+
+  \subhead{Apricot}{What does history recover?}
   \ifresults
-    \vspace{.65cm}\plotfile{comparison}
-    \detail{HD-H root mean square gaps are \RankGap{} for rank correlation and \ReturnGap{} percentage points for reentry. These comparisons use simulations from full-cohort fits.}
+    \plotfile{comparison}
+    \detail{After one and three inactive years, HD-H gives reentry probabilities
+      of \HDOne{} and \HDThree{}. \HistoryFit{}}
+    \vspace{.65cm}
+    {\Lato\posterfont{29}{35}\color{Paper}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+      \toprule
+      Model & Mean ratio & Q--Q & Rank & Reentry (pp)\\
+      \midrule
+      \FitRows\\
+      \bottomrule
+    \end{tabular*}\par}
+    \vspace{.45cm}
+    \detail{We divide simulated mean output by its observed value and report
+    root mean square errors for the other three curves.}
   \else
-    \vspace{1cm}
-    \detail{We simulate complete careers, then compare correlations with starting rank
-      and reentry probabilities against the observed curves. The temporal models
-      share the same sample of starting outputs.}
+    \detail{Each additional inactive year adds a zero to the history and discounts
+    earlier output. Reentry can thus depend on the duration of inactivity,
+    even within a stage.}
+    \subhead{Apricot}{Returning to Shockley}
+    \detail{We simulate 12-year careers and compare totals, rank persistence
+    and reentry. The walk and both hurdle models share the same starting draws.}
+    \vspace{.65cm}
+    \detail{Several processes recover approximate cumulative lognormality.
+    With decaying memory, we also recover persistence in relative rank
+    and the dependence of reentry on time since the last publication.}
   \fi
 \end{minipage}
 
 \vskip 0pt plus 1filll
 \hairline
-\vspace{1.2cm}
-{\Raleway\bfseries\posterfont{59}{70}\color{Paper}%
-  Can a \textcolor{Mint}{common stochastic process} generate the disparities Shockley observed?\par}
-\vspace*{1.7cm}
+\vspace{1.15cm}
+{\Raleway\bfseries\posterfont{54}{64}\color{Paper}%
+  \textcolor{Mint}{Stochastic dynamics} can generate the disparities Shockley attributed to fixed differences in ability.\par}
+\vspace*{1.55cm}
 \end{frame}
 \end{document}
