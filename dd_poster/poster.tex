@@ -92,13 +92,25 @@
 % Only show estimates after the last notebook finishes.
 \newif\ifresults
 \IfFileExists{d_plot/output/ready.tex}{\input{d_plot/output/ready.tex}%
-  \ifdefined\LagThree\resultstrue\else
+  \ifdefined\EmpiricalPlots\resultstrue\else
     \PackageWarningNoLine{ddposter}{Rebuild figures with make full for the model comparisons}%
   \fi}{\resultsfalse}
+
+% Optional local empirical figures. A completed model run takes priority.
+\newif\ifempirical
+\newcommand{\empiricaldir}{d_plot/output}
+\ifresults
+  \empiricaltrue
+\else
+  \IfFileExists{d_plot/output/preview/empirical.tex}{%
+    \renewcommand{\empiricaldir}{d_plot/output/preview}%
+    \input{\empiricaldir/empirical.tex}\empiricaltrue}{}
+\fi
+\newcommand{\empiricalplot}[1]{\par\noindent\includegraphics[width=\linewidth]{\empiricaldir/#1.pdf}\par}
 \newcommand{\plotfile}[1]{\par\noindent\includegraphics[width=\linewidth]{d_plot/output/#1.pdf}\par}
-\newcommand{\detail}[1]{{\Lato\ifresults\posterfont{28}{32}\else\posterfont{32}{39}\fi\color{Body}#1\par}}
-\newcommand{\subhead}[2]{\par\ifresults\vspace{0.65cm}\else\vspace{1.12cm}\fi\topic{#1}{#2}}
-\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifresults\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Paper}\(\displaystyle #1\)\par}\vspace{0.5cm}}
+\newcommand{\detail}[1]{{\Lato\ifempirical\posterfont{28}{32}\else\posterfont{32}{39}\fi\color{Body}#1\par}}
+\newcommand{\subhead}[2]{\par\ifempirical\vspace{0.65cm}\else\vspace{1.12cm}\fi\topic{#1}{#2}}
+\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifempirical\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Paper}\(\displaystyle #1\)\par}\vspace{0.5cm}}
 
 % Three permutations of seven illustrative annual counts.
 \newcommand{\orders}{%
@@ -214,15 +226,21 @@
   \detail{Fix the total \(S_i=\sum_t Y_i(t)\). The probability that a given
     paper appears in year \(t\) no longer depends on \(P_i\).}
   \mathrow{p_t=\frac{a_t P_i}{\sum_j a_j P_i}=\frac{a_t}{\sum_j a_j}.}
-  \ifresults
-    \plotfile{timing}
+  \ifempirical
+    \empiricalplot{burstiness}
     \detail{Of \FacultyN{} AARC faculty, \BurstN{} had seven years of follow-up
     and a positive total. The busiest three consecutive years account for
     \PeakShare{} on average, versus \ShuffleShare{} after shuffling years within careers (\(p=\BurstP\)).}
-    \vspace{.5cm}
-    \detail{The mean product of adjacent standardized residuals is \Adjacent{},
-    versus \NullMean{} when we redistribute held-out totals according to
-    \(p_t\) (\(p=\TimingP\)).}
+    \ifresults
+      \vspace{.5cm}
+      \detail{The mean product of adjacent standardized residuals is \Adjacent{},
+      versus \NullMean{} when we redistribute held-out totals according to
+      \(p_t\) (\(p=\TimingP\)).}
+    \else
+      \vspace{.5cm}
+      \detail{Shuffling preserves each researcher's seven annual counts. We
+        change their order and find the busiest three-year period anew.}
+    \fi
   \else
     \subhead{Apricot}{Do publications come in bursts?}
     \detail{We follow 92,527 faculty in AARC. The busiest three consecutive years
@@ -237,19 +255,19 @@
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
   \sectiontitle{Mint}{02\quad EMPIRICAL DYNAMICS}{Who stays prolific?}
-  \detail{We follow \ifresults\CompleteN{} faculty with complete 12-year
-    histories\else faculty with 12 years of follow-up\fi. We rank researchers
+  \detail{We rank \ifempirical\CompleteN{} \fi faculty with 12 years of follow-up
     by annual publication count. How much does rank at entry tell us about
     rank eleven years later? What if we look back only three years?}
-  \ifresults
-    \plotfile{dynamics}
+  \ifempirical
+    \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
     \detail{\textcolor{Mint}{\textbf{Rank persistence.}} At career age 11,
       Spearman's \(\rho\) is \StartRank{} with rank at entry, \LagFive{} with
       rank five years earlier and \LagThree{} with rank three years earlier.}
     \vspace{.55cm}
-    \detail{\textcolor{Mint}{\textbf{Reentry.}} After one year without a paper,
-      \GapOne{} publish the following year. After three consecutive years
-      without a paper, \GapThree{} do. We count gaps following publication.}
+    \detail{\textcolor{Mint}{\textbf{Reentry.}} \ifresults We count gaps following publication in the same cohort.%
+      \else We include shorter careers, counting gaps after publication only when we observe the following year.\fi{}
+      The probability of publishing next year is \GapOne{} after one inactive
+      year and \GapThree{} after three.}
   \else
     \subhead{Mint}{Rank persistence}
     \detail{Relative rank persists for over a decade. At career age 11, rank
@@ -266,21 +284,15 @@
   \fi
 
   \subhead{Mint}{Does this year's count suffice?}
+  \detail{We estimate a transition matrix \(T_{t,t+1}\) at each career age \(t\).
+    If annual output is first-order Markov, the one-year matrices must
+    satisfy the Chapman--Kolmogorov equation,}
+  \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
   \ifresults
-    \sidebyside{.52}{%
-      \detail{For a first-order Markov process, the one-year transition matrices
-        must satisfy the Chapman--Kolmogorov equation.}
-      \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}}
-      \detail{We test the two-year discrepancy by shuffling continuations among
-        researchers of equal age and output (\(p=\CkP\)).}
-    }{.47}{%
-      \plotfile{transitions}
-    }
+    \detail{We test the discrepancy between observed and predicted two-year
+      transitions by shuffling continuations among researchers of equal
+      age and output (\(p=\CkP\)).}
   \else
-    \detail{Career age and gap length can covary. To account for age,
-      we estimate a transition matrix \(T_{t,t+1}\) at each age \(t\).
-      A first-order Markov model must satisfy the Chapman--Kolmogorov equation,}
-    \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
     \detail{Composing one-year transitions fails to recover the observed
       two-year transitions. Earlier output carries information about
       subsequent productivity even given this year's count.}
@@ -336,9 +348,9 @@
        \mathrm{Lognormal}(a_k+b_k\log y,s_k^2),&y>0.
     \end{cases}}
   \detail{In stage \(k\), H-AR(1) gives the same reentry rate \(\pi_k\) after
-    one or three zeros.\ifresults{} Pooled estimates are \HarOne{} and \HarThree{},
+    one or three inactive years.\ifresults{} Pooled estimates are \HarOne{} and \HarThree{},
     versus \GapOne{} and \GapThree{} observed.%
-    \else Pooling career stages can obscure this restriction. Can we
+    \else{} Pooling career stages can obscure this restriction. Can we
     distinguish the two researchers even within the same stage?\fi}
 
   \subhead{Apricot}{What does earlier output predict?}
@@ -346,7 +358,7 @@
     history to both equations. Let \(X_t=\log(1+Y_t)\).}
   \mathrow{H_t=\frac{\sum_{j=0}^{t-1}\rho^{t-1-j}X_j}
                       {\sum_{j=0}^{t-1}\rho^{t-1-j}},\quad H_0=0.}
-  \ifresults\else\resizebox{.97\linewidth}{!}{\memorydiagram}\par\fi
+  \ifresults\else\resizebox{.97\linewidth}{!}{\memorydiagram}\par\vspace{.55cm}\fi
   \detail{Write \(w_t=\mathbf 1\{Y_t>0\}\) and \(z_t=(1,X_t,w_t,H_t)^\top\).}
   \mathrow{\begin{aligned}
     \mathrm{logit}\,\Pr(w_{t+1}=1\mid z_t)&=\boldsymbol\beta_k^\top z_t,\\
@@ -361,6 +373,14 @@
     career age, a paper three years ago contributes \(\rho^2\) times as
     much to \(H_t\) as a paper last year.}
 
+  \ifresults\else
+    \ifempirical
+      \vspace{.7cm}
+      \detail{Two researchers with the same current count can thus have
+        different probabilities of publishing next year. The same history
+        also informs how much they publish if they do return.}
+    \fi
+  \fi
   \subhead{Apricot}{Returning to Shockley}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par

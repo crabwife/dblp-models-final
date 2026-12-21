@@ -2,7 +2,7 @@
 
 Dynamics Days 2027 · 48 × 36 in landscape (121.92 × 91.44 cm) · [methods preview](poster.pdf)
 
-The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The public preview gives the argument and qualitative findings. The full build adds five vector figures, fitted values and a comparison table. The three permutations of twelve papers, the header and the memory diagram are illustrations.
+The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The public preview gives the argument and qualitative findings. The full build adds three empirical plots, two model figures, fitted values and a comparison table. The Chapman–Kolmogorov test appears as an equation and a permutation p-value. The three permutations of twelve papers, the header and the memory diagram are illustrations.
 
 ## Build from this directory
 
@@ -20,7 +20,8 @@ AARC_PANEL=/path/to/panel.csv make full
 
 - `make full` runs the pipeline and builds the ignored `poster-results.pdf`.
 - `make figures` or Run All in `run.ipynb` from this directory runs the same four notebooks in order. Input symlinks resolve relative to the checkout. Each stage receives its own namespace.
-- The last notebook writes `d_plot/output/ready.tex` after all plots and the comparison table. If you have figures from an earlier checkout, run `make full` to regenerate them. An older marker without the table selects the methods preview. Recompile `poster.tex` in the editor to use those results. The runner clears that marker on startup. Removing only that marker restores the methods layout.
+- The last notebook writes `d_plot/output/ready.tex` after all plots and the comparison table. If you have figures from an earlier checkout, run `make full` to regenerate them. A marker from before the separate empirical plots cannot activate the results layout. Recompile `poster.tex` in the editor to use those results. The runner clears that marker on startup. Removing the marker restores the preview.
+- For a local preview with only the three empirical plots, extract the supplied preview bundle inside `dd_poster`. It places three PDFs and `empirical.tex` in `d_plot/output/preview/`. Run `make` with no current results marker. This preview includes eligible gaps from shorter careers. The full build takes precedence and restricts reentry to complete careers for comparison with the simulations.
 - Keep inputs, intermediate cohorts and outputs local. The original template tracks `poster.pdf` and some TeX build products. Review staged files before publishing a local build.
 
 ## Analyses
@@ -32,22 +33,22 @@ The seed is 63. The run settings live in `config.json`. Check the sample counts 
 | `a_import` | A seven-year cohort with a positive total and a separate complete 12-year cohort including zero totals. No identifier is exported. |
 | `b_dynamics` | Burst concentration, fixed-total timing test, rank correlations, Chapman–Kolmogorov residuals and simulation references. |
 | `c_models` | Four new AARC fits and simulated 12-year histories summarized by Q–Q coordinates, rank, reentry, zero mass and moments. |
-| `d_plot` | `timing.pdf`, `dynamics.pdf`, `transitions.pdf`, `totals.pdf`, `comparison.pdf`, RMS gaps and the caption macros. |
+| `d_plot` | `burstiness.pdf`, `rank_persistence.pdf`, `reentry.pdf`, `totals.pdf`, `comparison.pdf`, RMS gaps and the caption macros. |
 
 ### Reading the figures
 
-1. `timing.pdf` compares publication bursts with shuffled careers and adjacent residuals with the fixed-total null.
-2. `dynamics.pdf` shows empirical rank correlations with entry and three and five years earlier, alongside reentry by gap length.
-3. `transitions.pdf` shows the observed two-year transition probabilities minus the Chapman–Kolmogorov prediction.
+1. `burstiness.pdf` shows the share of faculty whose busiest three consecutive years account for at least the indicated fraction of their first seven years' publications. The comparison shuffles annual counts within each career.
+2. `rank_persistence.pdf` shows Spearman correlations with entry and with ranks three and five years earlier.
+3. `reentry.pdf` shows the probability of publishing next year after one to five consecutive inactive years following publication.
 4. `totals.pdf` compares standardized log positive totals for the data, the fixed-rate benchmark and GRW. Mean and standard deviation ratios use all totals, including zeros. Each simulated statistic is averaged across ensembles before division by its observed counterpart.
 5. `comparison.pdf` overlays all four models and the data. The table reports the simulated-to-observed mean ratio and three root mean square errors. The sentence comparing SE-Hurdle-S with H-AR(1) uses the rank and reentry errors at the precision shown in the table.
 
 ### Timing and dynamics
 
-- For each positive seven-year history, maximize the fraction of output in three consecutive years. Recompute the maximum after each within-person permutation. Plot the cumulative distributions at 2.5 percentage point intervals. The statistic uses unbinned shares.
+- For each positive seven-year history, maximize the fraction of output in three consecutive years. Recompute the maximum after each within-person permutation. Plot the fraction at or above each lower bin edge at 2.5 percentage point intervals. The statistic uses unbinned shares.
 - The fixed-factor benchmark adds an explicit independent Poisson observation process to [Shockley (1957)](https://doi.org/10.1109/JRPROC.1957.278364). For the timing test only, estimate relative age weights on 80% of complete histories. Reallocate each held-out positive total using those multinomial probabilities. Compare mean adjacent products of standardized residuals to their simulated distribution. This one-sided plug-in test treats the estimated profile as fixed.
 - Rank correlations use average ties. Reentry is the probability of positive output next year for a gap of exactly 1–5 consecutive zeros following publication. Omit gaps without an observed next year. Suppress estimates with fewer than 30 observations at risk. The pooled age and duration composition may vary with gap length.
-- The poster uses a new age-specific Chapman–Kolmogorov test. For each starting age, compose transitions through **exact** middle-year counts. Bin only the endpoints into 0, 1, 2–3, 4–7, 8–15 and 16+. Pool observed and expected counts over ages, normalize by start-bin support, and display the signed difference in percentage points. The test statistic is the start-frequency-weighted sum of squared row residuals. Reassign successors within exact counts independently at each age, preserving every adjacent transition table. A discrepancy can also arise from unobserved heterogeneity. Agreement alone cannot establish the Markov property.
+- The poster uses a new age-specific Chapman–Kolmogorov test. For each starting age, compose transitions through **exact** middle-year counts. Bin only the endpoints into 0, 1, 2–3, 4–7, 8–15 and 16+. Pool observed and expected counts over ages, normalize by start-bin support, and save the signed differences as proportions in `b_dynamics/output/ck.csv`. No heatmap is generated. The test statistic is the start-frequency-weighted sum of squared row residuals. Reassign successors within exact counts independently at each age, preserving every adjacent transition table. A discrepancy can also arise from unobserved heterogeneity. Agreement alone cannot establish the Markov property.
 - All three upper-tail Monte Carlo tests include ties and use (exceedances + 1)/(draws + 1) with 999 draws by default.
 
 ### Model comparison
