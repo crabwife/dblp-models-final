@@ -281,9 +281,9 @@
   \fi
 
   \subhead{Teal}{Departures from lognormality}
-  \detail{We are particularly interested in the word \emph{approximately}.
-    For standardized logs \(L\) of positive twelve-year totals we
-    compute Q--Q residuals \(D(p)=Q_L(p)-\Phi^{-1}(p)\).}
+  \detail{For standardized logs \(L\) of positive twelve-year totals,
+    the Q--Q residual is \(D(p)=Q_L(p)-\Phi^{-1}(p)\). Scramble the
+    years within each career and every residual stays put.}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par
     \detail{GRW departs from lognormality in the opposite direction at
@@ -314,7 +314,7 @@
        \mathrm{Lognormal}(a_k+b_k\log y,s_k^2),&y>0.
     \end{cases}}
   \detail{We estimate a reentry probability
-    \(\pi_k\) and given both scientists, by virtue of their common
+    \(\pi_k\) and give both scientists, by virtue of their common
     career stage, precisely the same one.\ifresults{} Pooling stages, we obtain \HarOne{} and
     \HarThree{} after one and three years, compared with \GapOne{}
     and \GapThree{} empirically.%
@@ -342,14 +342,15 @@
     exactly two years earlier. By the end of their seventh year, then,
     \(H_6^{(3)}=\rho^2 H_6^{(2)}\).}
 
-  \subhead{Rust}{Cumulative and temporal regularities}
+  \subhead{Rust}{Approximately lognormal, again}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par
-    \detail{SE-Hurdle-S still underestimates reentry after a single year
-      (\SEOne{}) and overestimates it after three (\SEThree{}).
-      We more closely recover rank persistence, reentry and
-      even the empirical departures from lognormality (RMS difference
-      \HistoryQQ{} vs.\ \WalkQQ{} for GRW across percentiles 1--99).}
+    \detail{SE-Hurdle-S more closely recovers rank persistence and
+      reentry, though we still underestimate reentry after one year
+      (\SEOne{}) and overestimate it after three (\SEThree{}).
+      Across percentiles 1--99, the RMS difference between simulated
+      and empirical Q--Q residuals falls from \WalkQQ{} for GRW to
+      \HistoryQQ{} for SE-Hurdle-S.}
     \vspace{.55cm}
     {\Lato\posterfont{28}{34}\color{Ink}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -362,19 +363,22 @@
     \vspace{.45cm}
     \detail{Mean ratio is simulated over observed. Other columns give RMS errors.}
   \else
-    \detail{By Shockley's criterion of approximate cumulative
-      lognormality, we would have had little reason to pursue the matter
-      past GRW. We find considerable differences, however, in how closely
-      the models recover rank persistence, reentry and even the departures
-      from lognormality we observe empirically.}
+    \detail{Had we been satisfied with approximate lognormality, we
+      could have stopped at GRW. We went on to model rank persistence
+      and reentry, and found that SE-Hurdle-S also more closely
+      reproduced the empirical Q--Q residuals.}
   \fi
 \end{minipage}
 
 \vskip 0pt plus 1filll
 \hairline
-\vspace{1.15cm}
-{\Raleway\bfseries\posterfont{54}{64}\color{Ink}%
+\vspace{.65cm}
+{\centering\Lato\posterfont{39}{46}\color{Ink}%
+  In attempting to account for the \textbf{temporal regularities} of scientific productivity,
+  we find ourselves better able to account for even the \textbf{irregularities} of its cumulative distribution.\par}
+\vspace{.35cm}
+{\centering\Raleway\bfseries\posterfont{50}{57}\color{Ink}%
   We can recover \textcolor{Teal}{the disparities Shockley observed} without presuming fixed differences in scientific ability.\par}
-\vspace*{1.55cm}
+\vspace*{1cm}
 \end{frame}
 \end{document}
