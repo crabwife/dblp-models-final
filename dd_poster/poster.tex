@@ -181,28 +181,28 @@
 \noindent
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Apricot}{01\quad THE OBSERVATION}{What does a total tell us?}
-  \detail{William Shockley (1957) found roughly lognormal publication totals
-    over fixed periods. He proposed that each researcher's publication rate
-    \(F_i\) was the product of \(m\) stable, positive traits of “scientific ability.”}
-  \mathrow{F_i=\prod_{\ell=1}^{m} f_{i\ell}
-    \quad\Longrightarrow\quad \log F_i=\sum_{\ell=1}^{m}\log f_{i\ell}.}
-  \detail{Suppose the \(\log f_{i\ell}\) are independent and identically
-    distributed across traits, with finite variance. For large \(m\), the
-    central limit theorem gives an approximately normal distribution for
-    \(\log F_i\). Thus \(F_i\) is approximately lognormal, as is expected
+  \sectiontitle{Apricot}{01\quad THE OBSERVATION}{What do totals tell us?}
+  \detail{Nobel Prizewinning physicist William Shockley (1957) found roughly lognormal publication totals over fixed periods. He proposed that each researcher's publication rate $P_i$ was the product of $N$ stable, positive traits $F$ of “scientific ability.”}
+  \mathrow{P_i=\prod_{n=1}^{N} F_{in}
+    \quad\Longrightarrow\quad 
+    \log P_i = \sum_{n=1}^{N} \log F_{in}.
+  }
+  \detail{Suppose the $\log F_{in}$ are independent and identically
+    distributed across traits, with finite variance. For large $N$, the
+    CLT gives an approximately normal distribution for
+    $\log P_i$; so, $P_i$ is approximately lognormal, and so is expected
     output over a fixed period.}
 
-  \subhead{Apricot}{Where did we need stability?}
-  \detail{Nowhere in the central limit argument. Take two seven-year periods. Randomly
+  \subhead{Apricot}{Where did we need stable traits?}
+  \detail{Nowhere. Suppose two seven-year periods. Randomly
     permuting the names on the second set of totals preserves both
-    distributions exactly, yet the expected rank correlation is zero.
-    Lognormality alone cannot tell us whether the same researchers stay prolific.}
+    distributions exactly, but the expected rank correlation is zero.
+    Lognormality alone cannot ascertain whether the same researchers stay prolific.}
   \subhead{Apricot}{Three ways to publish twelve papers}
   \resizebox{.99\linewidth}{!}{\orders}\par
   \detail{Permuting years within a career also preserves the total.}
 
-  \subhead{Apricot}{When do fixed traits produce papers?}
+  \subhead{Apricot}{When does stable talent produce papers?}
   \detail{Shockley did not specify when papers appear. We give all researchers
     a common career-age profile \(a_t\). Given \(F_i\), we draw annual
     publication counts independently.}
