@@ -92,7 +92,7 @@
 % Only show estimates after the last notebook finishes.
 \newif\ifresults
 \IfFileExists{d_plot/output/ready.tex}{\input{d_plot/output/ready.tex}%
-  \ifdefined\EmpiricalPlots\resultstrue\else
+  \ifdefined\QQDirection\resultstrue\else
     \PackageWarningNoLine{ddposter}{Rebuild figures with make full for the model comparisons}%
   \fi}{\resultsfalse}
 
@@ -255,9 +255,7 @@
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
   \sectiontitle{Mint}{02\quad EMPIRICAL DYNAMICS}{Who stays prolific?}
-  \detail{We rank \ifempirical\CompleteN{} \fi faculty with 12 years of follow-up
-    by annual publication count. How much does rank at entry tell us about
-    rank eleven years later? What if we look back only three years?}
+  \detail{We rank \ifempirical\CompleteN{} \fi faculty by annual output over 12 years.}
   \ifempirical
     \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
     \detail{\textcolor{Mint}{\textbf{Rank persistence.}} At career age 11,
@@ -284,17 +282,14 @@
   \fi
 
   \subhead{Mint}{Does this year's count suffice?}
-  \detail{We estimate a transition matrix \(T_{t,t+1}\) at each career age \(t\).
-    If annual output is first-order Markov, the one-year matrices must
-    satisfy the Chapman--Kolmogorov equation,}
+  \detail{For a first-order Markov process, the transition matrices satisfy}
   \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
   \ifresults
-    \detail{We test the discrepancy between observed and predicted two-year
-      transitions by shuffling continuations among researchers of equal
-      age and output (\(p=\CkP\)).}
+    \detail{We test this Chapman--Kolmogorov relation by shuffling continuations
+      among researchers of equal age and output (\(p=\CkP\)).}
   \else
-    \detail{Composing one-year transitions fails to recover the observed
-      two-year transitions. Earlier output carries information about
+    \detail{The observed two-year transitions depart from this Chapman--Kolmogorov
+      prediction. Earlier output carries information about
       subsequent productivity even given this year's count.}
   \fi
 
@@ -306,36 +301,39 @@
     Y_{t+1}&=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\},\\
     Z_t&\sim\mathcal N(\mu_k,\sigma_k^2)\quad\text{independently.}
   \end{aligned}}
-  \detail{Before clipping, the log increments add. Shockley, however, measured
-    a sum of \emph{outputs}. How well does the walk recover the distribution of that sum?}
   \ifresults
-    \sidebyside{.46}{%
-      \plotfile{totals}
-    }{.52}{%
-      \detail{For positive totals, a straight line suggests lognormality.
-        The walk gives \WalkMean{} times the observed mean and
-        \WalkSpread{} times the observed standard deviation of all totals.
-        Rank correlations between ages 0 and 11 are \WalkRank{} for GRW
-        and \StartRank{} empirically.}
-    }
+    \detail{GRW gives \WalkMean{} times the observed mean and \WalkSpread{}
+      times the observed standard deviation of 12-year totals. Its rank
+      correlation between ages 0 and 11 is \WalkRank{}, versus \StartRank{} empirically.}
+  \else
+    \detail{The product determines annual output. Shockley measured its
+      sum over years. The walk can produce approximately lognormal totals
+      while substantially overestimating their mean.}
+  \fi
+  \subhead{Mint}{Where do the Q--Q curves bend?}
+  \detail{For standardized logs \(L\) of positive 12-year totals, the Q--Q residual
+    \(D(p)=Q_L(p)-\Phi^{-1}(p)\) is the signed departure from the diagonal.}
+  \ifresults
+    \includegraphics[width=\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par
+    \detail{From the median to the 99th percentile, the empirical residual
+      goes from \(\DataMedian\) to \(\DataUpper\). \QQDirection{}, from
+      \(\WalkMedian\) to \(\WalkUpper\).}
   \else
     \vspace{.55cm}
-    \detail{The walk can recover approximate cumulative lognormality while
-      substantially overestimating mean output. Even when the mean log
-      increment is zero, the expected growth factor exceeds one.}
-    \mathrow{\mathbb E[e^{Z_t}]=e^{\mu_k+\sigma_k^2/2}.}
+    \detail{A positive residual places that quantile above the lognormal
+      prediction. Two nearly linear Q--Q curves can depart from the
+      diagonal in opposite directions. Does the walk reproduce the
+      departures we observe?}
+    \vspace{.55cm}
+    \detail{Earlier shocks affect \(Y_t\), but given \(Y_t\) and career age
+      the walk retains no further information about the past.}
   \fi
-  \vspace{.55cm}
-  \detail{In the walk, earlier shocks can affect \(Y_t\). Once we know \(Y_t\)
-    and career age, however, the entire preceding history tells us nothing
-    further about \(Y_{t+1}\).}
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
   \sectiontitle{Apricot}{03\quad HURDLE MODELS}{What happens at zero?}
-  \detail{The walk restarts from zero if \(Z_t>0\). Why should the same shock
-    govern reentry and growth? In a first-order hurdle model, H-AR(1),
-    we first ask whether a researcher publishes.}
+  \detail{At zero, GRW restarts if \(Z_t>0\), regardless of gap length.
+    In a first-order hurdle model, H-AR(1), we separate reentry from growth.}
   \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
     \begin{cases}
        \pi_k,&y=0,\\
@@ -369,8 +367,7 @@
     (\(\hat\rho=\FittedDecay\))\fi. Each additional zero discounts earlier output.}
 
   \vspace{.55cm}
-  \detail{Suppose each researcher has published just one paper. At the same
-    career age, a paper three years ago contributes \(\rho^2\) times as
+  \detail{At the same career age, a lone paper three years ago contributes \(\rho^2\) times as
     much to \(H_t\) as a paper last year.}
 
   \ifresults\else
@@ -384,7 +381,10 @@
   \subhead{Apricot}{Returning to Shockley}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par
-    \detail{SE-Hurdle-S gives \SEOne{} and \SEThree{} for the same two gaps. \HistoryFit{}}
+    \detail{SE-Hurdle-S gives reentry probabilities of \SEOne{} and \SEThree{} after one
+      and three inactive years. Across percentiles 1--99, the root mean square
+      gap from the empirical Q--Q residual curve is \HistoryQQ{} for
+      SE-Hurdle-S and \WalkQQ{} for GRW.}
     \vspace{.55cm}
     {\Lato\posterfont{28}{34}\color{Paper}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -395,14 +395,12 @@
       \bottomrule
     \end{tabular*}\par}
     \vspace{.45cm}
-    \detail{Mean ratio compares simulated to observed totals. We report root
-    mean square errors for Q--Q, rank and reentry curves.}
+    \detail{Mean ratio is simulated over observed. Other entries are RMS gaps.}
   \else
-    \detail{We simulate 12-year careers from the same initial draws for all
-      three temporal models. Several processes recover approximately
-      lognormal totals. SE-Hurdle-S also recovers
-      persistence in relative rank and the dependence of reentry on time
-      since the last publication.}
+    \detail{Several models recover approximately lognormal totals.
+      Which also recovers the departures from lognormality? We compare
+      simulated and empirical Q--Q residuals at percentiles 1 through 99,
+      along with rank persistence and reentry.}
   \fi
 \end{minipage}
 

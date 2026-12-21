@@ -2,7 +2,7 @@
 
 Dynamics Days 2027 · 48 × 36 in landscape (121.92 × 91.44 cm) · [methods preview](poster.pdf)
 
-The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The public preview gives the argument and qualitative findings. The full build adds three empirical plots, two model figures, fitted values and a comparison table. The Chapman–Kolmogorov test appears as an equation and a permutation p-value. The three permutations of twelve papers, the header and the memory diagram are illustrations.
+The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The tracked PDF shows the most recent poster results. Compiling without local outputs gives the methods preview. The full build adds three empirical plots, two model figures, fitted values and a comparison table. The Chapman–Kolmogorov test appears as an equation and a permutation p-value. The three permutations of twelve papers, the header and the memory diagram are illustrations.
 
 ## Build from this directory
 
@@ -20,7 +20,7 @@ AARC_PANEL=/path/to/panel.csv make full
 
 - `make full` runs the pipeline and builds the ignored `poster-results.pdf`.
 - `make figures` or Run All in `run.ipynb` from this directory runs the same four notebooks in order. Input symlinks resolve relative to the checkout. Each stage receives its own namespace.
-- The last notebook writes `d_plot/output/ready.tex` after all plots and the comparison table. If you have figures from an earlier checkout, run `make full` to regenerate them. A marker from before the separate empirical plots cannot activate the results layout. Recompile `poster.tex` in the editor to use those results. The runner clears that marker on startup. Removing the marker restores the preview.
+- The last notebook writes `d_plot/output/ready.tex` after all plots and the comparison table. If you have figures from an earlier checkout, run `make full` to regenerate them. Older markers without Q–Q residuals select the preview. Recompile `poster.tex` in the editor to use those results. The runner clears that marker on startup. Removing the marker restores the preview.
 - For a local preview with only the three empirical plots, extract the supplied preview bundle inside `dd_poster`. It places three PDFs and `empirical.tex` in `d_plot/output/preview/`. Run `make` with no current results marker. This preview includes eligible gaps from shorter careers. The full build takes precedence and restricts reentry to complete careers for comparison with the simulations.
 - Keep inputs, intermediate cohorts and outputs local. The original template tracks `poster.pdf` and some TeX build products. Review staged files before publishing a local build.
 
@@ -33,15 +33,21 @@ The seed is 63. The run settings live in `config.json`. Check the sample counts 
 | `a_import` | A seven-year cohort with a positive total and a separate complete 12-year cohort including zero totals. No identifier is exported. |
 | `b_dynamics` | Burst concentration, fixed-total timing test, rank correlations, Chapman–Kolmogorov residuals and simulation references. |
 | `c_models` | Four new AARC fits and simulated 12-year histories summarized by Q–Q coordinates, rank, reentry, zero mass and moments. |
-| `d_plot` | `burstiness.pdf`, `rank_persistence.pdf`, `reentry.pdf`, `totals.pdf`, `comparison.pdf`, RMS gaps and the caption macros. |
+| `d_plot` | `burstiness.pdf`, `rank_persistence.pdf`, `reentry.pdf`, `totals.pdf`, `comparison.pdf`, `qq_residuals.csv`, RMS gaps and the caption macros. |
 
 ### Reading the figures
 
 1. `burstiness.pdf` shows the share of faculty whose busiest three consecutive years account for at least the indicated fraction of their first seven years' publications. The comparison shuffles annual counts within each career.
 2. `rank_persistence.pdf` shows Spearman correlations with entry and with ranks three and five years earlier.
 3. `reentry.pdf` shows the probability of publishing next year after one to five consecutive inactive years following publication.
-4. `totals.pdf` compares standardized log positive totals for the data, the fixed-rate benchmark and GRW. Mean and standard deviation ratios use all totals, including zeros. Each simulated statistic is averaged across ensembles before division by its observed counterpart.
-5. `comparison.pdf` overlays all four models and the data. The table reports the simulated-to-observed mean ratio and three root mean square errors. The sentence comparing SE-Hurdle-S with H-AR(1) uses the rank and reentry errors at the precision shown in the table.
+4. `totals.pdf` pairs the normal Q–Q plot with signed departures from the diagonal for observed, fixed-rate and GRW totals. The caption contrasts the median and 99th percentile. Mean and standard deviation ratios use all totals, including zeros.
+5. `comparison.pdf` overlays all four models and the data. The table reports the simulated-to-observed mean ratio and three root mean square gaps from the empirical curves.
+
+### Q–Q residuals
+
+For each source and simulation replicate, take the log of positive 12-year totals and standardize using the sample standard deviation. At each percentile from 1 to 99, subtract the standard normal quantile from the corresponding standardized log quantile. A positive residual places that quantile above the reference line. The steps in the empirical lower tail reflect tied publication counts.
+
+`d_plot/output/qq_residuals.csv` contains the observed and ensemble-averaged model residuals. The table's Q–Q column measures the root mean square difference between each model's mean residual curve and the observed curve. Subtracting the same normal quantile from both curves leaves the original gap unchanged. A model with a smaller gap better reproduces the empirical departures, even if a different model is closer to the diagonal. The poster uses AARC years 0–11 throughout this comparison. The manuscript's DBLP analysis uses years 17–20 separately.
 
 ### Timing and dynamics
 
