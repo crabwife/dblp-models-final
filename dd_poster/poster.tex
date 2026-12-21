@@ -38,16 +38,16 @@
 \setbeamertemplate{headline}{}
 \setbeamertemplate{footline}{}
 \setbeamersize{text margin left=4cm,text margin right=4cm}
-\title{The dynamics of scientific productivity}
+\title{Unequal Scientific Productivity Emerges from Stochastic Temporal Processes}
 % Manuscript order. The presenter is in bold.
 \newcommand{\affmark}[1]{\textsuperscript{\textcolor{Rust}{#1}}}
 \author[Magid et al.]{Samantha L. Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, Sam Zhang}
 \newcommand{\posterbyline}{%
-  \textbf{Samantha L. Magid}\affmark{1,*}\hfill
+  \textbf{Samantha L. Magid}\affmark{1}\hfill
   Aanjaneya Kumar\affmark{3}\hfill
   Daniel B. Larremore\affmark{3,4}\hfill
   Aaron Clauset\affmark{3,4}\hfill
-  Sam Zhang\affmark{1,2,3,4,*}}
+  Sam Zhang\affmark{1,2,3,4}}
 
 % Two rows of institutional marks, scaled to their wordmarks.
 \newcommand{\logopair}[4]{%
@@ -136,8 +136,9 @@
 \noindent
 \begin{minipage}[c]{0.736\linewidth}
   \raggedright
-  {\Raleway\bfseries\posterfont{104}{110}\color{Ink}The dynamics of\hspace{0.22em}\textcolor{Teal}{scientific productivity}\par}
-  \vspace{0.65cm}
+  {\Raleway\bfseries\addfontfeatures{FakeBold=0.5}\posterfont{64}{70}\color{Ink}%
+    \resizebox{\linewidth}{!}{Unequal Scientific Productivity Emerges from \textcolor{Teal}{Stochastic Temporal Processes}}\par}
+  \vspace{0.5cm}
   {\Lato\posterfont{44}{53}\color{Ink}\posterbyline\par}
   \vspace{0.53cm}
   {\Lato\posterfont{32}{40}\color{Body}%
@@ -148,7 +149,7 @@
     \end{minipage}%
     \begin{minipage}[t]{0.50\linewidth}
       \raggedright
-      \affmark{3}\,Santa Fe Institute\hspace{4cm}\affmark{*}\,Equal contribution\\
+      \affmark{3}\,Santa Fe Institute\\
       \affmark{4}\,Department of Computer Science, University of Colorado Boulder
     \end{minipage}\par}
 \end{minipage}\hfill%
