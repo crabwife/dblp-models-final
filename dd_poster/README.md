@@ -1,6 +1,6 @@
 # The dynamics of scientific productivity
 
-Dynamics Days 2027 · A0 landscape · [methods preview](poster.pdf)
+Dynamics Days 2027 · 48 × 36 in landscape (121.92 × 91.44 cm) · [methods preview](poster.pdf)
 
 The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The public preview gives the argument and qualitative findings. The full build adds four vector figures, fitted values and a comparison table. The three permutations of twelve papers, the header and the memory diagram are illustrations.
 

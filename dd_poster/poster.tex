@@ -3,7 +3,8 @@
 % Build with latexmk -xelatex poster.tex
 
 \documentclass[final]{beamer}
-\usepackage[size=custom,width=118.9,height=84.1,scale=1.0]{beamerposter}
+% 48 in wide by 36 in high, in cm for beamerposter
+\usepackage[size=custom,width=121.92,height=91.44,scale=1.0]{beamerposter}
 \usetheme{gemini}
 \usecolortheme{gemini}
 \usepackage{graphicx,booktabs,tikz,anyfontsize}
@@ -181,20 +182,30 @@
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
   \sectiontitle{Apricot}{01\quad THE OBSERVATION}{What does a total tell us?}
-  \detail{William Shockley (1957) attributed roughly lognormal publication totals
-    over fixed periods to a product of stable traits of “scientific ability.”}
-  \mathrow{F_i=\prod_{\ell=1}^{m} f_{i\ell},
-    \qquad \log F_i=\sum_{\ell=1}^{m}\log f_{i\ell}}
-  \detail{Both the observation and its explanation remain in scientific currency.
-    But in what order did these papers appear?}
+  \detail{William Shockley (1957) found roughly lognormal publication totals
+    over fixed periods. He proposed that each researcher's publication rate
+    \(F_i\) was the product of \(m\) stable, positive traits of “scientific ability.”}
+  \mathrow{F_i=\prod_{\ell=1}^{m} f_{i\ell}
+    \quad\Longrightarrow\quad \log F_i=\sum_{\ell=1}^{m}\log f_{i\ell}.}
+  \detail{Suppose the \(\log f_{i\ell}\) are independent and identically
+    distributed across traits, with finite variance. For large \(m\), the
+    central limit theorem gives an approximately normal distribution for
+    \(\log F_i\). Thus \(F_i\) is approximately lognormal, as is expected
+    output over a fixed period.}
+
+  \subhead{Apricot}{Where did we need stability?}
+  \detail{Nowhere in the central limit argument. Take two seven-year periods. Randomly
+    permuting the names on the second set of totals preserves both
+    distributions exactly, yet the expected rank correlation is zero.
+    Lognormality alone cannot tell us whether the same researchers stay prolific.}
   \subhead{Apricot}{Three ways to publish twelve papers}
   \resizebox{.99\linewidth}{!}{\orders}\par
-  \detail{Rearranging seven years of output \(Y_i(t)\) leaves the total unchanged.}
+  \detail{Permuting years within a career also preserves the total.}
 
   \subhead{Apricot}{When do fixed traits produce papers?}
-  \detail{Shockley did not specify a timing process. We give each researcher
-    a fixed lognormal factor \(F_i\) and all researchers a common career-age
-    profile \(a_t\). Conditional on \(F_i\), we draw annual counts independently.}
+  \detail{Shockley did not specify when papers appear. We give all researchers
+    a common career-age profile \(a_t\). Given \(F_i\), we draw annual
+    publication counts independently.}
   \mathrow{Y_i(t)\mid F_i\sim\mathrm{Poisson}(a_t F_i)}
   \detail{Fix the total \(S_i=\sum_t Y_i(t)\). The probability that a given
     paper appears in year \(t\) no longer depends on \(F_i\).}
@@ -202,12 +213,12 @@
   \ifresults
     \plotfile{timing}
     \detail{Of \FacultyN{} AARC faculty, \BurstN{} had seven years of follow-up
-    and a positive total. Their busiest three years in a row account for
+    and a positive total. The busiest three consecutive years account for
     \PeakShare{} on average, versus \ShuffleShare{} after shuffling years within careers (\(p=\BurstP\)).}
     \vspace{.5cm}
-    \detail{How closely do adjacent years resemble one another? The mean product
-    of adjacent standardized residuals is \Adjacent{}, versus \NullMean{}
-    when we redistribute held-out totals according to \(p_t\) (\(p=\TimingP\)).}
+    \detail{The mean product of adjacent standardized residuals is \Adjacent{},
+    versus \NullMean{} when we redistribute held-out totals according to
+    \(p_t\) (\(p=\TimingP\)).}
   \else
     \subhead{Apricot}{Does fixing the total suffice?}
     \detail{We follow 92,527 faculty in AARC. The busiest three consecutive years
@@ -218,9 +229,6 @@
     on one set of careers and redistribute each remaining researcher's papers
     accordingly. Do adjacent years still resemble one another as closely?}
   \fi
-  \vspace{.65cm}
-  \detail{No choice of the distribution of \(F_i\) can change this timing
-    prediction. What if we retain Shockley's product and change the factors?}
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
