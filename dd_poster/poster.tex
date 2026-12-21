@@ -49,10 +49,6 @@
   Aaron Clauset\affmark{3,4}\hfill
   Sam Zhang\affmark{1,2,3,4}}
 
-% Two rows of institutional marks, scaled to their wordmarks.
-\newcommand{\logopair}[4]{%
-  \noindent\raisebox{-.5\height}{\includegraphics[width=#1\linewidth]{logos/#2.png}}\hfill%
-  \raisebox{-.5\height}{\includegraphics[width=#3\linewidth]{logos/#4.png}}\par}
 \newcommand{\meeting}{Dynamics Days 2027}
 \newcommand{\posterfont}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\hairline}{\par\nointerlineskip{\color{Rule}\hrule height 1.8pt}\par}
@@ -156,10 +152,9 @@
 \begin{minipage}[c]{0.24\linewidth}
   \centering
   {\Lato\bfseries\posterfont{32}{38}\color{Rust}\MakeUppercase{\meeting}\par}
-  \vspace{.65cm}
-  \logopair{.42}{uvm}{.45}{vcsi}
-  \vspace{.65cm}
-  \logopair{.37}{sfi}{.55}{cu-boulder}
+  \vspace{1.2cm}
+  \noindent\raisebox{-.5\height}{\includegraphics[width=.44\linewidth]{logos/uvm.png}}\hfill%
+  \raisebox{-.5\height}{\includegraphics[width=.47\linewidth]{logos/vcsi.png}}\par
 \end{minipage}
 
 \vspace{0.85cm}
@@ -170,162 +165,170 @@
 \noindent
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Rust}{01\quad SHOCKLEY (1957)}{Cumulative lognormality}
-  \detail{In 1957, William Shockley found that researchers' cumulative
-    publication counts over fixed periods were approximately lognormally
-    distributed. To explain this regularity, he proposed that individual
-    productivity \(P_i\) was the product of \(N\) stable, positive traits
+  \sectiontitle{Rust}{01\quad SHOCKLEY (1957)}{The product of scientific ability}
+  \detail{In 1957, physicist William Shockley, curious as to why some
+    of his colleagues published so much more than others, found that
+    over fixed periods of time their cumulative publication counts
+    were approximately lognormally distributed.}
+  \vspace{.45cm}
+  \detail{A scientist's productivity \(P_i\), Shockley suggested, was
+    quite literally the product of \(N\) stable, positive traits
     \(F_{in}\) of `scientific ability.'}
   \mathrow{P_i=\prod_{n=1}^{N} F_{in}
     \quad\Longrightarrow\quad
     \log P_i = \sum_{n=1}^{N} \log F_{in}.
   }
-  \detail{If the \(\log F_{in}\) are independent and identically
-    distributed with finite variance, then, by the central limit theorem,
-    their sum is approximately normal for large \(N\). Accordingly,
-    \(P_i\) is approximately lognormal.}
+  \detail{The logarithm of a product is, after all, a sum. If the
+    \(\log F_{in}\) are independent and identically distributed with
+    finite variance, the central limit theorem gives us, for large
+    \(N\), an approximately normal \(\log P_i\) and, accordingly, an
+    approximately lognormal \(P_i\).}
 
-  \subhead{Rust}{Persistence of individual differences}
-  \detail{Cumulative lognormality alone cannot establish whether the
-    same researchers remain disproportionately productive. Suppose we
-    observe the same
-    researchers over two seven-year periods and randomly reassign the
-    second set of totals among them. We preserve both distributions
-    exactly, while the expected rank correlation between periods is zero.}
+  \subhead{Rust}{Whose publications?}
+  \detail{Count the publications of the same scientists seven years
+    running, and then for another seven. Scramble the names on the
+    second set of counts. We preserve both
+    distributions exactly, with an expected rank correlation of zero.}
 
-  \subhead{Rust}{Permuting years within careers}
+  \subhead{Rust}{Twelve papers in seven years}
   \resizebox{.99\linewidth}{!}{\orders}\par
-  \detail{Further, permuting years within careers preserves even the
-    individual totals. In the three permutations above, the busiest
-    three consecutive years account for seven, eleven and eleven of
-    the same twelve publications, respectively.}
+  \detail{Now, leave the names alone and scramble the years. Even the
+    individual totals are undisturbed. In the busiest three consecutive
+    years, the first scientist published seven of her twelve papers,
+    the second and third eleven apiece.}
 
   \subhead{Rust}{Burstiness}
-  \detail{Of \ifempirical\FacultyN{}\else 92,527\fi{} faculty in the Academic
-    Analytics Research Center (AARC) data, \ifempirical\BurstN{}\else
-    we retain those who\fi{} published at least once in their first seven
-    years and were observed for all seven. For annual publication counts
-    \(Y_i(t)\), we compute the largest fraction published in any three
-    consecutive years,}
+  \detail{Of \ifempirical\FacultyN{}\else 92,527\fi{} faculty in the
+    Academic Analytics Research Center (AARC) data, \ifempirical\BurstN{}\else
+    we consider those who\fi{} published at least once in their first
+    seven years and were observed for all seven. Given annual counts
+    \(Y_i(t)\), we compute the fraction of papers published in the
+    busiest three consecutive years,}
   \mathrow{B_i=\frac{\displaystyle\max_{0\le t\le4}
     \big[Y_i(t)+Y_i(t+1)+Y_i(t+2)\big]}{\displaystyle\sum_{t=0}^{6}Y_i(t)}.}
-  \detail{We then permute annual counts within each career and recompute
-    \(B_i\), again maximizing over all five three-year periods.}
+  \detail{We shuffle each scientist's seven annual counts and again
+    identify her busiest three consecutive years.}
   \ifempirical
     \empiricalplot{burstiness}
-    \detail{Mean \(B_i\) declines from \PeakShare{} to \ShuffleShare{}
-      under permutation (\(p=\BurstP\)).}
+    \detail{On average, these three years account for \PeakShare{} of
+      publications, compared with \ShuffleShare{} after shuffling
+      (\(p=\BurstP\)).}
   \else
     \vspace{.75cm}
-    \detail{We find that publications cluster in time. The busiest three
-      consecutive years account for a larger share of an individual's
-      output, on average, than we observe under permutation.}
+    \detail{A scientist's most productive year is just as productive
+      after shuffling. Her most productive three consecutive years,
+      on average, are less so.}
   \fi
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
-  \sectiontitle{Teal}{02\quad EMPIRICAL DYNAMICS}{Dependence on past output}
-  \detail{We rank \ifempirical\CompleteN{} \fi faculty by annual publication
-    count in each of their first 12 years.}
+  \sectiontitle{Teal}{02\quad EMPIRICAL DYNAMICS}{In the intervening years}
+  \detail{We rank \ifempirical\CompleteN{} \fi faculty by annual output for twelve years.}
   \ifempirical
     \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
-    \detail{\textcolor{Teal}{\textbf{Relative rank persistence.}} At career age 11, Spearman's
-      \(\rho\) with rank at entry is \StartRank{}, compared with
-      \LagFive{} and \LagThree{} at lags of five and three years,
-      respectively.}
+    \detail{\textcolor{Teal}{\textbf{Rank persistence.}} With names intact, Spearman's \(\rho\)
+      between ranks at entry and eleven years later is \StartRank{}.
+      At lags of five and three years it is \LagFive{} and \LagThree{}.}
     \vspace{.55cm}
-    \detail{\textcolor{Teal}{\textbf{Reentry.}} \ifresults Among these same faculty,
-      \else Including shorter histories with an observed subsequent year,
-      \fi the probability of publishing again in the following year declines
-      from \GapOne{} after one year of inactivity to \GapThree{} after three.}
+    \detail{\textcolor{Teal}{\textbf{Reentry.}} Neither the second nor the third scientist
+      published this year. It has been a year since one last published,
+      and three since the other did.\ifresults{} Among these faculty,
+      \else{} Including shorter careers with an observed subsequent year,
+      \fi{} the probability of publishing next year is \GapOne{} after one
+      inactive year and \GapThree{} after three.}
   \else
-    \subhead{Teal}{Relative rank persistence}
-    \detail{We compute Spearman rank correlations between annual counts
-      at career age \(t\) and at entry, and at lags of five and three years.}
-    \mathrow{\rho_S(Y_t,Y_0),\quad \rho_S(Y_t,Y_{t-5}),\quad \rho_S(Y_t,Y_{t-3})}
-    \detail{Rank at entry remains positively correlated with rank eleven
-      years later, although considerably less so than either lagged rank.}
+    \subhead{Teal}{Rank persistence}
+    \detail{Had we actually scrambled the names, we would have lost a
+      considerable amount of information. We compute Spearman rank
+      correlations with rank at entry, and at lags of five and three years,}
+    \mathrow{\rho_S(Y_t,Y_0),\quad \rho_S(Y_t,Y_{t-5}),\quad \rho_S(Y_t,Y_{t-3}).}
+    \detail{Eleven years later, rank still correlates with rank at entry,
+      and considerably more so with rank five and three years prior.}
     \subhead{Teal}{Reentry}
-    \detail{Let \(D_t\) denote the number of consecutive years of inactivity
-      since an individual's last publication. We estimate the probability
-      of reentry in the following year,}
+    \detail{Consider again the second and third scientists. Neither
+      published this year. It has been a year since one last published,
+      and three since the other did. Let \(D_t\) count the consecutive inactive
+      years since a scientist last published. Her probability of reentry is}
     \mathrow{r_d=\Pr(Y_{t+1}>0\mid D_t=d).}
-    \detail{By construction, all individuals with \(D_t\geq 1\) published
-      nothing in year \(t\). Their probabilities of reentry nevertheless
-      vary considerably with the duration of inactivity.}
+    \detail{We find that the longer it has been since she last
+      published, the less likely she is to publish next year.}
   \fi
 
   \subhead{Teal}{First-order Markov dependence}
-  \detail{If annual productivity is first-order Markov, the one- and
-    two-year transition matrices satisfy the Chapman--Kolmogorov relation}
+  \detail{For a first-order Markov process, the one- and two-year
+    transition matrices satisfy the Chapman--Kolmogorov relation}
   \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
-  \detail{We permute subsequent histories among faculty of equal career
-    age and current output. We find evidence against a first-order
-    Markov description\ifresults{} (\(p=\CkP\))\fi, suggesting that earlier
-    output carries additional predictive information.}
+  \detail{Shuffling subsequent histories among faculty of equal career
+    age and output, we find evidence against a first-order Markov
+    description of annual productivity\ifresults{} (\(p=\CkP\))\fi.}
 
   \subhead{Teal}{A geometric random walk (GRW)}
-  \detail{Suppose we interpret Shockley's factors as year-to-year changes
-    in productivity. For career stage \(k\) and offset \(\epsilon=0.49\),}
+  \detail{Where, in taking the log of a product, did we require that
+    the factors be traits? Suppose they are year-to-year changes in
+    productivity. At career stage \(k\), with \(\epsilon=0.49\),}
   \mathrow{\begin{aligned}
     Y_{t+1}&=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\},\\
     Z_t&\sim\mathcal N(\mu_k,\sigma_k^2)\quad\text{independently.}
   \end{aligned}}
   \ifresults
-    \detail{GRW recovers approximate lognormality, but overestimates the mean
-      and standard deviation of 12-year totals by factors of \WalkMean{}
-      and \WalkSpread{}, respectively. Rank correlation between years 0
-      and 11 is \WalkRank{}, compared with \StartRank{} empirically.}
+    \detail{We recover approximate lognormality, overestimating the mean
+      and standard deviation of twelve-year totals by factors of
+      \WalkMean{} and \WalkSpread{}, respectively. Rank correlation
+      between years 0 and 11 falls from \StartRank{} in the data to
+      \WalkRank{} in simulation.}
   \else
-    \detail{Here the factors compound from year to year, whereas the
-      quantity Shockley measured accumulates additively across years.
-      GRW recovers approximately lognormal totals while considerably
-      overestimating their mean and dispersion.}
+    \detail{What we have described multiplicatively is annual productivity.
+      The quantity Shockley measured is the sum of those annual
+      productivities. We recover approximately lognormal totals while
+      considerably overestimating their mean and standard deviation.}
   \fi
+
   \subhead{Teal}{Departures from lognormality}
-  \detail{For standardized logs \(L\) of positive 12-year totals, we measure
-    departures from lognormality by the Q--Q residual \(D(p)=Q_L(p)-\Phi^{-1}(p)\).}
+  \detail{We are particularly interested in the word \emph{approximately}.
+    For standardized logs \(L\) of positive twelve-year totals we
+    compute Q--Q residuals \(D(p)=Q_L(p)-\Phi^{-1}(p)\).}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par
-    \detail{The empirical and simulated residuals differ in sign at both
-      the median (\(\DataMedian\) vs.\ \(\WalkMedian\) for GRW) and the
-      99th percentile (\(\DataUpper\) vs.\ \(\WalkUpper\)).}
+    \detail{GRW departs from lognormality in the opposite direction at
+      both the median (\(\WalkMedian\) vs.\ \(\DataMedian\) empirically)
+      and the 99th percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)).}
   \else
     \vspace{.55cm}
-    \detail{Even where both Q--Q plots appear approximately linear,
-      the simulated and empirical quantiles can depart from the
-      lognormal expectation in opposite directions.}
+    \detail{Both Q--Q curves are approximately linear. Where the
+      empirical curve falls below the diagonal, the simulated curve
+      can depart from it in precisely the opposite direction.}
   \fi
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Rust}{03\quad HURDLE MODELS}{Reentry after inactivity}
-  \detail{Under GRW, \(Y_t=0\) implies that reentry depends only on
-    whether \(Z_t>0\). We therefore fit a first-order hurdle model
-    (H-AR(1)), separately estimating the probability of publication,}
+  \sectiontitle{Rust}{03\quad HURDLE MODELS}{A year of publishing nothing}
+  \detail{For both scientists \(Y_t=0\), so under GRW each reenters
+    if \(Z_t>0\). In a first-order hurdle model (H-AR(1)), we
+    separately model \emph{whether} she publishes,}
   \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
     \begin{cases}
        \pi_k,&y=0,\\
-       1-\ell(c_k+d\log(y+\epsilon)),&y>0.
+       1-\ell(c_k+d\log(y+\epsilon)),&y>0,
     \end{cases}}
-  \detail{where \(\ell\) is logistic, and the quantity published given activity,}
+  \detail{where \(\ell\) is logistic, and, given that she does, \emph{how much},}
   \mathrow{Y_{t+1}\mid Y_{t+1}>0,Y_t=y\sim
     \begin{cases}
        \mathrm{Exp}(\text{mean }m),&y=0,\\
        \mathrm{Lognormal}(a_k+b_k\log y,s_k^2),&y>0.
     \end{cases}}
-  \detail{Here, too, a researcher inactive for three years is as likely
-    to resume publishing as one inactive for a single year, provided
-    both are in stage \(k\).\ifresults{} Pooling stages, we obtain \HarOne{}
-    after one year and \HarThree{} after three, compared with \GapOne{}
+  \detail{We have gone to the trouble of estimating a reentry probability
+    \(\pi_k\) and given both scientists, by virtue of their common
+    career stage, precisely the same one.\ifresults{} Pooling stages, we obtain \HarOne{} and
+    \HarThree{} after one and three years, compared with \GapOne{}
     and \GapThree{} empirically.%
-    \else{} Consequently, any variation in reentry with inactivity
-    duration arises from differences in the composition of career stages.\fi}
+    \else{} The pooled probabilities can differ insofar as the composition
+    of career stages differs with the duration of inactivity.\fi}
 
-  \subhead{Rust}{Dependence on publication history}
-  \detail{We therefore incorporate a decaying memory of prior output
-    into both components of a stagewise self-exciting hurdle model
-    (SE-Hurdle-S). For \(X_t=\log(1+Y_t)\), we define}
+  \subhead{Rust}{Three years of publishing nothing}
+  \detail{By the time the second scientist went a year without publishing,
+    the third had gone three. We give both components of a stagewise
+    self-exciting hurdle model (SE-Hurdle-S) a decaying memory of
+    prior output. For \(X_t=\log(1+Y_t)\),}
   \mathrow{H_t=\frac{\sum_{j=0}^{t-1}\rho^{t-1-j}X_j}
                       {\sum_{j=0}^{t-1}\rho^{t-1-j}},\quad H_0=0.}
   \ifresults\else\resizebox{.97\linewidth}{!}{\memorydiagram}\par\vspace{.55cm}\fi
@@ -335,25 +338,21 @@
     \log Y_{t+1}\mid w_{t+1}=1,z_t&\sim\mathcal N(\boldsymbol\theta_k^\top z_t,\sigma_k^2).
   \end{aligned}}
   \detail{We constrain both coefficients on \(H_t\) to be nonnegative
-    and estimate \(\rho\) by fivefold cross-validation across researchers\ifresults{}
-    (\(\hat\rho=\FittedDecay\))\fi. For instance, the weight on \(X_{t-3}\)
-    is \(\rho^2\) times that on \(X_{t-1}\).}
-  \ifresults\else
-    \ifempirical
-      \vspace{.7cm}
-      \detail{Thus, even among researchers who published nothing this year,
-        the probability of reentry varies with both the quantity and
-        recency of prior publications.}
-    \fi
-  \fi
-  \subhead{Rust}{Model performance}
+    and select \(\rho\) by fivefold cross-validation across researchers\ifresults{}
+    (\(\hat\rho=\FittedDecay\))\fi.}
+  \vspace{.45cm}
+  \detail{Our third scientist published exactly as much as our second,
+    exactly two years earlier. By the end of their seventh year, then,
+    \(H_6^{(3)}=\rho^2 H_6^{(2)}\).}
+
+  \subhead{Rust}{Cumulative and temporal regularities}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par
-    \detail{SE-Hurdle-S yields reentry probabilities of \SEOne{} and
-      \SEThree{} after one and three inactive years, respectively.
-      Further, it more closely recovers the empirical departures
-      from lognormality (RMS difference \HistoryQQ{} vs.\ \WalkQQ{} for
-      GRW across percentiles 1--99).}
+    \detail{SE-Hurdle-S still underestimates reentry after a single year
+      (\SEOne{}) and overestimates it after three (\SEThree{}).
+      We more closely recover rank persistence, reentry and
+      even the empirical departures from lognormality (RMS difference
+      \HistoryQQ{} vs.\ \WalkQQ{} for GRW across percentiles 1--99).}
     \vspace{.55cm}
     {\Lato\posterfont{28}{34}\color{Ink}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -364,14 +363,13 @@
       \bottomrule
     \end{tabular*}\par}
     \vspace{.45cm}
-    \detail{Mean ratio is the ratio of simulated to observed mean totals.
-      Other entries are root mean square differences.}
+    \detail{Mean ratio is simulated over observed. Other columns give RMS errors.}
   \else
-    \detail{Several distinct models of scientific productivity recover
-      approximately lognormal publication totals. They vary considerably,
-      however, in their recovery of relative rank persistence, reentry
-      following inactivity and even the departures from lognormality
-      we observe empirically.}
+    \detail{By Shockley's criterion of approximate cumulative
+      lognormality, we would have had little reason to pursue the matter
+      past GRW. We find considerable differences, however, in how closely
+      the models recover rank persistence, reentry and even the departures
+      from lognormality we observe empirically.}
   \fi
 \end{minipage}
 
@@ -379,7 +377,7 @@
 \hairline
 \vspace{1.15cm}
 {\Raleway\bfseries\posterfont{54}{64}\color{Ink}%
-  \textcolor{Teal}{Stochastic temporal processes} can generate unequal scientific productivity without assuming fixed differences in ability.\par}
+  We can recover \textcolor{Teal}{the disparities Shockley observed} without presuming fixed differences in scientific ability.\par}
 \vspace*{1.55cm}
 \end{frame}
 \end{document}
