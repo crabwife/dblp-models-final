@@ -2,7 +2,7 @@
 
 Dynamics Days 2027 · 48 × 36 in landscape (121.92 × 91.44 cm) · [methods preview](poster.pdf)
 
-The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The public preview gives the argument and qualitative findings. The full build adds four vector figures, fitted values and a comparison table. The three permutations of twelve papers, the header and the memory diagram are illustrations.
+The poster starts with Shockley's fixed traits and asks when the papers appear. Each model's equations sit beside the check that motivates the next model. The public preview gives the argument and qualitative findings. The full build adds five vector figures, fitted values and a comparison table. The three permutations of twelve papers, the header and the memory diagram are illustrations.
 
 ## Build from this directory
 
@@ -32,14 +32,15 @@ The seed is 63. The run settings live in `config.json`. Check the sample counts 
 | `a_import` | A seven-year cohort with a positive total and a separate complete 12-year cohort including zero totals. No identifier is exported. |
 | `b_dynamics` | Burst concentration, fixed-total timing test, rank correlations, Chapman–Kolmogorov residuals and simulation references. |
 | `c_models` | Four new AARC fits and simulated 12-year histories summarized by Q–Q coordinates, rank, reentry, zero mass and moments. |
-| `d_plot` | `totals.pdf`, `timing.pdf`, `dynamics.pdf`, `comparison.pdf`, RMS gaps and the caption macros. |
+| `d_plot` | `timing.pdf`, `dynamics.pdf`, `transitions.pdf`, `totals.pdf`, `comparison.pdf`, RMS gaps and the caption macros. |
 
 ### Reading the figures
 
 1. `timing.pdf` compares publication bursts with shuffled careers and adjacent residuals with the fixed-total null.
-2. `totals.pdf` compares observed, fixed-rate and GRW totals. The second panel tracks empirical rank persistence.
-3. `dynamics.pdf` compares reentry under GRW and H-AR(1) with observed reentry, then shows the two-year transition residuals.
-4. `comparison.pdf` overlays all four models and the data. The table reports the simulated-to-observed mean ratio and three root mean square errors. The sentence comparing HD-H with H-AR(1) uses the rank and reentry errors at the precision shown in the table.
+2. `dynamics.pdf` shows empirical rank correlations with entry and three and five years earlier, alongside reentry by gap length.
+3. `transitions.pdf` shows the observed two-year transition probabilities minus the Chapman–Kolmogorov prediction.
+4. `totals.pdf` compares standardized log positive totals for the data, the fixed-rate benchmark and GRW. Mean and standard deviation ratios use all totals, including zeros. Each simulated statistic is averaged across ensembles before division by its observed counterpart.
+5. `comparison.pdf` overlays all four models and the data. The table reports the simulated-to-observed mean ratio and three root mean square errors. The sentence comparing SE-Hurdle-S with H-AR(1) uses the rank and reentry errors at the precision shown in the table.
 
 ### Timing and dynamics
 
@@ -54,5 +55,6 @@ The seed is 63. The run settings live in `config.json`. Check the sample counts 
 The poster refits the manuscript's temporal specifications on the same complete 12-year AARC histories. It imports the estimator notebook under `../dblp_models/c_fit/src/` and uses the manuscript offset and stages truncated to transition starts 0–4, 5–7 and 8–10. A longer optimizer line search preserves the likelihoods. These are descriptive simulation checks. The original manuscript scores and the conference abstract's earlier tests are separate analyses.
 
 - The persistent benchmark uses a unit-mean lognormal factor. Estimate the common age profile by column means and the factor variance by the nonnegative excess variance of totals divided by the squared mean total. Generate every year from that shared latent factor.
-- The censored GRW, first-order hurdle and HD-H models share the same resampled starting counts within a replicate. Later years are simulated recursively. H-AR(1) uses exponential restart draws. HD-H excludes the current count from the historical average. Its positive equation uses the equivalent active-indicator coding in the display instead of the restart indicator in the implementation. Select decay on 51 values from 0 to 0.98 by fivefold researcher cross-validation, then refit on the complete cohort.
+- The poster uses the [original SE-Hurdle-S name](https://github.com/crabwife/dblp-models-final/blob/1768651bbbccd969b2ec4aa1a90b12ba475e264e/dblp_models/c_fit/src/manuscript/06_se_hurdle_s.ipynb) for the stagewise hurdle with geometrically weighted history and nonnegative history coefficients on both margins. The current estimator and intermediate CSVs retain the manuscript label `HD-H`. We use the current fitting procedure throughout. The comparison with H-AR(1) changes both the history terms and the specification of the hurdle, so the difference in errors cannot be attributed to memory alone.
+- The censored GRW, first-order hurdle and SE-Hurdle-S models share the same resampled starting counts within a replicate. Later years are simulated recursively. H-AR(1) uses exponential restart draws. SE-Hurdle-S excludes the current count from the historical average. Its positive equation uses the equivalent active-indicator coding in the display instead of the restart indicator in the implementation. Select decay on 51 values from 0 to 0.98 by fivefold researcher cross-validation, then refit on the complete cohort.
 - Curves average 20 independent ensembles of 10,000 paths each. Q–Q curves standardize log positive totals within each ensemble. See `c_models/output/moments.csv` for location, spread and zero mass. A standardized Q–Q match alone cannot establish agreement in inequality or scale. RMS gaps compare the averaged curves to observations on common supported points, excluding the rank at initialization.
