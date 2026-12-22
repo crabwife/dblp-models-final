@@ -134,13 +134,13 @@
   \par\noindent\begin{tikzpicture}
     \node[fill=Teal!8!Apricot,rounded corners=12pt,inner sep=.8cm,
       text width=\dimexpr\linewidth-1.6cm\relax,align=left] {%
-      {\Lato\bfseries\posterfont{35}{40}\color{Teal}What Shockley's model leaves unspecified\par}
+      {\Lato\bfseries\posterfont{35}{40}\color{Teal}Temporal dynamics that Shockley's model misses\par}
       \vspace{.45cm}
-      \detail{\textbf{Burstiness.} A scientist's publications cluster in time.}
+      \detail{\textbf{Burstiness.} A scientist's publications tend cluster in time.}
       \vspace{.35cm}
-      \detail{\textbf{Rank persistence.} Prolific scientists tend to remain so.}
+      \detail{\textbf{Rank persistence.} A scientist's recent ranks matter more than her early-career ranks as her career ages.}
       \vspace{.35cm}
-      \detail{\textbf{Reentry.} The longer the hiatus, the less likely the return.}};
+      \detail{\textbf{Reentry.} The longer a scientist does not publish, the less likely she is to publish again.}};
   \end{tikzpicture}\par}
 
 \newcommand{\sidebyside}[4]{%
@@ -233,7 +233,7 @@
     \empiricalplot{burstiness}
     \detail{Among \BurstN{} faculty observed for their first seven years
       with at least one paper, the busiest three consecutive years account
-      for \PeakShare{} of output on average. Shuffle the seven years within
+      for \PeakShare{} of output on average. Shuffle years within
       careers and this falls to \ShuffleShare{} (\(p=\BurstP\)).}
   \else
     \vspace{.65cm}
