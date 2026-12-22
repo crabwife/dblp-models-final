@@ -305,12 +305,12 @@
   \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
     \begin{cases}
        \pi_k,&y=0,\\
-       1-\ell(c_k+d\log(y+\epsilon)),&y>0,
+       1-\ell(c_k+d\log(y+\epsilon)),&y>0, 
     \end{cases}}
   \detail{where \(\ell\) is logistic, and, given that she does, \emph{how much},}
   \mathrow{Y_{t+1}\mid Y_{t+1}>0,Y_t=y\sim
     \begin{cases}
-       \mathrm{Exp}(\text{mean }m),&y=0,\\
+       \mathrm{Exp}(\bar m),&y=0,\\
        \mathrm{Lognormal}(a_k+b_k\log y,s_k^2),&y>0.
     \end{cases}}
   \detail{We estimate a reentry probability
