@@ -54,9 +54,9 @@
 \newcommand{\hairline}{\par\nointerlineskip{\color{Rule}\hrule height 1.8pt}\par}
 \newcommand{\sectiontitle}[3]{%
   {\Lato\bfseries\posterfont{29}{35}\color{#1}#2\par}
-  \vspace{0.65cm}
+  \vspace{0.42cm}
   {\Raleway\bfseries\posterfont{52}{61}\color{Ink}#3\par}
-  \vspace{0.8cm}}
+  \vspace{0.58cm}}
 \newcommand{\topic}[2]{%
   {\Lato\bfseries\posterfont{41}{48}\color{#1}#2\par}
   \vspace{0.35cm}}
@@ -85,46 +85,77 @@
 \newcommand{\subhead}[2]{\par\ifempirical\vspace{0.65cm}\else\vspace{1.12cm}\fi\topic{#1}{#2}}
 \newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifempirical\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Ink}\(\displaystyle #1\)\par}\vspace{0.5cm}}
 
-% Three permutations of seven illustrative annual counts.
-\newcommand{\orders}{%
-  \begin{tikzpicture}[x=1cm,y=1cm]
-    \foreach \row/\name/\tone/\counts in {
-       0/Dispersed/Teal/{4,0,3,0,4,0,1},
-       1/Clustered/Rust/{0,0,4,4,3,1,0},
-       2/Declining/Ink/{4,4,3,1,0,0,0}}{
-      \begin{scope}[yshift=-\row*1.9cm]
-        \node[anchor=west,text=Body,font=\Lato\posterfont{34}{39}] at (0,.74) {\name};
-        \draw[Rule,line width=2pt] (7.5,0)--(26.8,0);
+% Illustrative traits and two seven-year histories, A and B.
+% The same four productive years occur two years earlier in B.
+\newcommand{\modeldiagram}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+      every node/.style={text=Ink,font=\Lato\posterfont{28}{32},align=center,inner sep=0pt},
+      factor/.style={fill=Rust!10!Apricot,draw=Rust,line width=1.6pt,
+        minimum width=6.5cm,minimum height=4.3cm,rounded corners=6pt},
+      margin/.style={fill=Teal!9!Apricot,draw=Teal,line width=1.6pt,
+        minimum width=8.2cm,minimum height=3.15cm,rounded corners=6pt},
+      flow/.style={draw=Teal,line width=2.6pt,->,rounded corners=6pt},
+      label/.style={anchor=west,font=\Lato\bfseries\posterfont{34}{39}}]
+    \path[use as bounding box] (0,0) rectangle (34,20);
+    \node[label,text=Rust] at (0,19) {Shockley\quad Fixed traits of a scientist};
+    \node[factor] at (3.35,15.4) {\(F_{i1}\)\\Choose a\\problem};
+    \node at (7.7,15.4) {\(\times\)};
+    \node[factor] at (12.05,15.4) {\(F_{i2}\)\\Work on it};
+    \node at (17.35,15.4) {\(\times\cdots\times\)};
+    \node[factor] at (22.65,15.4) {\(F_{iN}\)\\Persist with\\revisions};
+    \draw[Rust,line width=2.6pt,->] (26.3,15.4)--(28.1,15.4);
+    \node at (31.1,15.4) {\(\displaystyle P_i\)\\Productivity};
+    \draw[Rule,line width=1.5pt] (0,12.1)--(34,12.1);
+    \node[label,text=Teal] at (0,10.55) {HD-H\quad A scientist's publication history};
+    \foreach \row/\who/\counts in {0/A/{0,0,4,4,3,1,0},1/B/{4,4,3,1,0,0,0}}{
+      \begin{scope}[yshift=-\row*3.9cm]
+        \node[font=\Lato\bfseries\posterfont{32}{38}] at (.6,7.6) {\who};
+        \draw[Rule,line width=1.5pt] (1.75,6.6)--(13,6.6);
         \foreach \v [count=\j from 0] in \counts{
-          \fill[\tone] (8+\j*2.7,0) rectangle ++(1.95,{.36*\v});
-          \ifnum\v=0 \fill[\tone] (8.975+\j*2.7,0) circle (.10);\fi
+          \fill[Teal] (2+\j*1.57,6.6) rectangle ++(1.12,{.45*\v});
+          \node[anchor=south,font=\Lato\posterfont{24}{27}] at (2.56+\j*1.57,{6.8+.45*\v}) {\v};
         }
-        \node[anchor=west,text=\tone,font=\Lato\bfseries\posterfont{38}{43}] at (27.5,.74) {12};
       \end{scope}
     }
+    \draw[Teal,line width=2.6pt] (13.5,8.65)--(14.1,8.65)--(14.1,2.8)--(13.5,2.8);
+    \draw[flow] (14.1,5.7)--(15.6,5.7)|-(17,7.6);
+    \draw[flow] (14.1,5.7)--(15.6,5.7)|-(17,3.7);
+    \node[margin] at (21.35,7.6) {Probability of\\publishing};
+    \node[margin] at (21.35,3.7) {Output given\\publication};
+    \draw[flow] (25.7,7.6)--(27,7.6)|-(28.3,5.7);
+    \draw[Teal,line width=2.6pt,rounded corners=6pt] (25.7,3.7)--(27,3.7)--(27,5.7);
+    \node at (31.1,5.7) {\(Y_{t+1}\)\\Next year's\\output};
+    \draw[flow] (31.1,3.5)--(31.1,.65)--(7.4,.65)--(7.4,2.2);
+    \node[fill=Apricot,text=Teal,inner xsep=.55cm] at (19.2,.65) {Add a year to the history};
   \end{tikzpicture}}
 
-% Current output enters separately from the strictly earlier history.
-\newcommand{\memorydiagram}{%
-  \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
-    every node/.style={text=Ink,font=\Lato\posterfont{32}{39},inner sep=0pt}]
-    \foreach \j/\a/\h in {0/25/.6,1/45/1.05,2/70/1.8,3/100/3.1}{
-      \fill[Teal!\a!Apricot] (\j*2.05,2.3) rectangle ++(1.55,\h);
-    }
-    \node at (3.85,1.25) {History \(H_t\)};
-    \draw[Teal,line width=3pt,->] (8.4,3.7)--(12.5,3.7);
-    \node at (14,3.7) {\(\boldsymbol{+}\)};
-    \node at (14,6.55) {Current \(Y_t\)};
-    \draw[Rust,line width=3pt,->] (14,5.65)--(14,4.6);
-    \draw[Ink,line width=3pt,->] (15.4,3.7)--(17,3.7)|-(19,5.3);
-    \draw[Ink,line width=3pt,->] (17,3.7)|-(19,2.1);
-    \node[anchor=west] at (19.6,5.3) {Publication probability};
-    \node[anchor=west] at (19.6,2.1) {Output if active};
-  \end{tikzpicture}}
+% Empirical regularities in the annual counts.
+\newcommand{\dynamicscallout}{%
+  \par\noindent\begin{tikzpicture}
+    \node[fill=Teal!8!Apricot,rounded corners=12pt,inner sep=.8cm,
+      text width=\dimexpr\linewidth-1.6cm\relax,align=left] {%
+      {\Lato\bfseries\posterfont{35}{40}\color{Teal}What Shockley's model leaves unspecified\par}
+      \vspace{.45cm}
+      \detail{\textbf{Burstiness.} A scientist's publications cluster in time.}
+      \vspace{.35cm}
+      \detail{\textbf{Rank persistence.} Prolific scientists tend to remain so.}
+      \vspace{.35cm}
+      \detail{\textbf{Reentry.} The longer the hiatus, the less likely the return.}};
+  \end{tikzpicture}\par}
 
 \newcommand{\sidebyside}[4]{%
   \par\noindent\begin{minipage}[c]{#1\linewidth}\raggedright #2\end{minipage}\hfill%
   \begin{minipage}[c]{#3\linewidth}\raggedright #4\end{minipage}\par}
+
+% The manuscript's BibTeX entries supply the text and DOI of each reference.
+\newcommand{\posterreference}[7]{%
+  \ifnum#1>1\hfill\fi
+  \begin{minipage}[t]{.315\linewidth}
+    \begin{thebibliography}{9}
+      \bibitem[#1]{#2}\raggedright\Lato\posterfont{24}{28}\color{Body}%
+      \href{https://doi.org/#7}{\textcolor{Teal}{\textbf{#3 (#4)}}}\enspace #5. #6.
+    \end{thebibliography}
+  \end{minipage}\ignorespaces}
 
 \begin{document}
 \begin{frame}[t]
@@ -159,14 +190,17 @@
 
 \vspace{0.85cm}
 \hairline
-\vspace{1.35cm}
+\vspace{.98cm}
 
 % --- Body
 \noindent
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
   \sectiontitle{Rust}{01\quad SHOCKLEY (1957)}{The product of scientific ability}
-  \detail{In 1957, Nobel Prizewinning physicist William Shockley, curious as to why some of his colleagues published so much more than others, found that over fixed periods of time their cumulative publication counts were approximately lognormally distributed.}
+  \detail{In 1957, Nobel Prize-winning physicist William Shockley documented
+    substantial disparities in scientific productivity. Over fixed periods,
+    researchers' cumulative publication counts were approximately
+    lognormally distributed~\cite{product_of_factors_explains_lognormality_shockley1957}.}
   \vspace{.45cm}
   \detail{A scientist's productivity \(P_i\), Shockley suggested, was
     quite literally the product of \(N\) stable, positive traits
@@ -175,46 +209,37 @@
     \quad\Longrightarrow\quad
     \log P_i = \sum_{n=1}^{N} \log F_{in}.
   }
-  \detail{The logarithm of a product is, after all, a sum. If the
-    \(\log F_{in}\) are independent and identically distributed with
-    finite variance, the central limit theorem gives us, for large
-    \(N\), an approximately normal \(\log P_i\) and, accordingly, an
-    approximately lognormal \(P_i\).}
-
-  \subhead{Rust}{Whose publications?}
-  \detail{Count the publications of the same scientists seven years
-    running, and then for another seven. Scramble the names on the
-    second set of counts. We preserve both
-    distributions exactly, with an expected rank correlation of zero.}
-
-  \subhead{Rust}{Twelve papers in seven years}
-  \resizebox{.99\linewidth}{!}{\orders}\par
-  \detail{Now, leave the names alone and scramble the years. Even the
-    individual totals are undisturbed. In the busiest three consecutive
-    years, the first scientist published seven of her twelve papers,
-    the second and third eleven apiece.}
-
-  \subhead{Rust}{Burstiness}
-  \detail{Of \ifempirical\FacultyN{}\else 92,527\fi{} faculty in the
-    Academic Analytics Research Center (AARC) data, \ifempirical\BurstN{}\else
-    we consider those who\fi{} published at least once in their first
-    seven years and were observed for all seven. Given annual counts
-    \(Y_i(t)\), we compute the fraction of papers published in the
-    busiest three consecutive years,}
-  \mathrow{B_i=\frac{\displaystyle\max_{0\le t\le4}
-    \big[Y_i(t)+Y_i(t+1)+Y_i(t+2)\big]}{\displaystyle\sum_{t=0}^{6}Y_i(t)}.}
-  \detail{We shuffle each scientist's seven annual counts and again
-    identify her busiest three consecutive years.}
+  \detail{The logarithm of a product is, after all, a sum. For
+    independent, identically distributed \(\log F_{in}\) of finite
+    variance and large \(N\), the central limit theorem gives us an
+    approximately normal \(\log P_i\) and hence an approximately lognormal \(P_i\).}
+  \vspace{.45cm}
+  \detail{Where in this argument did we require that the factors
+    be traits? And what, in summing a scientist's annual publication
+    counts \(Y_t\), have we lost?}
+  \vspace{.7cm}
+  \noindent\resizebox{\linewidth}{!}{\modeldiagram}\par
+  \vspace{.6cm}
+  \detail{Consider A and B. Each published twelve papers in seven
+    years, eleven of them in three consecutive years. It has been a year
+    since A last published and three since B did. In our HD hurdle
+    model (HD-H), each scientist's history informs both estimates.}
+  \vspace{.55cm}
+  \detail{We examine the publication histories of \ifempirical\FacultyN{}\else
+    92,527\fi{} faculty in the Academic Analytics Research Center data.}
+  \vspace{.55cm}
+  \dynamicscallout
   \ifempirical
     \empiricalplot{burstiness}
-    \detail{On average, these three years account for \PeakShare{} of
-      publications, compared with \ShuffleShare{} after shuffling
-      (\(p=\BurstP\)).}
+    \detail{Among \BurstN{} faculty observed for their first seven years
+      with at least one paper, the busiest three consecutive years account
+      for \PeakShare{} of output on average. Shuffle the seven years within
+      careers and this falls to \ShuffleShare{} (\(p=\BurstP\)).}
   \else
-    \vspace{.75cm}
-    \detail{A scientist's most productive year is just as productive
-      after shuffling. Her most productive three consecutive years,
-      on average, are less so.}
+    \vspace{.65cm}
+    \detail{We shuffle the years within each career. A scientist's
+      most productive year is just as productive after shuffling.
+      Her most productive three consecutive years, on average, are less so.}
   \fi
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.34\linewidth}
@@ -223,28 +248,23 @@
   \detail{Let \(R_t\) denote the ranks of \ifempirical\CompleteN{} \fi faculty by output in career year \(t\).}
   \ifempirical
     \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
-    \detail{\textcolor{Teal}{\textbf{Rank persistence.}} With names intact, Spearman's \(\rho_S\)
+    \detail{\textcolor{Teal}{\textbf{Rank persistence.}} Spearman's \(\rho_S\)
       between ranks at entry and eleven years later is \StartRank{}.
       At lags of five and three years it is \LagFive{} and \LagThree{}.}
     \vspace{.55cm}
-    \detail{\textcolor{Teal}{\textbf{Reentry.}} Neither the second nor the third scientist
-      published this year. It has been a year since one last published,
-      and three since the other did.\ifresults{} Among these faculty,
-      \else{} Including shorter careers with an observed subsequent year,
+    \detail{\textcolor{Teal}{\textbf{Reentry.}} \ifresults Among these same faculty,
+      \else Including shorter histories with an observed subsequent year,
       \fi{} the probability of publishing next year is \GapOne{} after one
       inactive year and \GapThree{} after three.}
   \else
     \subhead{Teal}{Rank persistence}
-    \detail{Had we actually scrambled the names, we would have lost a
-      considerable amount of information. We compute Spearman rank
+    \detail{We compute Spearman rank
       correlations with rank at entry, and at lags of five and three years,}
     \mathrow{\rho_S(R_t,R_0),\quad \rho_S(R_t,R_{t-5}),\quad \rho_S(R_t,R_{t-3}).}
     \detail{Eleven years later, rank still correlates with rank at entry,
       and considerably more so with rank five and three years prior.}
     \subhead{Teal}{Reentry}
-    \detail{Consider again the second and third scientists. Neither
-      published this year. It has been a year since one last published,
-      and three since the other did. Let \(D_t\) count the consecutive inactive
+    \detail{A and B both published nothing this year. Let \(D_t\) count the consecutive inactive
       years since a scientist last published. Her probability of reentry is}
     \mathrow{r_d=\Pr(Y_{t+1}>0\mid D_t=d).}
     \detail{We find that the longer it has been since she last
@@ -253,16 +273,16 @@
 
   \subhead{Teal}{First-order Markov dependence}
   \detail{For a first-order Markov process, the one- and two-year
-    transition matrices satisfy the CK relation}
+    transition matrices satisfy the Chapman--Kolmogorov (CK) relation}
   \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
   \detail{Shuffling subsequent histories among faculty of equal career
     age and output, we find evidence against a first-order Markov
     description of annual productivity\ifresults{} (\(p=\CkP\))\fi.}
 
   \subhead{Teal}{A geometric random walk (GRW)}
-  \detail{Where, in taking the log of a product, did we require that
-    the factors be traits? Suppose they are year-to-year changes in
-    productivity. At career stage \(k\), with \(\epsilon=0.49\),}
+  \detail{Suppose the factors in our product are year-to-year
+    changes in productivity. Following Zhang et al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026},
+    we divide careers into stages. At stage \(k\), with \(\epsilon=0.49\),}
   \mathrow{\begin{aligned}
     Y_{t+1}&=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\},\\
     Z_t&\sim\mathcal N(\mu_k,\sigma_k^2)\quad\text{independently.}
@@ -296,12 +316,13 @@
       can depart from it in precisely the opposite direction.}
   \fi
 \end{minipage}\hfill%
-\begin{minipage}[t]{0.30\linewidth}
+\begin{minipage}[t][73.6cm][t]{0.30\linewidth}
   \bodyfont
   \sectiontitle{Rust}{03\quad HURDLE MODELS}{A year of publishing nothing}
-  \detail{For both scientists \(Y_t=0\), so under GRW each reenters
-    if \(Z_t>0\). In a first-order hurdle model (H-AR(1)), we
-    separately model \emph{whether} she publishes,}
+  \detail{For both A and B, \(Y_t=0\). Under GRW, each reenters
+    if \(Z_t>0\). In a first-order hurdle model
+    (H-AR(1))~\cite{longitudinal_zero_and_positive_outcomes_farewell2017},
+    we model separately \emph{whether} a scientist publishes,}
   \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
     \begin{cases}
        \pi_k,&y=0,\\
@@ -313,22 +334,18 @@
        \mathrm{Exp}(\bar m),&y=0,\\
        \mathrm{Lognormal}(a_k+b_k\log y,s_k^2),&y>0.
     \end{cases}}
-  \detail{We estimate a reentry probability
-    \(\pi_k\) and give both scientists, by virtue of their common
-    career stage, precisely the same one.\ifresults{} Pooling stages, we obtain \HarOne{} and
-    \HarThree{} after one and three years, compared with \GapOne{}
-    and \GapThree{} empirically.%
-    \else{} The pooled probabilities can differ insofar as the composition
-    of career stages differs with the duration of inactivity.\fi}
+  \detail{A and B, being in the same career stage, have precisely
+    the same probability \(\pi_k\) of reentry.\ifresults{}
+    Pooling stages, we obtain \HarOne{} after one inactive year and
+    \HarThree{} after three, compared with \GapOne{} and \GapThree{}
+    empirically.\fi}
 
   \subhead{Rust}{Three years of publishing nothing}
-  \detail{By the time the second scientist went a year without publishing,
-    the third had gone three. In the HD hurdle model (HD-H), both
-    components are history-dependent. We give each a decaying
-    memory of prior output. For \(X_t=\log(1+Y_t)\),}
+  \detail{By the time A went a year without publishing, B had gone
+    three. In HD-H, we give both components a decaying memory of
+    prior output. For \(X_t=\log(1+Y_t)\),}
   \mathrow{H_t=\frac{\sum_{j=0}^{t-1}\rho^{t-1-j}X_j}
                       {\sum_{j=0}^{t-1}\rho^{t-1-j}},\quad H_0=0.}
-  \ifresults\else\resizebox{.97\linewidth}{!}{\memorydiagram}\par\vspace{.55cm}\fi
   \detail{With \(w_t=\mathbf 1\{Y_t>0\}\) and \(z_t=(1,X_t,w_t,H_t)^\top\),}
   \mathrow{\begin{aligned}
     \mathrm{logit}\,\Pr(w_{t+1}=1\mid z_t)&=\boldsymbol\beta_k^\top z_t,\\
@@ -337,21 +354,13 @@
   \detail{We constrain both coefficients on \(H_t\) to be nonnegative
     and select \(\rho\) by fivefold cross-validation across researchers\ifresults{}
     (\(\hat\rho=\FittedDecay\))\fi.}
-  \vspace{.45cm}
-  \detail{Our third scientist published exactly as much as our second,
-    exactly two years earlier. By the end of their seventh year, then,
-    \(H_6^{(3)}=\rho^2 H_6^{(2)}\).}
-
-  \subhead{Rust}{Approximately lognormal, again}
+  \detail{B's four productive years precede A's by two years, so \(H_6^{(B)}=\rho^2 H_6^{(A)}\).}
   \ifresults
+    \vspace{.5cm}
     \includegraphics[width=\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par
-    \detail{HD-H more closely recovers rank persistence and
-      reentry, though we still underestimate reentry after one year
-      (\HDOne{}) and overestimate it after three (\HDThree{}).
-      Across percentiles 1--99, the RMS difference between simulated
-      and empirical QQ residuals falls from \WalkQQ{} for GRW to
-      \HistoryQQ{} for HD-H.}
-    \vspace{.55cm}
+    \detail{HD-H still underestimates reentry after one year (\HDOne{})
+      and overestimates it after three (\HDThree{}).}
+    \vspace{.35cm}
     {\Lato\posterfont{28}{34}\color{Ink}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
       \toprule
@@ -362,23 +371,28 @@
     \end{tabular*}\par}
     \vspace{.45cm}
     \detail{Mean ratio is simulated over observed. Other columns give RMS errors.}
-  \else
-    \detail{Had we been satisfied with approximate lognormality, we
-      could have stopped at GRW. We went on to model rank persistence
-      and reentry, and found that HD-H also more closely
-      reproduced the empirical QQ residuals.}
   \fi
+
+  \vfill
+  \subhead{Teal}{Summary}
+  \detail{Had we been satisfied with approximate lognormality, we
+    could have stopped at GRW. In accounting for rank persistence and reentry, we find
+    ourselves better able to account for even the irregularities of
+    the cumulative distribution.\ifresults{} Across percentiles 1--99, the RMS
+    difference from the empirical QQ residuals falls from \WalkQQ{} for GRW to
+    \HistoryQQ{} for HD-H.\fi{}
+    \textbf{We recover the disparities Shockley observed without
+    presuming fixed differences in scientific ability.}}
 \end{minipage}
 
 \vskip 0pt plus 1filll
 \hairline
-\vspace{.65cm}
-{\centering\Lato\posterfont{39}{46}\color{Ink}%
-  In attempting to account for the temporal regularities of scientific productivity,
-  we find ourselves better able to account for even the irregularities of its cumulative distribution.\par}
-\vspace{.35cm}
-{\centering\Raleway\bfseries\posterfont{50}{57}\color{Ink}%
-  We can recover \textcolor{Teal}{the disparities Shockley observed} without presuming fixed differences in scientific ability.\par}
-\vspace*{1cm}
+\vspace{.5cm}
+{\Lato\posterfont{24}{28}\color{Body}%
+  \setbeamerfont{bibliography item}{size*={24}{28},series=\bfseries}
+  \setbeamercolor{bibliography item}{fg=Teal}
+  \bibliographystyle{posterrefs}
+  \noindent\bibliography{../manuscript/references}\par}
+\vspace*{.95cm}
 \end{frame}
 \end{document}
