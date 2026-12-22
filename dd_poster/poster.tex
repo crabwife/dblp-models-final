@@ -253,7 +253,7 @@
 
   \subhead{Teal}{First-order Markov dependence}
   \detail{For a first-order Markov process, the one- and two-year
-    transition matrices satisfy the Chapman--Kolmogorov relation}
+    transition matrices satisfy the CK relation}
   \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
   \detail{Shuffling subsequent histories among faculty of equal career
     age and output, we find evidence against a first-order Markov
@@ -282,7 +282,7 @@
 
   \subhead{Teal}{Departures from lognormality}
   \detail{For standardized logs \(L\) of positive twelve-year totals,
-    the Q--Q residual is \(D(p)=Q_L(p)-\Phi^{-1}(p)\). Scramble the
+    the QQ residual is \(D(p)=Q_L(p)-\Phi^{-1}(p)\). Scramble the
     years within each career and every residual stays put.}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par
@@ -291,7 +291,7 @@
       and the 99th percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)).}
   \else
     \vspace{.55cm}
-    \detail{Both Q--Q curves are approximately linear. Where the
+    \detail{Both QQ curves are approximately linear. Where the
       empirical curve falls below the diagonal, the simulated curve
       can depart from it in precisely the opposite direction.}
   \fi
@@ -349,13 +349,13 @@
       reentry, though we still underestimate reentry after one year
       (\SEOne{}) and overestimate it after three (\SEThree{}).
       Across percentiles 1--99, the RMS difference between simulated
-      and empirical Q--Q residuals falls from \WalkQQ{} for GRW to
+      and empirical QQ residuals falls from \WalkQQ{} for GRW to
       \HistoryQQ{} for SE-Hurdle-S.}
     \vspace{.55cm}
     {\Lato\posterfont{28}{34}\color{Ink}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
       \toprule
-      Model & Mean ratio & Q--Q & Rank & Reentry (pp)\\
+      Model & Mean ratio & QQ & Rank & Reentry (pp)\\
       \midrule
       \TemporalFitRows\\
       \bottomrule
@@ -366,7 +366,7 @@
     \detail{Had we been satisfied with approximate lognormality, we
       could have stopped at GRW. We went on to model rank persistence
       and reentry, and found that SE-Hurdle-S also more closely
-      reproduced the empirical Q--Q residuals.}
+      reproduced the empirical QQ residuals.}
   \fi
 \end{minipage}
 
@@ -374,8 +374,8 @@
 \hairline
 \vspace{.65cm}
 {\centering\Lato\posterfont{39}{46}\color{Ink}%
-  In attempting to account for the \textbf{temporal regularities} of scientific productivity,
-  we find ourselves better able to account for even the \textbf{irregularities} of its cumulative distribution.\par}
+  In attempting to account for the temporal regularities of scientific productivity,
+  we find ourselves better able to account for even the irregularities of its cumulative distribution.\par}
 \vspace{.35cm}
 {\centering\Raleway\bfseries\posterfont{50}{57}\color{Ink}%
   We can recover \textcolor{Teal}{the disparities Shockley observed} without presuming fixed differences in scientific ability.\par}
