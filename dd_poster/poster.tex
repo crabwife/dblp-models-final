@@ -79,7 +79,7 @@
     \renewcommand{\empiricaldir}{d_plot/output/preview}%
     \input{\empiricaldir/empirical.tex}\empiricaltrue}{}
 \fi
-\newcommand{\empiricalplot}[1]{\par\noindent\includegraphics[width=\linewidth]{\empiricaldir/#1.pdf}\par}
+\newcommand{\empiricalplot}[1]{{\centering\includegraphics[width=.95\linewidth]{\empiricaldir/#1.pdf}\par}}
 \newcommand{\plotfile}[1]{\par\noindent\includegraphics[width=\linewidth]{d_plot/output/#1.pdf}\par}
 \newcommand{\detail}[1]{{\Lato\ifempirical\posterfont{28}{32}\else\posterfont{32}{39}\fi\color{Body}#1\par}}
 \newcommand{\subhead}[2]{\par\ifempirical\vspace{0.65cm}\else\vspace{1.12cm}\fi\topic{#1}{#2}}
@@ -88,7 +88,7 @@
 % Illustrative traits and two seven-year histories, A and B.
 % The same four productive years occur two years earlier in B.
 \newcommand{\modeldiagram}{%
-  \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  \begin{tikzpicture}[x=1cm,y=1.18cm,>=stealth,
       every node/.style={text=Ink,font=\Lato\posterfont{28}{32},align=center,inner sep=0pt},
       factor/.style={fill=Rust!10!Apricot,draw=Rust,line width=1.6pt,
         minimum width=6.5cm,minimum height=4.3cm,rounded corners=6pt},
@@ -108,7 +108,7 @@
     \draw[Rule,line width=1.5pt] (0,12.1)--(34,12.1);
     \node[label,text=Teal] at (0,10.55) {HD-H\quad A scientist's publication history};
     \foreach \row/\who/\counts in {0/A/{0,0,4,4,3,1,0},1/B/{4,4,3,1,0,0,0}}{
-      \begin{scope}[yshift=-\row*3.9cm]
+      \begin{scope}[shift={(0,{-\row*3.9})}]
         \node[font=\Lato\bfseries\posterfont{32}{38}] at (.6,7.6) {\who};
         \draw[Rule,line width=1.5pt] (1.75,6.6)--(13,6.6);
         \foreach \v [count=\j from 0] in \counts{
@@ -132,14 +132,14 @@
 % Empirical regularities in the annual counts.
 \newcommand{\dynamicscallout}{%
   \par\noindent\begin{tikzpicture}
-    \node[fill=Teal!8!Apricot,rounded corners=12pt,inner sep=.8cm,
-      text width=\dimexpr\linewidth-1.6cm\relax,align=left] {%
+    \node[fill=Teal!8!Apricot,rounded corners=12pt,inner sep=1.1cm,
+      text width=\dimexpr\linewidth-2.2cm\relax,align=left] {%
       {\Lato\bfseries\posterfont{35}{40}\color{Teal}Temporal dynamics that Shockley's model misses\par}
-      \vspace{.45cm}
-      \detail{\textbf{Burstiness.} A scientist's publications tend cluster in time.}
-      \vspace{.35cm}
+      \vspace{.8cm}
+      \detail{\textbf{Burstiness.} A scientist's publications tend to cluster in time.}
+      \vspace{.8cm}
       \detail{\textbf{Rank persistence.} A scientist's recent ranks matter more than her early-career ranks as her career ages.}
-      \vspace{.35cm}
+      \vspace{.8cm}
       \detail{\textbf{Reentry.} The longer a scientist does not publish, the less likely she is to publish again.}};
   \end{tikzpicture}\par}
 
@@ -147,15 +147,22 @@
   \par\noindent\begin{minipage}[c]{#1\linewidth}\raggedright #2\end{minipage}\hfill%
   \begin{minipage}[c]{#3\linewidth}\raggedright #4\end{minipage}\par}
 
-% The manuscript's BibTeX entries supply the text and DOI of each reference.
+% make refs builds this small TeX include from ../manuscript/references.bib.
+% Read it before the frame so a single XeLaTeX pass has all labels and links.
+\newcommand{\posterrefs}{}
 \newcommand{\posterreference}[7]{%
-  \ifnum#1>1\hfill\fi
-  \begin{minipage}[t]{.315\linewidth}
-    \begin{thebibliography}{9}
-      \bibitem[#1]{#2}\raggedright\Lato\posterfont{24}{28}\color{Body}%
+  \csdef{ref:#2}{#1}%
+  \appto\posterrefs{%
+    \ifnum#1>1\hfill\fi
+    \begin{minipage}[t]{.315\linewidth}
+      \raggedright\Lato\posterfont{24}{28}\color{Body}%
+      \hypertarget{ref:#2}{\textcolor{Teal}{\textbf{[#1]}}}\enspace
       \href{https://doi.org/#7}{\textcolor{Teal}{\textbf{#3 (#4)}}}\enspace #5. #6.
-    \end{thebibliography}
-  \end{minipage}\ignorespaces}
+    \end{minipage}}}
+\newcommand{\postercite}[1]{%
+  \ifcsdef{ref:#1}{\hyperlink{ref:#1}{[\csuse{ref:#1}]}}%
+    {\PackageError{ddposter}{Unknown reference #1}{Run make refs in dd_poster.}}}
+\input{posterrefs.tex}
 
 \begin{document}
 \begin{frame}[t]
@@ -200,7 +207,7 @@
   \detail{In 1957, Nobel Prize-winning physicist William Shockley documented
     substantial disparities in scientific productivity. Over fixed periods,
     researchers' cumulative publication counts were approximately
-    lognormally distributed~\cite{product_of_factors_explains_lognormality_shockley1957}.}
+    lognormally distributed~\postercite{product_of_factors_explains_lognormality_shockley1957}.}
   \vspace{.45cm}
   \detail{A scientist's productivity \(P_i\), Shockley suggested, was
     quite literally the product of \(N\) stable, positive traits
@@ -217,30 +224,18 @@
   \detail{Where in this argument did we require that the factors
     be traits? And what, in summing a scientist's annual publication
     counts \(Y_t\), have we lost?}
-  \vspace{.7cm}
+  \vspace{\ifempirical 1.9cm\else .65cm\fi}
   \noindent\resizebox{\linewidth}{!}{\modeldiagram}\par
-  \vspace{.6cm}
+  \vspace{\ifempirical 1.9cm\else .65cm\fi}
   \detail{Consider A and B. Each published twelve papers in seven
     years, eleven of them in three consecutive years. It has been a year
     since A last published and three since B did. In our HD hurdle
     model (HD-H), each scientist's history informs both estimates.}
-  \vspace{.55cm}
+  \vspace{\ifempirical 1.65cm\else .65cm\fi}
   \detail{We examine the publication histories of \ifempirical\FacultyN{}\else
     92,527\fi{} faculty in the Academic Analytics Research Center data.}
-  \vspace{.55cm}
+  \vspace{\ifempirical 1.65cm\else .65cm\fi}
   \dynamicscallout
-  \ifempirical
-    \empiricalplot{burstiness}
-    \detail{Among \BurstN{} faculty observed for their first seven years
-      with at least one paper, the busiest three consecutive years account
-      for \PeakShare{} of output on average. Shuffle years within
-      careers and this falls to \ShuffleShare{} (\(p=\BurstP\)).}
-  \else
-    \vspace{.65cm}
-    \detail{We shuffle the years within each career. A scientist's
-      most productive year is just as productive after shuffling.
-      Her most productive three consecutive years, on average, are less so.}
-  \fi
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
@@ -256,6 +251,12 @@
       \else Including shorter histories with an observed subsequent year,
       \fi{} the probability of publishing next year is \GapOne{} after one
       inactive year and \GapThree{} after three.}
+    \vspace{.55cm}
+    \detail{\textcolor{Teal}{\textbf{Burstiness.}} Among \BurstN{} faculty
+      observed for their first seven years with at least one paper,
+      the busiest three consecutive years account for \PeakShare{} of output
+      on average. Shuffle years within careers and this falls to
+      \ShuffleShare{} (\(p=\BurstP\)).}
   \else
     \subhead{Teal}{Rank persistence}
     \detail{We compute Spearman rank
@@ -269,6 +270,10 @@
     \mathrow{r_d=\Pr(Y_{t+1}>0\mid D_t=d).}
     \detail{We find that the longer it has been since she last
       published, the less likely she is to publish next year.}
+    \subhead{Teal}{Burstiness}
+    \detail{We shuffle the years within each career. A scientist's
+      most productive year is just as productive after shuffling.
+      Her most productive three consecutive years, on average, are less so.}
   \fi
 
   \subhead{Teal}{First-order Markov dependence}
@@ -281,7 +286,7 @@
 
   \subhead{Teal}{A geometric random walk (GRW)}
   \detail{Suppose the factors in our product are year-to-year
-    changes in productivity. Following Zhang et al.~\cite{random_walk_reproduces_productivity_trajectories_zhang2026},
+    changes in productivity. Following Zhang et al.~\postercite{random_walk_reproduces_productivity_trajectories_zhang2026},
     we divide careers into stages. At stage \(k\), with \(\epsilon=0.49\),}
   \mathrow{\begin{aligned}
     Y_{t+1}&=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\},\\
@@ -305,7 +310,7 @@
     the QQ residual is \(D(p)=Q_L(p)-\Phi^{-1}(p)\). Scramble the
     years within each career and every residual stays put.}
   \ifresults
-    \includegraphics[width=\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par
+    {\centering\includegraphics[width=.96\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par}
     \detail{GRW departs from lognormality in the opposite direction at
       both the median (\(\WalkMedian\) vs.\ \(\DataMedian\) empirically)
       and the 99th percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)).}
@@ -321,7 +326,7 @@
   \sectiontitle{Rust}{03\quad HURDLE MODELS}{A year of publishing nothing}
   \detail{For both A and B, \(Y_t=0\). Under GRW, each reenters
     if \(Z_t>0\). In a first-order hurdle model
-    (H-AR(1))~\cite{longitudinal_zero_and_positive_outcomes_farewell2017},
+    (H-AR(1))~\postercite{longitudinal_zero_and_positive_outcomes_farewell2017},
     we model separately \emph{whether} a scientist publishes,}
   \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
     \begin{cases}
@@ -388,11 +393,7 @@
 \vskip 0pt plus 1filll
 \hairline
 \vspace{.5cm}
-{\Lato\posterfont{24}{28}\color{Body}%
-  \setbeamerfont{bibliography item}{size*={24}{28},series=\bfseries}
-  \setbeamercolor{bibliography item}{fg=Teal}
-  \bibliographystyle{posterrefs}
-  \noindent\bibliography{../manuscript/references}\par}
+\noindent\posterrefs\par
 \vspace*{.95cm}
 \end{frame}
 \end{document}
