@@ -97,7 +97,7 @@
       flow/.style={draw=Teal,line width=2.6pt,->,rounded corners=6pt},
       label/.style={anchor=west,font=\Lato\bfseries\posterfont{34}{39}}]
     \path[use as bounding box] (0,0) rectangle (34,20);
-    \node[label,text=Rust] at (0,19) {Shockley\quad Fixed traits of a scientist};
+    \node[label,text=Rust] at (0,19) {Shockley's fixed traits of a scientist's talent};
     \node[factor] at (3.35,15.4) {\(F_{i1}\)\\Choose a\\problem};
     \node at (7.7,15.4) {\(\times\)};
     \node[factor] at (12.05,15.4) {\(F_{i2}\)\\Work on it};
@@ -227,10 +227,7 @@
   \vspace{\ifempirical 1.9cm\else .65cm\fi}
   \noindent\resizebox{\linewidth}{!}{\modeldiagram}\par
   \vspace{\ifempirical 1.9cm\else .65cm\fi}
-  \detail{Consider A and B. Each published twelve papers in seven
-    years, eleven of them in three consecutive years. It has been a year
-    since A last published and three since B did. In our HD hurdle
-    model (HD-H), each scientist's history informs both estimates.}
+  \detail{Consider scientists A and B. Each published twelve papers in seven years, eleven of them in three consecutive years. It has been a year since A last published and three since B did. In our history-dependent hurdle model (HD-H), each scientist's history informs both estimates.}
   \vspace{\ifempirical 1.65cm\else .65cm\fi}
   \detail{We examine the publication histories of \ifempirical\FacultyN{}\else
     92,527\fi{} faculty in the Academic Analytics Research Center data.}
@@ -239,8 +236,8 @@
 \end{minipage}\hfill%
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
-  \sectiontitle{Teal}{02\quad EMPIRICAL DYNAMICS}{In the intervening years}
-  \detail{Let \(R_t\) denote the ranks of \ifempirical\CompleteN{} \fi faculty by output in career year \(t\).}
+  \sectiontitle{Teal}{02\quad EMPIRICAL DYNAMICS}{}
+  \subhead{Teal}{Temporal regularities}
   \ifempirical
     \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
     \detail{\textcolor{Teal}{\textbf{Rank persistence.}} Spearman's \(\rho_S\)
@@ -306,14 +303,13 @@
   \fi
 
   \subhead{Teal}{Departures from lognormality}
-  \detail{For standardized logs \(L\) of positive twelve-year totals,
-    the QQ residual is \(D(p)=Q_L(p)-\Phi^{-1}(p)\). Scramble the
-    years within each career and every residual stays put.}
+\detail{The QQ residual is the signed vertical distance
+    from the diagonal on the QQ plot.}
   \ifresults
     {\centering\includegraphics[width=.96\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par}
     \detail{GRW departs from lognormality in the opposite direction at
       both the median (\(\WalkMedian\) vs.\ \(\DataMedian\) empirically)
-      and the 99th percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)).}
+      and the 99th percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)); visually, it takes on approximately the opposite shape as the empirical trend, while HD-H matches it.}
   \else
     \vspace{.55cm}
     \detail{Both QQ curves are approximately linear. Where the
