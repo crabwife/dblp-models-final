@@ -52,14 +52,14 @@
 \newcommand{\meeting}{Dynamics Days 2027}
 \newcommand{\posterfont}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\hairline}{\par\nointerlineskip{\color{Rule}\hrule height 1.8pt}\par}
-\newcommand{\sectiontitle}[3]{%
-  {\Lato\bfseries\posterfont{29}{35}\color{#1}#2\par}
-  \vspace{0.42cm}
-  {\Raleway\bfseries\posterfont{52}{61}\color{Ink}#3\par}
-  \vspace{0.58cm}}
-\newcommand{\topic}[2]{%
-  {\Lato\bfseries\posterfont{41}{48}\color{#1}#2\par}
-  \vspace{0.35cm}}
+% One numbered title per column, one style for all headings within it.
+\newcommand{\sectiontitle}[2]{%
+  {\Lato\bfseries\posterfont{51}{58}\color{Ink}\textcolor{Rust}{#1}\enspace #2\par}
+  \vspace{.52cm}\hairline}
+\newcommand{\subhead}[1]{%
+  \par\vspace{.72cm}
+  {\Lato\bfseries\posterfont{39}{45}\color{Teal}#1\par}
+  \vspace{.4cm}}
 \newcommand{\bodyfont}{\Lato\mdseries\posterfont{38}{49}\color{Body}\raggedright}
 
 % Only show estimates after the last notebook finishes.
@@ -83,29 +83,30 @@
 \newcommand{\plotfile}[1]{\par\noindent\includegraphics[width=\linewidth]{d_plot/output/#1.pdf}\par}
 \newcommand{\detailfont}{\posterfont{28}{32}}
 \newcommand{\detail}[1]{{\Lato\detailfont\color{Body}#1\par}}
-\newcommand{\subhead}[2]{\par\ifempirical\vspace{0.65cm}\else\vspace{1.12cm}\fi\topic{#1}{#2}}
 \newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifempirical\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Ink}\(\displaystyle #1\)\par}\vspace{0.5cm}}
 
 % Fixed factors across traits and random growth factors over time.
-\newcommand{\modeldiagram}{%
+\newcommand{\traitdiagram}{%
   \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
       every node/.style={text=Ink,font=\Lato\posterfont{28}{32},align=center,inner sep=0pt},
       factor/.style={fill=Rust!10!Apricot,draw=Rust,line width=1.6pt,
-        minimum width=6.5cm,minimum height=4.3cm,rounded corners=6pt},
+        minimum width=6.5cm,minimum height=4.3cm,rounded corners=6pt}]
+    \path[use as bounding box] (0,0) rectangle (34,4.6);
+    \node[factor] at (3.35,2.3) {\(F_{i1}\)\\Choose a\\problem};
+    \node at (7.7,2.3) {\(\times\)};
+    \node[factor] at (12.05,2.3) {\(F_{i2}\)\\Work on it};
+    \node at (17.35,2.3) {\(\times\cdots\times\)};
+    \node[factor] at (22.65,2.3) {\(F_{iN}\)\\Persist with\\revisions};
+    \draw[Rust,line width=2.6pt,->] (26.3,2.3)--(28.1,2.3);
+    \node at (31.1,2.3) {\(\displaystyle P_i\)\\Productivity};
+  \end{tikzpicture}}
+
+\newcommand{\walkdiagram}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+      every node/.style={text=Ink,font=\Lato\posterfont{28}{32},align=center,inner sep=0pt},
       year/.style={fill=Teal!9!Apricot,draw=Teal,line width=1.6pt,
-        minimum width=4.6cm,minimum height=3.25cm,rounded corners=6pt},
-      label/.style={anchor=west,font=\Lato\bfseries\posterfont{34}{39}}]
-    \path[use as bounding box] (0,0) rectangle (34,20);
-    \node[label,text=Rust] at (0,19) {Shockley multiplies fixed traits};
-    \node[factor] at (3.35,15.6) {\(F_{i1}\)\\Choose a\\problem};
-    \node at (7.7,15.6) {\(\times\)};
-    \node[factor] at (12.05,15.6) {\(F_{i2}\)\\Work on it};
-    \node at (17.35,15.6) {\(\times\cdots\times\)};
-    \node[factor] at (22.65,15.6) {\(F_{iN}\)\\Persist with\\revisions};
-    \draw[Rust,line width=2.6pt,->] (26.3,15.6)--(28.1,15.6);
-    \node at (31.1,15.6) {\(\displaystyle P_i\)\\Productivity};
-    \draw[Rule,line width=1.5pt] (0,12.3)--(34,12.3);
-    \node[label,text=Teal] at (0,10.7) {A geometric random walk (GRW)};
+        minimum width=4.6cm,minimum height=3.25cm,rounded corners=6pt}]
+    \path[use as bounding box] (0,0) rectangle (34,8.6);
     \node[year] (first) at (2.5,6.8) {\(Y_0\)\\Year 0};
     \node[year] (second) at (11.9,6.8) {\(Y_1\)\\Year 1};
     \node[year] (third) at (21.3,6.8) {\(Y_2\)\\Year 2};
@@ -209,7 +210,8 @@
 \noindent
 \begin{minipage}[t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Rust}{01\quad SHOCKLEY (1957)}{The product of scientific ability}
+  \sectiontitle{01}{Cumulative productivity}
+  \subhead{The product of scientific ability}
   \detail{In 1957, Nobel Prize-winning physicist William Shockley documented
     substantial disparities in scientific productivity. Over fixed periods,
     researchers' cumulative publication counts were approximately
@@ -217,6 +219,8 @@
   \vspace{.45cm}
   \detail{A scientist's productivity \(P_i\), Shockley suggested, was literally the product of \(N\) stable, positive traits
     \(F_{in}\) of `scientific ability.'}
+  \vspace{.7cm}
+  \noindent\resizebox{\linewidth}{!}{\traitdiagram}\par
   \mathrow{P_i=\prod_{n=1}^{N} F_{in}
     \quad\Longrightarrow\quad
     \log P_i = \sum_{n=1}^{N} \log F_{in}.
@@ -231,12 +235,13 @@
     \textbf{Shockley's model is atemporal.} A scientist might publish
     twelve papers in a single year or one a year for twelve years.
     His model makes no distinction between the two; atemporality costs understanding the actual process of scientific productivity.}
-  \vspace{.65cm}
+
+  \subhead{A geometric random walk (GRW)}
   \detail{Where, in taking the logarithm of a product, is it required
     that the factors be traits? Nowhere. Suppose the factors are year-to-year changes
     in productivity instead.}
   \vspace{.85cm}
-  \noindent\resizebox{\linewidth}{!}{\modeldiagram}\par
+  \noindent\resizebox{\linewidth}{!}{\walkdiagram}\par
   \vspace{.85cm}
   \detail{Consider the geometric random walk as a counterexample.
     We divide careers into stages~\postercite{random_walk_reproduces_productivity_trajectories_zhang2026}. All scientists at stage \(k\) draw their annual growth factors from the same distribution. With \(\epsilon=0.49\) to handle $\log 0$,}
@@ -255,97 +260,96 @@
 \ifempirical\else\renewcommand{\detailfont}{\posterfont{32}{39}}\fi
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
-  \sectiontitle{Teal}{02\quad EMPIRICAL DYNAMICS}{Temporal regularities}
+  \sectiontitle{02}{Annual productivity}
+  \subhead{Temporal regularities}
   \ifempirical
     \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
-    \detail{\textcolor{Teal}{\textbf{Rank persistence.}} Among \CompleteN{} faculty, Spearman's \(\rho_S\)
+    \detail{\textbf{Rank persistence.} Among \CompleteN{} faculty, Spearman's \(\rho_S\)
       between ranks at entry and eleven years later is \StartRank{}.
       At lags of five and three years it is \LagFive{} and \LagThree{}.}
     \vspace{.55cm}
-    \detail{\textcolor{Teal}{\textbf{Reentry.}} \ifresults Among these same faculty,
+    \detail{\textbf{Reentry.} \ifresults Among these same faculty,
       \else Including shorter histories with an observed subsequent year,
       \fi{} the probability of publishing next year is \GapOne{} after one
       inactive year and \GapThree{} after three.}
     \vspace{.55cm}
-    \detail{\textcolor{Teal}{\textbf{Burstiness.}} Among \BurstN{} faculty
+    \detail{\textbf{Burstiness.} Among \BurstN{} faculty
       observed for their first seven years with at least one paper,
       the busiest three consecutive years account for \PeakShare{} of output
       on average. Shuffle years within careers and this falls to
       \ShuffleShare{} (\(p=\BurstP\)).}
   \else
-    \subhead{Teal}{Rank persistence}
-    \detail{We compute Spearman rank
+    \detail{\textbf{Rank persistence.} We compute Spearman rank
       correlations with rank at entry, and at lags of five and three years,}
     \mathrow{\rho_S(R_t,R_0),\quad \rho_S(R_t,R_{t-5}),\quad \rho_S(R_t,R_{t-3}).}
     \detail{Eleven years later, rank still correlates with rank at entry,
       and considerably more so with rank five and three years prior.}
-    \subhead{Teal}{Reentry}
-    \detail{Let \(D_t\) count the consecutive inactive
+    \vspace{.55cm}
+    \detail{\textbf{Reentry.} Let \(D_t\) count the consecutive inactive
       years since a scientist last published. Her probability of reentry is}
     \mathrow{r_d=\Pr(Y_{t+1}>0\mid D_t=d).}
     \detail{We find that the longer it has been since she last
       published, the less likely she is to publish next year.}
-    \subhead{Teal}{Burstiness}
-    \detail{We shuffle the years within each career. A scientist's
+    \vspace{.55cm}
+    \detail{\textbf{Burstiness.} We shuffle the years within each career. A scientist's
       most productive year is just as productive after shuffling.
       Her most productive three consecutive years, on average, are less so.}
   \fi
 
-  \subhead{Teal}{First-order Markov dependence}
-  \detail{For a first-order Markov process, the one- and two-year
-    transition matrices satisfy the Chapman--Kolmogorov (CK) relation}
-  \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
-  \detail{Shuffling subsequent histories among faculty of equal career
-    age and output, we find evidence against a first-order Markov
-    description of annual productivity\ifresults{} (\(p=\CkP\))\fi.}
-
   \ifresults
     \vspace{.55cm}
-    \detail{GRW is first-order Markov. It also overestimates the mean and
+    \detail{GRW overestimates the mean and
       standard deviation of twelve-year totals by factors of \WalkMean{}
       and \WalkSpread{}, respectively. Rank correlation between years
       0 and 11 falls from \StartRank{} in the data to \WalkRank{} in simulation.}
   \else
     \vspace{.55cm}
-    \detail{GRW is first-order Markov. It considerably overestimates
+    \detail{GRW considerably overestimates
       the mean and standard deviation of twelve-year totals and
       underestimates rank persistence.}
   \fi
 
-  \subhead{Rust}{A year of publishing nothing}
+  \subhead{Does this year's output suffice?}
+  \detail{In GRW, given career stage and this year's output, earlier
+    years tell us nothing further about next year's output. For a
+    first-order Markov process, the one- and two-year transition
+    matrices satisfy the Chapman--Kolmogorov relation}
+  \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
+  \detail{Shuffling subsequent histories among faculty of equal career
+    age and output, we find evidence against a first-order Markov
+    description of annual productivity\ifresults{} (\(p=\CkP\))\fi.}
+
+  \subhead{A year of publishing nothing}
+  \detail{In GRW, the same draw determines both \emph{whether} a
+    scientist publishes and, if so, \emph{how much}. How far can we
+    get by modeling the two separately, before accounting for any
+    of the history we have just found to matter?}
+  \vspace{.55cm}
+  \detail{For this comparison we deliberately retain the first-order
+    assumption in a hurdle model (H-AR(1))~\postercite{longitudinal_zero_and_positive_outcomes_farewell2017}.\ifresults{} It comes considerably closer to the
+    observed mean twelve-year total than GRW does, yet fares slightly
+    worse on rank persistence.\fi}
+  \vspace{.55cm}
   \detail{Consider scientists A and B. Each published twelve papers
     in seven years, eleven of them in three consecutive years.}
-  \vspace{.45cm}
+  \vspace{.55cm}
   \noindent\resizebox{\linewidth}{!}{\histories}\par
-  \vspace{.45cm}
-  \detail{Neither published this year. In GRW, the same draw \(Z_t\)
-    determines whether a scientist publishes next year and, if so,
-    how much. For A and B, \(Y_t=0\), so each reenters if \(Z_t>0\).
-    In a first-order hurdle model
-    (H-AR(1))~\postercite{longitudinal_zero_and_positive_outcomes_farewell2017},
-    we model separately \emph{whether} a scientist publishes,}
-  \mathrow{\Pr(Y_{t+1}>0\mid Y_t=y)=
-    \begin{cases}
-       \pi_k,&y=0,\\
-       1-\ell(c_k+d\log(y+\epsilon)),&y>0, 
-    \end{cases}}
-  \detail{where \(\ell\) is logistic, and, given that she does, \emph{how much},}
-  \mathrow{Y_{t+1}\mid Y_{t+1}>0,Y_t=y\sim
-    \begin{cases}
-       \mathrm{Exp}(\bar m),&y=0,\\
-       \mathrm{Lognormal}(a_k+b_k\log y,s_k^2),&y>0.
-    \end{cases}}
-  \detail{A and B, being in the same career stage, have precisely
-    the same probability \(\pi_k\) of reentry, however long it has
-    been since either last published.\ifresults{}
-    Pooling stages, we obtain \HarOne{} after one inactive year and
-    \HarThree{} after three, compared with \GapOne{} and \GapThree{}
-    empirically.\fi}
-
+  \vspace{.55cm}
+  \detail{Neither published this year. At career stage \(k\), H-AR(1)
+    gives both the same probability of reentry, regardless of the
+    number \(D_t\) of consecutive inactive years.}
+  \mathrow{\Pr(Y_{t+1}>0\mid D_t=d,k)=\pi_k,\qquad d\geq 1.}
+  \ifresults
+    \detail{The mix of career stages can, however, differ with the
+      length of the hiatus. Pooling stages, we obtain \HarOne{} after
+      one inactive year and \HarThree{} after three, compared with
+      \GapOne{} and \GapThree{} empirically.}
+  \fi
 \end{minipage}\hfill%
 \begin{minipage}[t][73.6cm][t]{0.30\linewidth}
   \bodyfont
-  \sectiontitle{Rust}{03\quad HISTORY DEPENDENCE}{Three years of publishing nothing}
+  \sectiontitle{03}{History dependence}
+  \subhead{Three years of publishing nothing}
   \detail{By the time A went a year without publishing, B had gone
     three. In our history-dependent hurdle model (HD-H), we give both
     components a decaying memory of prior output. For \(X_t=\log(1+Y_t)\),}
@@ -362,18 +366,18 @@
   \detail{B's four productive years precede A's by two years, so \(H_6^{(B)}=\rho^2 H_6^{(A)}\).}
   \ifresults
     \vspace{.5cm}
-    {\centering\includegraphics[width=.95\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par}
+    {\centering\includegraphics[width=.93\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par}
     \detail{HD-H more closely recovers rank persistence and reentry.
-      We still underestimate reentry after one year (\HDOne{}) and
-      overestimate it after three (\HDThree{}).}
+      We still underestimate reentry after one year (\HDOne{})
+      and overestimate it after three (\HDThree{}).}
   \fi
 
-  \subhead{Teal}{Departures from lognormality}
-  \detail{The QQ residual is the signed vertical distance
-    from the diagonal on the QQ plot.}
+  \subhead{Departures from lognormality}
+  \detail{QQ residuals are signed vertical distances from the diagonal.}
   \ifresults
     {\centering\includegraphics[width=.96\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par}
-    \detail{GRW departs in the opposite direction at the median
+    \detail{GRW departs from lognormality in the opposite direction
+      at the median
       (\(\WalkMedian\) vs.\ \(\DataMedian\) empirically) and the 99th
       percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)). HD-H follows the
       empirical curve more closely.}
@@ -397,7 +401,7 @@
   \fi
 
   \vfill
-  \subhead{Teal}{Summary}
+  \subhead{Summary}
   \detail{Had we been satisfied with approximate lognormality, we
     could have stopped at GRW. In accounting for rank persistence and reentry, we find
     ourselves better able to account for even the irregularities of
