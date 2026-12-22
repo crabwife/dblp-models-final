@@ -215,45 +215,40 @@
     researchers' cumulative publication counts were approximately
     lognormally distributed~\postercite{product_of_factors_explains_lognormality_shockley1957}.}
   \vspace{.45cm}
-  \detail{A scientist's productivity \(P_i\), Shockley suggested, was
-    quite literally the product of \(N\) stable, positive traits
+  \detail{A scientist's productivity \(P_i\), Shockley suggested, was literally the product of \(N\) stable, positive traits
     \(F_{in}\) of `scientific ability.'}
   \mathrow{P_i=\prod_{n=1}^{N} F_{in}
     \quad\Longrightarrow\quad
     \log P_i = \sum_{n=1}^{N} \log F_{in}.
   }
-  \detail{The logarithm of a product is, after all, a sum. For
-    independent, identically distributed \(\log F_{in}\) of finite
+  \detail{The logarithm of a product is a sum; for
+    independent factors \(\log F_{in}\) of finite
     variance and large \(N\), the central limit theorem gives us an
-    approximately normal \(\log P_i\) and hence an approximately lognormal \(P_i\).}
+    approximately normal \(\log P_i\) and therefore an approximately lognormal \(P_i\).}
   \vspace{.65cm}
-  \detail{There is something curious about this explanation.
+  \detail{There is something incomplete about this explanation.
     Scientific productivity accumulates over time, and yet
     \textbf{Shockley's model is atemporal.} A scientist might publish
     twelve papers in a single year or one a year for twelve years.
-    His model makes no distinction between the two.}
+    His model makes no distinction between the two; atemporality costs understanding the actual process of scientific productivity.}
   \vspace{.65cm}
-  \detail{Where, in taking the logarithm of a product, did we require
-    that the factors be traits? Suppose they are year-to-year changes
-    in productivity.}
+  \detail{Where, in taking the logarithm of a product, is it required
+    that the factors be traits? Nowhere. Suppose the factors are year-to-year changes
+    in productivity instead.}
   \vspace{.85cm}
   \noindent\resizebox{\linewidth}{!}{\modeldiagram}\par
   \vspace{.85cm}
   \detail{Consider the geometric random walk as a counterexample.
-    Following Zhang et al.~\postercite{random_walk_reproduces_productivity_trajectories_zhang2026},
-    we divide careers into stages. All scientists at stage \(k\) draw
-    their annual growth factors from the same distribution. With \(\epsilon=0.49\),}
-  \mathrow{\begin{aligned}
-    Y_{t+1}&=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\},\\
-    Z_t&\sim\mathcal N(\mu_k,\sigma_k^2)\quad\text{independently.}
-  \end{aligned}}
+    We divide careers into stages~\postercite{random_walk_reproduces_productivity_trajectories_zhang2026}. All scientists at stage \(k\) draw their annual growth factors from the same distribution. With \(\epsilon=0.49\) to handle $\log 0$,}
+  \mathrow{
+    Y_{t+1}=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\}, \quad Z_t\sim\mathcal N(\mu_k,\sigma_k^2)}
   \detail{The walk, too, yields approximately lognormal twelve-year
     totals. Lognormality alone, then, leaves us no way of distinguishing
     between the two explanations.}
   \vspace{.8cm}
   \detail{To see how well the walk describes the intervening years,
     we examine the publication histories of \ifempirical\FacultyN{}\else
-    92,527\fi{} faculty in the Academic Analytics Research Center data.}
+    92,527\fi{} faculty in data furnished by the Academic Analytics Research Center.}
   \vspace{.85cm}
   \dynamicscallout
 \end{minipage}\hfill%
