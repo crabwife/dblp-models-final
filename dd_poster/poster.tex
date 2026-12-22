@@ -65,7 +65,7 @@
 % Only show estimates after the last notebook finishes.
 \newif\ifresults
 \IfFileExists{d_plot/output/ready.tex}{\input{d_plot/output/ready.tex}%
-  \ifdefined\TemporalFitRows\resultstrue\else
+  \ifdefined\HDOne\resultstrue\else
     \PackageWarningNoLine{ddposter}{Rebuild figures with make full for the model comparisons}%
   \fi}{\resultsfalse}
 
@@ -220,10 +220,10 @@
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
   \sectiontitle{Teal}{02\quad EMPIRICAL DYNAMICS}{In the intervening years}
-  \detail{We rank \ifempirical\CompleteN{} \fi faculty by annual output for twelve years.}
+  \detail{Let \(R_t\) denote the ranks of \ifempirical\CompleteN{} \fi faculty by output in career year \(t\).}
   \ifempirical
     \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
-    \detail{\textcolor{Teal}{\textbf{Rank persistence.}} With names intact, Spearman's \(\rho\)
+    \detail{\textcolor{Teal}{\textbf{Rank persistence.}} With names intact, Spearman's \(\rho_S\)
       between ranks at entry and eleven years later is \StartRank{}.
       At lags of five and three years it is \LagFive{} and \LagThree{}.}
     \vspace{.55cm}
@@ -238,7 +238,7 @@
     \detail{Had we actually scrambled the names, we would have lost a
       considerable amount of information. We compute Spearman rank
       correlations with rank at entry, and at lags of five and three years,}
-    \mathrow{\rho_S(Y_t,Y_0),\quad \rho_S(Y_t,Y_{t-5}),\quad \rho_S(Y_t,Y_{t-3}).}
+    \mathrow{\rho_S(R_t,R_0),\quad \rho_S(R_t,R_{t-5}),\quad \rho_S(R_t,R_{t-3}).}
     \detail{Eleven years later, rank still correlates with rank at entry,
       and considerably more so with rank five and three years prior.}
     \subhead{Teal}{Reentry}
@@ -323,9 +323,9 @@
 
   \subhead{Rust}{Three years of publishing nothing}
   \detail{By the time the second scientist went a year without publishing,
-    the third had gone three. We give both components of a stagewise
-    self-exciting hurdle model (SE-Hurdle-S) a decaying memory of
-    prior output. For \(X_t=\log(1+Y_t)\),}
+    the third had gone three. In the HD hurdle model (HD-H), both
+    components are history-dependent. We give each a decaying
+    memory of prior output. For \(X_t=\log(1+Y_t)\),}
   \mathrow{H_t=\frac{\sum_{j=0}^{t-1}\rho^{t-1-j}X_j}
                       {\sum_{j=0}^{t-1}\rho^{t-1-j}},\quad H_0=0.}
   \ifresults\else\resizebox{.97\linewidth}{!}{\memorydiagram}\par\vspace{.55cm}\fi
@@ -345,12 +345,12 @@
   \subhead{Rust}{Approximately lognormal, again}
   \ifresults
     \includegraphics[width=\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par
-    \detail{SE-Hurdle-S more closely recovers rank persistence and
+    \detail{HD-H more closely recovers rank persistence and
       reentry, though we still underestimate reentry after one year
-      (\SEOne{}) and overestimate it after three (\SEThree{}).
+      (\HDOne{}) and overestimate it after three (\HDThree{}).
       Across percentiles 1--99, the RMS difference between simulated
       and empirical QQ residuals falls from \WalkQQ{} for GRW to
-      \HistoryQQ{} for SE-Hurdle-S.}
+      \HistoryQQ{} for HD-H.}
     \vspace{.55cm}
     {\Lato\posterfont{28}{34}\color{Ink}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -365,7 +365,7 @@
   \else
     \detail{Had we been satisfied with approximate lognormality, we
       could have stopped at GRW. We went on to model rank persistence
-      and reentry, and found that SE-Hurdle-S also more closely
+      and reentry, and found that HD-H also more closely
       reproduced the empirical QQ residuals.}
   \fi
 \end{minipage}
