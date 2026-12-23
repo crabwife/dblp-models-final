@@ -47,7 +47,7 @@
   Aanjaneya Kumar\affmark{3}\hfill
   Daniel B. Larremore\affmark{3,4}\hfill
   Aaron Clauset\affmark{3,4}\hfill
-  Sam Zhang\affmark{1,2,3,4}}
+  Sam Zhang\affmark{1,2,3}}
 
 \newcommand{\meeting}{Dynamics Days 2027}
 \newcommand{\posterfont}[2]{\fontsize{#1}{#2}\selectfont}
@@ -136,18 +136,21 @@
     }
   \end{tikzpicture}}
 
-% Empirical regularities in the annual counts.
-\newcommand{\dynamicscallout}{%
+% A within-career permutation preserves totals and changes the order.
+\newcommand{\shufflecallout}{%
   \par\noindent\begin{tikzpicture}
     \node[fill=Teal!8!Apricot,rounded corners=12pt,inner sep=1.1cm,
       text width=\dimexpr\linewidth-2.2cm\relax,align=left] {%
-      {\Lato\bfseries\posterfont{35}{40}\color{Teal}Temporal dynamics that Shockley's model misses\par}
-      \vspace{.8cm}
-      \detail{\textbf{Burstiness.} A scientist's publications tend to cluster in time.}
-      \vspace{.8cm}
-      \detail{\textbf{Rank persistence.} A scientist's recent ranks matter more than her early-career ranks as her career ages.}
-      \vspace{.8cm}
-      \detail{\textbf{Reentry.} The longer a scientist does not publish, the less likely she is to publish again.}};
+      {\Lato\bfseries\posterfont{35}{40}\color{Teal}What survives aggregation?\par}
+      \vspace{.65cm}
+      \raggedright
+      \detail{Take each scientist's annual publication counts and
+        shuffle them. Every scientist retains her cumulative productivity,
+        and even the departures from lognormality are preserved exactly.}
+      \vspace{.55cm}
+      \detail{Her most productive year is just as productive as it was
+        before shuffling. Her most productive three consecutive years,
+        however, need no longer be.}};
   \end{tikzpicture}\par}
 
 \newcommand{\sidebyside}[4]{%
@@ -197,9 +200,12 @@
 \begin{minipage}[c]{0.24\linewidth}
   \centering
   {\Lato\bfseries\posterfont{32}{38}\color{Rust}\MakeUppercase{\meeting}\par}
-  \vspace{1.2cm}
-  \noindent\raisebox{-.5\height}{\includegraphics[width=.44\linewidth]{logos/uvm.png}}\hfill%
-  \raisebox{-.5\height}{\includegraphics[width=.47\linewidth]{logos/vcsi.png}}\par
+  \vspace{.57cm}
+  \noindent\makebox[.48\linewidth]{\raisebox{-.5\height}{\includegraphics[height=2.9cm]{logos/uvm.png}}}\hfill%
+  \makebox[.48\linewidth]{\raisebox{-.5\height}{\includegraphics[height=2.9cm]{logos/vcsi.png}}}\par
+  \vspace{.44cm}
+  \noindent\makebox[.48\linewidth]{\raisebox{-.5\height}{\includegraphics[width=.48\linewidth]{logos/cu-boulder.png}}}\hfill%
+  \makebox[.48\linewidth]{\raisebox{-.5\height}{\includegraphics[height=2.86cm]{logos/sfi.png}}}\par
 \end{minipage}
 
 \vspace{0.85cm}
@@ -225,37 +231,43 @@
     \quad\Longrightarrow\quad
     \log P_i = \sum_{n=1}^{N} \log F_{in}.
   }
-  \detail{The logarithm of a product is a sum; for
-    independent factors \(\log F_{in}\) of finite
-    variance and large \(N\), the central limit theorem gives us an
-    approximately normal \(\log P_i\) and therefore an approximately lognormal \(P_i\).}
+  \detail{The logarithm of a product is a sum. If the \(\log F_{in}\)
+    are independent and identically distributed with finite variance,
+    the central limit theorem gives us, for large \(N\), an approximately
+    normal \(\log P_i\) and therefore an approximately lognormal \(P_i\).}
   \vspace{.65cm}
-  \detail{There is something incomplete about this explanation.
-    Scientific productivity accumulates over time, and yet
-    \textbf{Shockley's model is atemporal.} A scientist might publish
-    twelve papers in a single year or one a year for twelve years.
-    His model makes no distinction between the two; atemporality costs understanding the actual process of scientific productivity.}
+  \detail{Shockley thus provides an explanation for the approximately
+    lognormal distribution of scientific productivity. Whether differences
+    in scientific ability are necessary to produce such a distribution,
+    however, is another matter.}
 
   \subhead{A geometric random walk (GRW)}
-  \detail{Where, in taking the logarithm of a product, is it required
-    that the factors be traits? Nowhere. Suppose the factors are year-to-year changes
-    in productivity instead.}
+  \detail{Consider an alternative multiplicative process in which the
+    factors represent successive changes in an individual's productivity
+    over time. Scientists may then differ considerably in their cumulative
+    productivity even if they draw their annual growth factors from
+    precisely the same distribution.}
   \vspace{.85cm}
   \noindent\resizebox{\linewidth}{!}{\walkdiagram}\par
   \vspace{.85cm}
-  \detail{Consider the geometric random walk as a counterexample.
-    We divide careers into stages~\postercite{random_walk_reproduces_productivity_trajectories_zhang2026}. All scientists at stage \(k\) draw their annual growth factors from the same distribution. With \(\epsilon=0.49\) to handle $\log 0$,}
+  \detail{We divide careers into stages~\postercite{random_walk_reproduces_productivity_trajectories_zhang2026}.
+    Let \(Y_t\) denote a scientist's output in career year \(t\).
+    At stage \(k\), with \(\epsilon=0.49\) to handle \(\log 0\),}
   \mathrow{
     Y_{t+1}=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\}, \quad Z_t\sim\mathcal N(\mu_k,\sigma_k^2)}
-  \detail{The walk, too, yields approximately lognormal twelve-year
-    totals. Lognormality alone, then, leaves us no way of distinguishing
-    between the two explanations.}
+  \detail{What we have described multiplicatively is annual productivity.
+    We obtain a scientist's twelve-year total by summing her annual
+    counts. These totals, too, are approximately lognormal. Lognormality
+    alone, then, leaves us no way of distinguishing between the two
+    explanations.}
   \vspace{.8cm}
-  \detail{To see how well the walk describes the intervening years,
-    we examine the publication histories of \ifempirical\FacultyN{}\else
-    92,527\fi{} faculty in data furnished by the Academic Analytics Research Center.}
+  \detail{A scientist's productivity varies from year to year.
+    Shockley's atemporal model leaves this variation unspecified.
+    To see how well the walk describes it, we examine the publication
+    histories of \ifempirical\FacultyN{}\else 92,527\fi{} faculty in
+    data furnished by the Academic Analytics Research Center.}
   \vspace{.85cm}
-  \dynamicscallout
+  \shufflecallout
 \end{minipage}\hfill%
 \ifempirical\else\renewcommand{\detailfont}{\posterfont{32}{39}}\fi
 \begin{minipage}[t]{0.34\linewidth}
@@ -367,17 +379,15 @@
   \ifresults
     \vspace{.5cm}
     {\centering\includegraphics[width=.93\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par}
-    \detail{HD-H more closely recovers rank persistence and reentry.
-      We still underestimate reentry after one year (\HDOne{})
-      and overestimate it after three (\HDThree{}).}
+    \detail{HD-H comes closest on both measures. We still underestimate
+      reentry after one year (\HDOne{}) and overestimate it after three (\HDThree{}).}
   \fi
 
   \subhead{Departures from lognormality}
   \detail{QQ residuals are signed vertical distances from the diagonal.}
   \ifresults
     {\centering\includegraphics[width=.96\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par}
-    \detail{GRW departs from lognormality in the opposite direction
-      at the median
+    \detail{GRW misses even the sign of the residual at the median
       (\(\WalkMedian\) vs.\ \(\DataMedian\) empirically) and the 99th
       percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)). HD-H follows the
       empirical curve more closely.}
@@ -402,7 +412,14 @@
 
   \vfill
   \subhead{Summary}
-  \detail{In seeking a talent-agnostic temporal model, had we been satisfied with approximate lognormality, we could have stopped at GRW.\@ In accounting for empirical dynamics like rank persistence and reentry, we are better able to account for the irregularities of the cumulative distribution. \textbf{We recover the disparities Shockley observed, \emph{and} empirical dynamics his model could not address, without invoking his belief in fixed differences in talent.}}
+  \detail{\textbf{We recover the disparities Shockley observed,
+    \emph{and} empirical dynamics his model could not address, without
+    invoking his belief in fixed differences in talent.} Instead, we
+    let chance differences in annual output accumulate over a career.
+    Had we been satisfied with approximate lognormality, we could have
+    stopped at GRW. In accounting for rank persistence and reentry
+    with HD-H, however, we find ourselves better able to account for
+    even the irregularities of the cumulative distribution.}
 \end{minipage}
 
 \vskip 0pt plus 1filll
