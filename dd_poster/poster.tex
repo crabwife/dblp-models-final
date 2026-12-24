@@ -201,11 +201,22 @@
   \bodyfont
   \sectiontitle{01}{Cumulative productivity}
   \subhead{The product of scientific ability}
-  \detail{In 1957, Nobel Prize-winning physicist William Shockley documented
-    substantial disparities in scientific productivity. Over fixed periods,
-    researchers' cumulative publication counts were approximately
-    lognormally distributed~\postercite{product_of_factors_explains_lognormality_shockley1957}.}
-  \vspace{.45cm}
+  % shockley_in_modern_science_of_science_wang2021, ch. 1, pp. 7--16
+  % Cover from Dashun Wang, https://www.dashunwang.com/book/the-science-of-science
+  \sidebyside{.80}{%
+    \detail{In 1957, Nobel Prize-winning physicist William Shockley
+      found that, over a fixed period, scientists' publication counts
+      were approximately lognormally distributed~\postercite{product_of_factors_explains_lognormality_shockley1957}.}
+    \vspace{.45cm}
+    \detail{Sixty-four years later, in the first chapter of
+      \href{https://doi.org/10.1017/9781108610834.003}{\textcolor{Teal}{\emph{The~Science~of~Science}}},
+      Wang and Barabási used Shockley's model to explain why some
+      scientists publish so much more than others and to suggest how
+      a scientist might improve her own productivity.}%
+  }{.17}{%
+    \href{https://doi.org/10.1017/9781108610834.003}{%
+      \includegraphics[width=\linewidth]{assets/wang-barabasi.jpg}}}
+  \vspace{.55cm}
   \detail{A scientist's productivity \(P_i\), Shockley suggested, was literally the product of \(N\) stable, positive traits
     \(F_{in}\) of `scientific ability.'}
   \vspace{.7cm}
@@ -235,28 +246,24 @@
     \href{https://gwern.net/doc/genetics/heritable/1980-shockley.pdf}%
       {W.~Shockley, interviewed by Syl Jones, \emph{Playboy}, August 1980.}\par}
   \vspace{.65cm}
-  \detail{The distribution of publication counts alone establishes
-    neither that scientists differ in talent nor that such differences
-    are heritable. We can, in fact, recover approximately lognormal
-    productivity without assuming any fixed differences in ability.}
+  \detail{Publication counts alone tell us little about the heritability
+    of talent. We can, in fact, recover Shockley's distribution without
+    assuming any fixed differences in talent at all.}
 
   \subhead{A geometric random walk (GRW)}
-  \detail{In a geometric random walk, the factors represent successive
-    changes in an individual's annual productivity. At any given career
-    stage, all scientists draw their annual growth factors from the
-    same distribution. Over the course of their careers, however,
-    they may accumulate very different publication totals.}
-  \vspace{.85cm}
+  \detail{In a geometric random walk, the factors are successive changes
+    in a scientist's productivity. Scientists at the same career stage
+    draw their annual growth factors from the same distribution.}
+  \vspace{.55cm}
   \noindent\resizebox{\linewidth}{!}{\walkdiagram}\par
-  \vspace{.85cm}
+  \vspace{.55cm}
   \detail{We divide careers into stages~\postercite{random_walk_reproduces_productivity_trajectories_zhang2026}.
     A scientist's output in career year \(t\) is \(Y_t\).
     At stage \(k\), with \(\epsilon=0.49\) to handle \(\log 0\),}
   \mathrow{
     Y_{t+1}=\max\{0,(Y_t+\epsilon)e^{Z_t}-\epsilon\}, \quad Z_t\sim\mathcal N(\mu_k,\sigma_k^2)}
-  \detail{Total productivity, obtained by summing annual counts, is approximately lognormal.
-    Lognormality alone, then, leaves us no way of distinguishing
-    between the two explanations.}
+  \detail{Summing over years, we again obtain approximately lognormal
+    totals. Lognormality alone cannot distinguish the two models.}
   \vspace{.8cm}
   \detail{A scientist's productivity varies from year to year.
     Shockley's atemporal model leaves this variation unspecified.
