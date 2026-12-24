@@ -62,28 +62,12 @@
   \vspace{.4cm}}
 \newcommand{\bodyfont}{\Lato\mdseries\posterfont{38}{49}\color{Body}\raggedright}
 
-% Only show estimates after the last notebook finishes.
-\newif\ifresults
-\IfFileExists{d_plot/output/ready.tex}{\input{d_plot/output/ready.tex}%
-  \ifdefined\HDOne\resultstrue\else
-    \PackageWarningNoLine{ddposter}{Rebuild figures with make full for the model comparisons}%
-  \fi}{\resultsfalse}
-
-% Optional local empirical figures. A completed model run takes priority.
-\newif\ifempirical
-\newcommand{\empiricaldir}{d_plot/output}
-\ifresults
-  \empiricaltrue
-\else
-  \IfFileExists{d_plot/output/preview/empirical.tex}{%
-    \renewcommand{\empiricaldir}{d_plot/output/preview}%
-    \input{\empiricaldir/empirical.tex}\empiricaltrue}{}
-\fi
-\newcommand{\empiricalplot}[1]{{\centering\includegraphics[width=.95\linewidth]{\empiricaldir/#1.pdf}\par}}
+\input{d_plot/output/ready.tex}
+\newcommand{\empiricalplot}[1]{{\centering\includegraphics[width=.95\linewidth]{d_plot/output/#1.pdf}\par}}
 \newcommand{\plotfile}[1]{\par\noindent\includegraphics[width=\linewidth]{d_plot/output/#1.pdf}\par}
 \newcommand{\detailfont}{\posterfont{28}{32}}
 \newcommand{\detail}[1]{{\Lato\detailfont\color{Body}#1\par}}
-\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\ifempirical\posterfont{33}{40}\else\posterfont{36}{43}\fi\color{Ink}\(\displaystyle #1\)\par}\vspace{0.5cm}}
+\newcommand{\mathrow}[1]{\par\vspace{0.45cm}{\centering\posterfont{33}{40}\color{Ink}\(\displaystyle #1\)\par}\vspace{0.5cm}}
 
 % Fixed factors across traits and random growth factors over time.
 \newcommand{\traitdiagram}{%
@@ -263,59 +247,32 @@
   \detail{A scientist's productivity varies from year to year.
     Shockley's atemporal model leaves this variation unspecified.
     We compare simulated careers with the publication histories
-    of \ifempirical\FacultyN{}\else 92,527\fi{} faculty in data furnished by the Academic Analytics Research Center.}
+    of \FacultyN{} faculty in data furnished by the Academic Analytics Research Center.}
 \end{minipage}\hfill%
-\ifempirical\else\renewcommand{\detailfont}{\posterfont{32}{39}}\fi
 \begin{minipage}[t]{0.34\linewidth}
   \bodyfont
   \sectiontitle{02}{Annual productivity}
   \subhead{Temporal regularities}
-  \ifempirical
-    \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
-    \detail{\textbf{Rank persistence.} Among \CompleteN{} faculty, Spearman's \(\rho_S\)
-      between ranks at entry and eleven years later is \StartRank{}.
-      At lags of five and three years it is \LagFive{} and \LagThree{}.}
-    \vspace{.55cm}
-    \detail{\textbf{Reentry.} \ifresults Among these same faculty,
-      \else Including shorter histories with an observed subsequent year,
-      \fi{} the probability of publishing next year is \GapOne{} after one
-      inactive year and \GapThree{} after three.}
-    \vspace{.55cm}
-    \detail{\textbf{Burstiness.} Among \BurstN{} faculty
-      observed for their first seven years with at least one paper,
-      the busiest three consecutive years account for \PeakShare{} of output
-      on average. Shuffling years within careers reduces this share to
-      \ShuffleShare{} (\(p=\BurstP\)).}
-  \else
-    \detail{\textbf{Rank persistence.} We compute Spearman rank
-      correlations with rank at entry, and at lags of five and three years,}
-    \mathrow{\rho_S(R_t,R_0),\quad \rho_S(R_t,R_{t-5}),\quad \rho_S(R_t,R_{t-3}).}
-    \detail{Eleven years later, rank still correlates with rank at entry,
-      and considerably more so with rank five and three years prior.}
-    \vspace{.55cm}
-    \detail{\textbf{Reentry.} We denote the number of consecutive years
-      since a scientist last published by \(D_t\). Her probability of reentry is}
-    \mathrow{r_d=\Pr(Y_{t+1}>0\mid D_t=d).}
-    \detail{We find that the longer it has been since she last
-      published, the less likely she is to publish next year.}
-    \vspace{.55cm}
-    \detail{\textbf{Burstiness.} We shuffle the years within each career. A scientist's
-      most productive year is just as productive after shuffling.
-      Her most productive three consecutive years, on average, are less so.}
-  \fi
+  \sidebyside{.49}{\empiricalplot{rank_persistence}}{.49}{\empiricalplot{reentry}}
+  \detail{\textbf{Rank persistence.} Among \CompleteN{} faculty, Spearman's \(\rho_S\)
+    between ranks at entry and eleven years later is \StartRank{}.
+    At lags of five and three years it is \LagFive{} and \LagThree{}.}
+  \vspace{.55cm}
+  \detail{\textbf{Reentry.} Among these same faculty,
+    {} the probability of publishing next year is \GapOne{} after one
+    inactive year and \GapThree{} after three.}
+  \vspace{.55cm}
+  \detail{\textbf{Burstiness.} Among \BurstN{} faculty
+    observed for their first seven years with at least one paper,
+    the busiest three consecutive years account for \PeakShare{} of output
+    on average. Shuffling years within careers reduces this share to
+    \ShuffleShare{} (\(p=\BurstP\)).}
 
-  \ifresults
-    \vspace{.55cm}
-    \detail{GRW overestimates the mean and
-      standard deviation of twelve-year totals by factors of \WalkMean{}
-      and \WalkSpread{}, respectively. Rank correlation between years
-      0 and 11 falls from \StartRank{} in the data to \WalkRank{} in simulation.}
-  \else
-    \vspace{.55cm}
-    \detail{GRW considerably overestimates
-      the mean and standard deviation of twelve-year totals and
-      underestimates rank persistence.}
-  \fi
+  \vspace{.55cm}
+  \detail{GRW overestimates the mean and
+    standard deviation of twelve-year totals by factors of \WalkMean{}
+    and \WalkSpread{}, respectively. Rank correlation between years
+    0 and 11 falls from \StartRank{} in the data to \WalkRank{} in simulation.}
 
   \subhead{Evidence against a first-order Markov model}
   \detail{In GRW, given career stage and this year's output, earlier
@@ -325,7 +282,7 @@
   \mathrow{T_{t,t+2}=T_{t,t+1}T_{t+1,t+2}.}
   \detail{Shuffling subsequent histories among faculty of equal career
     age and output, we find evidence against a first-order Markov
-    description of annual productivity\ifresults{} (\(p=\CkP\))\fi.}
+    description of annual productivity (\(p=\CkP\)).}
 
   \subhead{A year of publishing nothing}
   \detail{In GRW, the same draw determines both \emph{whether} a
@@ -335,9 +292,9 @@
   \vspace{.55cm}
   \detail{We retain the first-order assumption as a benchmark.
     Like GRW, H-AR(1) uses only career stage and this year's output
-    to predict next year's.\ifresults{}
+    to predict next year's.
     It comes considerably closer to the observed mean twelve-year
-    total than GRW does, yet fares slightly worse on rank persistence.\fi}
+    total than GRW does, yet fares slightly worse on rank persistence.}
   \vspace{.55cm}
   \detail{Scientists A and B each published twelve papers in seven
     years, eleven of them in three consecutive years.}
@@ -348,12 +305,10 @@
     gives both the same probability of reentry, regardless of the
     number \(D_t\) of consecutive inactive years.}
   \mathrow{\Pr(Y_{t+1}>0\mid D_t=d,k)=\pi_k,\qquad d\geq 1.}
-  \ifresults
-    \detail{The mix of career stages can, however, differ with the
-      length of the hiatus. Pooling stages, we obtain \HarOne{} after
-      one inactive year and \HarThree{} after three, compared with
-      \GapOne{} and \GapThree{} empirically.}
-  \fi
+  \detail{The mix of career stages can, however, differ with the
+    length of the hiatus. Pooling stages, we obtain \HarOne{} after
+    one inactive year and \HarThree{} after three, compared with
+    \GapOne{} and \GapThree{} empirically.}
 \end{minipage}\hfill%
 \begin{minipage}[t][73.6cm][t]{0.30\linewidth}
   \bodyfont
@@ -370,42 +325,32 @@
     \log Y_{t+1}\mid w_{t+1}=1,z_t&\sim\mathcal N(\boldsymbol\theta_k^\top z_t,\sigma_k^2).
   \end{aligned}}
   \detail{We constrain both coefficients on \(H_t\) to be nonnegative
-    and select \(\rho\) by fivefold cross-validation across researchers\ifresults{}
-    (\(\hat\rho=\FittedDecay\))\fi.}
+    and select \(\rho\) by fivefold cross-validation across researchers
+    (\(\hat\rho=\FittedDecay\)).}
   \detail{B's four productive years precede A's by two years, so \(H_6^{(B)}=\rho^2 H_6^{(A)}\).}
-  \ifresults
-    \vspace{.5cm}
-    {\centering\includegraphics[width=.93\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par}
-    \detail{HD-H comes closest on both measures. We still underestimate
-      reentry after one year (\HDOne{}) and overestimate it after three (\HDThree{}).}
-  \fi
+  \vspace{.5cm}
+  {\centering\includegraphics[width=.93\linewidth,trim=0 23 0 0,clip]{d_plot/output/comparison.pdf}\par}
+  \detail{HD-H comes closest on both measures. We still underestimate
+    reentry after one year (\HDOne{}) and overestimate it after three (\HDThree{}).}
 
   \subhead{Departures from lognormality}
   \detail{QQ residuals are signed vertical distances from the diagonal.}
-  \ifresults
-    {\centering\includegraphics[width=.96\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par}
-    \detail{GRW misses even the sign of the residual at the median
-      (\(\WalkMedian\) vs.\ \(\DataMedian\) empirically) and the 99th
-      percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)). HD-H follows the
-      empirical curve more closely.}
-  \else
-    \vspace{.55cm}
-    \detail{Where GRW departs from lognormality in the opposite
-      direction from the data, HD-H more closely follows the empirical curve.}
-  \fi
-  \ifresults
-    \vspace{.35cm}
-    {\Lato\posterfont{28}{34}\color{Ink}
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
-      \toprule
-      Model & Mean ratio & QQ & Rank & Reentry (pp)\\
-      \midrule
-      \TemporalFitRows\\
-      \bottomrule
-    \end{tabular*}\par}
-    \vspace{.45cm}
-    \detail{Mean ratio is simulated over observed. Other columns give RMS errors.}
-  \fi
+  {\centering\includegraphics[width=.96\linewidth,trim=0 12 0 0,clip]{d_plot/output/totals.pdf}\par}
+  \detail{GRW misses even the sign of the residual at the median
+    (\(\WalkMedian\) vs.\ \(\DataMedian\) empirically) and the 99th
+    percentile (\(\WalkUpper\) vs.\ \(\DataUpper\)). HD-H follows the
+    empirical curve more closely.}
+  \vspace{.35cm}
+  {\Lato\posterfont{28}{34}\color{Ink}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Model & Mean ratio & QQ & Rank & Reentry (pp)\\
+    \midrule
+    \TemporalFitRows\\
+    \bottomrule
+  \end{tabular*}\par}
+  \vspace{.45cm}
+  \detail{Mean ratio is simulated over observed. Other columns give RMS errors.}
 
   \vfill
   \subhead{Summary}
